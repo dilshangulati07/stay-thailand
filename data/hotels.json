@@ -58,6 +58,7 @@
     "m": 530
    },
    "agoda": "https://www.agoda.com/mandarin-oriental-bangkok_12/hotel/bangkok-th.html",
+   "booking": "mandarin-oriental-bangkok",
    "district": "Samphanthawong",
    "district_th": "สัมพันธวงศ์"
   },
@@ -106,6 +107,7 @@
     "m": 430
    },
    "agoda": "https://www.agoda.com/the-peninsula-bangkok/hotel/bangkok-th.html",
+   "booking": "the-peninsula-bangkok",
    "district": "Khlong San",
    "district_th": "คลองสาน"
   },
@@ -153,6 +155,7 @@
     "m": 890
    },
    "agoda": "https://www.agoda.com/four-seasons-hotel-bangkok-at-chao-phraya-river-h81895282/hotel/bangkok-th.html",
+   "booking": "four-seasons-bangkok-at-chao-phraya-river",
    "district": "Sathon",
    "district_th": "สาทร"
   },
@@ -199,6 +202,7 @@
     "m": 700
    },
    "agoda": "https://www.agoda.com/capella-bangkok-sha-plus-certified/hotel/bangkok-th.html",
+   "booking": "capella-bangkok",
    "district": "Sathon",
    "district_th": "สาทร"
   },
@@ -247,6 +251,7 @@
     "m": 280
    },
    "agoda": "https://www.agoda.com/shangri-la-hotel-bangkok/hotel/bangkok-th.html",
+   "booking": "shangri-la-bangkok",
    "district": "Samphanthawong",
    "district_th": "สัมพันธวงศ์"
   },
@@ -341,6 +346,7 @@
     "m": 210
    },
    "agoda": "https://www.agoda.com/millennium-hilton-bangkok_13/hotel/bangkok-th.html",
+   "booking": "millennium-hilton-bangkok",
    "district": "Khlong San",
    "district_th": "คลองสาน"
   },
@@ -389,6 +395,7 @@
     "m": 1040
    },
    "agoda": "https://www.agoda.com/chatrium-hotel-riverside-bangkok/hotel/bangkok-th.html",
+   "booking": "chatrium-hotel-riverside-bangkok",
    "district": "Sathon",
    "district_th": "สาทร"
   },
@@ -438,6 +445,7 @@
     "m": 1700
    },
    "agoda": "https://www.agoda.com/avani-riverside-bangkok-hotel/hotel/bangkok-th.html",
+   "booking": "avani-riverside-bangkok-bangkok",
    "district": "Bang Kho Laem",
    "district_th": "บางคอแหลม"
   },
@@ -533,6 +541,7 @@
     "m": 440
    },
    "agoda": "https://www.agoda.com/lebua-at-state-tower/hotel/bangkok-th.html",
+   "booking": "lebua-at-state-tower",
    "district": "Samphanthawong",
    "district_th": "สัมพันธวงศ์"
   },
@@ -584,6 +593,7 @@
     "m": 1120
    },
    "agoda": "https://www.agoda.com/the-siam-hotel/hotel/bangkok-th.html",
+   "booking": "the-siam",
    "district": "Bang Phlat",
    "district_th": "บางพลัด"
   },
@@ -626,6 +636,7 @@
     "m": 380
    },
    "agoda": "https://www.agoda.com/riva-arun-bangkok/hotel/bangkok-th.html",
+   "booking": "riva-arun-bangkok",
    "district": "Thon Buri",
    "district_th": "ธนบุรี"
   },
@@ -668,6 +679,7 @@
     "m": 440
    },
    "agoda": "https://www.agoda.com/sala-rattanakosin-bangkok/hotel/bangkok-th.html",
+   "booking": "sala-rattanakosin-bangkok",
    "district": "Phra Nakhon",
    "district_th": "พระนคร"
   },
@@ -710,6 +722,7 @@
     "m": 1430
    },
    "agoda": "https://www.agoda.com/riva-surya-bangkok-hotel/hotel/bangkok-th.html",
+   "booking": "riva-surya-bangkok",
    "district": "Phra Nakhon",
    "district_th": "พระนคร"
   },
@@ -802,6 +815,7 @@
     "m": 670
    },
    "agoda": "https://www.agoda.com/the-sukhothai-bangkok/hotel/bangkok-th.html",
+   "booking": "the-sukhothai",
    "district": "Bang Rak",
    "district_th": "บางรัก"
   },
@@ -850,6 +864,7 @@
     "m": 680
    },
    "agoda": "https://www.agoda.com/banyan-tree-bangkok/hotel/bangkok-th.html",
+   "booking": "banyan-tree-bangkok",
    "district": "Bang Rak",
    "district_th": "บางรัก"
   },
@@ -895,6 +910,7 @@
     "color": "#1E4F9C",
     "m": 120
    },
+   "booking": "dusit-thani-bangkok-bangkok1",
    "district": "Bang Rak",
    "district_th": "บางรัก"
   },
@@ -943,6 +959,7 @@
     "m": 280
    },
    "agoda": "https://www.agoda.com/so-sofitel-bangkok/hotel/bangkok-th.html",
+   "booking": "so-sofitel-bangkok",
    "district": "Bang Rak",
    "district_th": "บางรัก"
   },
@@ -988,6 +1005,7 @@
     "m": 80
    },
    "agoda": "https://www.agoda.com/eastin-grand-hotel-sathorn/hotel/bangkok-th.html",
+   "booking": "eastin-grand-sathorn",
    "district": "Sathon",
    "district_th": "สาทร"
   },
@@ -1084,6 +1102,7 @@
     "m": 480
    },
    "agoda": "https://www.agoda.com/kimpton-maa-lai-bangkok/hotel/bangkok-th.html",
+   "booking": "kimpton-maa-lai-bangkok",
    "district": "Pathum Wan",
    "district_th": "ปทุมวัน"
   },
@@ -1130,6 +1149,7 @@
     "m": 170
    },
    "agoda": "https://www.agoda.com/park-hyatt-bangkok/hotel/bangkok-th.html",
+   "booking": "park-hyatt-bangkok",
    "district": "Ratchathewi",
    "district_th": "ราชเทวี"
   },
@@ -1174,6 +1194,7 @@
     "m": 50
    },
    "agoda": "https://www.agoda.com/rosewood-bangkok/hotel/bangkok-th.html",
+   "booking": "rosewood-bangkok",
    "district": "Din Daeng",
    "district_th": "ดินแดง"
   },
@@ -1220,6 +1241,7 @@
     "m": 120
    },
    "agoda": "https://www.agoda.com/the-okura-prestige-bangkok/hotel/bangkok-th.html",
+   "booking": "the-okura-prestige-bangkok",
    "district": "Ratchathewi",
    "district_th": "ราชเทวี"
   },
@@ -1267,6 +1289,7 @@
     "m": 520
    },
    "agoda": "https://www.agoda.com/conrad-bangkok_14/hotel/bangkok-th.html",
+   "booking": "conrad-bangkok",
    "district": "Pathum Wan",
    "district_th": "ปทุมวัน"
   },
@@ -1313,6 +1336,7 @@
     "m": 330
    },
    "agoda": "https://www.agoda.com/siam-kempinski-hotel-bangkok/hotel/bangkok-th.html",
+   "booking": "siam-kempinski-bangkok",
    "district": "Ratchathewi",
    "district_th": "ราชเทวี"
   },
@@ -1361,6 +1385,7 @@
     "m": 180
    },
    "agoda": "https://www.agoda.com/anantara-siam-bangkok-hotel/hotel/bangkok-th.html",
+   "booking": "anantara-siam-bangkok-hotell",
    "district": "Pathum Wan",
    "district_th": "ปทุมวัน"
   },
@@ -1451,6 +1476,7 @@
     "color": "#7AC143",
     "m": 490
    },
+   "booking": "centara-grand-at-centralworld",
    "district": "Ratchathewi",
    "district_th": "ราชเทวี"
   },
@@ -1575,6 +1601,7 @@
     "m": 50
    },
    "agoda": "https://www.agoda.com/ibis-bangkok-siam/hotel/bangkok-th.html",
+   "booking": "ibis-bangkok-siam",
    "district": "Pathum Wan",
    "district_th": "ปทุมวัน"
   },
@@ -1655,6 +1682,7 @@
     "m": 350
    },
    "agoda": "https://www.agoda.com/pathumwan-princess-hotel/hotel/bangkok-th.html",
+   "booking": "pathumwan-princess",
    "district": "Pathum Wan",
    "district_th": "ปทุมวัน"
   },
@@ -1699,6 +1727,7 @@
     "m": 160
    },
    "agoda": "https://www.agoda.com/baiyoke-sky-hotel/hotel/bangkok-th.html",
+   "booking": "baiyoke-sky",
    "district": "Ratchathewi",
    "district_th": "ราชเทวี"
   },
@@ -1743,6 +1772,7 @@
     "m": 500
    },
    "agoda": "https://www.agoda.com/amari-watergate-hotel/hotel/bangkok-th.html",
+   "booking": "amari-watergate",
    "district": "Ratchathewi",
    "district_th": "ราชเทวี"
   },
@@ -1790,6 +1820,7 @@
     "m": 620
    },
    "agoda": "https://www.agoda.com/bangkok-marriott-marquis-queen-s-park/hotel/bangkok-th.html",
+   "booking": "bangkok-marriott-marquis-queens-park",
    "district": "Watthana",
    "district_th": "วัฒนา"
   },
@@ -1835,6 +1866,7 @@
     "color": "#7AC143",
     "m": 150
    },
+   "booking": "sheraton-grande-sukhumvit-a-luxury-collection",
    "district": "Din Daeng",
    "district_th": "ดินแดง"
   },
@@ -1928,6 +1960,7 @@
     "m": 150
    },
    "agoda": "https://www.agoda.com/the-standard-bangkok-mahanakhon/hotel/bangkok-th.html",
+   "booking": "the-standard-bangkok-mahanakhon",
    "district": "Bang Rak",
    "district_th": "บางรัก"
   },
@@ -2016,6 +2049,7 @@
     "m": 780
    },
    "agoda": "https://www.agoda.com/akyra-thonglor-bangkok_20/hotel/bangkok-th.html",
+   "booking": "muu-bangkok",
    "district": "Watthana",
    "district_th": "วัฒนา"
   },
@@ -2061,6 +2095,7 @@
     "m": 520
    },
    "agoda": "https://www.agoda.com/movenpick-bdms-wellness-resort-bangkok/hotel/bangkok-th.html",
+   "booking": "movenpick-bdms-wellness-resort-bangkok",
    "district": "Ratchathewi",
    "district_th": "ราชเทวี"
   },
@@ -2104,6 +2139,7 @@
     "m": 460
    },
    "agoda": "https://www.agoda.com/ad-lib-bangkok/hotel/bangkok-th.html",
+   "booking": "ad-lib",
    "district": "Din Daeng",
    "district_th": "ดินแดง"
   },
@@ -2178,6 +2214,7 @@
     "m": 330
    },
    "agoda": "https://www.agoda.com/ibis-bangkok-sukhumvit-4/hotel/bangkok-th.html",
+   "booking": "ibis-bangkok-nana",
    "district": "Din Daeng",
    "district_th": "ดินแดง"
   },
@@ -2222,6 +2259,7 @@
     "m": 190
    },
    "agoda": "https://www.agoda.com/pullman-bangkok-grande-sukhumvit-ex-grand-millenn/hotel/bangkok-th.html",
+   "booking": "hilton-bangkok-grande-asoke",
    "district": "Watthana",
    "district_th": "วัฒนา"
   },
@@ -2350,6 +2388,7 @@
     "m": 1330
    },
    "agoda": "https://www.agoda.com/royal-rattanakosin-hotel/hotel/bangkok-th.html",
+   "booking": "royal-rattanakosin-hotel",
    "district": "Phra Nakhon",
    "district_th": "พระนคร"
   },
@@ -2426,6 +2465,7 @@
     "m": 330
    },
    "agoda": "https://www.agoda.com/everyday-bangkok-hostel/hotel/bangkok-th.html",
+   "booking": "everyday-bangkok-hostel",
    "district": "Bang Rak",
    "district_th": "บางรัก"
   },
@@ -2507,6 +2547,7 @@
     "m": 2890
    },
    "agoda": "https://www.agoda.com/canalis-suvarnabhumi-airport-hotel/hotel/bangkok-th.html",
+   "booking": "canalis-suvarnabhumi-airport",
    "district": "Lat Krabang",
    "district_th": "ลาดกระบัง"
   },
@@ -2579,6 +2620,7 @@
     "https://www.aleenta.com/en/",
     "https://www.wikidata.org/wiki/Q111403430"
    ],
+   "booking": "akyra-manor-chiang-mai",
    "district": "Mueang Chiang Mai",
    "district_th": "เมืองเชียงใหม่"
   },
@@ -2641,6 +2683,7 @@
     "https://www.wikidata.org/wiki/Q142028250"
    ],
    "agoda": "https://www.agoda.com/stamps-backpackers/hotel/chiang-mai-th.html",
+   "booking": "stamps-backpackers",
    "district": "Mueang Chiang Mai",
    "district_th": "เมืองเชียงใหม่"
   },
@@ -2696,6 +2739,7 @@
     "https://www.wikidata.org/wiki/Q112005132"
    ],
    "agoda": "https://www.agoda.com/the-craft-nimman/hotel/chiang-mai-th.html",
+   "booking": "the-craft-nimman",
    "district": "Mueang Chiang Mai",
    "district_th": "เมืองเชียงใหม่"
   },
@@ -2728,6 +2772,7 @@
    "sources": [
     "https://www.wikidata.org/wiki/Q112005162"
    ],
+   "booking": "po-the-granary-resort-san-phisuea",
    "district": "Mueang Chiang Mai",
    "district_th": "เมืองเชียงใหม่"
   },
@@ -2870,6 +2915,7 @@
     "https://www.wikidata.org/wiki/Q5034985"
    ],
    "agoda": "https://www.agoda.com/cape-panwa-hotel/hotel/phuket-th.html",
+   "booking": "cape-panwa",
    "district": "Mueang Phuket",
    "district_th": "เมืองภูเก็ต"
   },
@@ -2908,6 +2954,7 @@
     "https://www.wikidata.org/wiki/Q130909025"
    ],
    "agoda": "https://www.agoda.com/rayavadee-hotel/hotel/krabi-th.html",
+   "booking": "rayavadee",
    "district": "Mueang Krabi",
    "district_th": "เมืองกระบี่"
   },
@@ -2945,6 +2992,7 @@
     "https://www.wikidata.org/wiki/Q111403647"
    ],
    "agoda": "https://www.agoda.com/railay-bay-resort-spa/hotel/krabi-th.html",
+   "booking": "railay-bay-resort-spa",
    "district": "Mueang Krabi",
    "district_th": "เมืองกระบี่"
   },
@@ -2982,6 +3030,7 @@
     "https://www.wikidata.org/wiki/Q112005332"
    ],
    "agoda": "https://www.agoda.com/banyan-tree-krabi/hotel/phuket-th.html",
+   "booking": "banyan-tree-krabi",
    "district": "Mueang Krabi",
    "district_th": "เมืองกระบี่"
   },
@@ -3011,6 +3060,7 @@
     "https://www.wikidata.org/wiki/Q50675028"
    ],
    "agoda": "https://www.agoda.com/pak-up-hostel/hotel/krabi-th.html",
+   "booking": "pak-up-hostel",
    "district": "Mueang Krabi",
    "district_th": "เมืองกระบี่"
   },
@@ -3084,6 +3134,7 @@
     "https://www.wikidata.org/wiki/Q67765140"
    ],
    "agoda": "https://www.agoda.com/conrad-koh-samui/hotel/koh-samui-th.html",
+   "booking": "conrad-koh-samui",
    "district": "Ko Samui",
    "district_th": "เกาะสมุย"
   },
@@ -3116,6 +3167,7 @@
    "sources": [
     "https://www.wikidata.org/wiki/Q111126487"
    ],
+   "booking": "lub-d-koh-samui-chaweng-beach",
    "district": "Ko Samui",
    "district_th": "เกาะสมุย"
   },
@@ -3188,6 +3240,7 @@
     "https://www.wikidata.org/wiki/Q961796"
    ],
    "agoda": "https://www.agoda.com/royal-cliff-beach-hotel/hotel/pattaya-th.html",
+   "booking": "royal-cliff-beach-resort",
    "district": "Bang Lamung",
    "district_th": "บางละมุง"
   },
@@ -3364,6 +3417,7 @@
     "https://www.wikidata.org/wiki/Q140910847"
    ],
    "agoda": "https://www.agoda.com/aleenta-hua-hin-pranburi-resort-spa/hotel/hua-hin-cha-am-th.html",
+   "booking": "aleenta-resort-and-spa-hua-hin-pranburi",
    "district": "Pran Buri",
    "district_th": "ปราณบุรี"
   },
@@ -3428,6 +3482,7 @@
    "sources": [
     "https://www.wikidata.org/wiki/Q112004823"
    ],
+   "booking": "chuchaiburi-sri-amphawa",
    "district": "Amphawa",
    "district_th": "อัมพวา"
   },
@@ -3462,6 +3517,7 @@
     "https://www.wikidata.org/wiki/Q113768864"
    ],
    "agoda": "https://www.agoda.com/nan-boutique-hotel/hotel/nan-th.html",
+   "booking": "nan-boutique",
    "district": "Phu Phiang",
    "district_th": "ภูเพียง"
   },
@@ -3499,6 +3555,7 @@
     "https://www.wikidata.org/wiki/Q111403567"
    ],
    "agoda": "https://www.agoda.com/the-sarojin/hotel/khao-lak-th.html",
+   "booking": "the-sarojin",
    "district": "Takua Pa",
    "district_th": "ตะกั่วป่า"
   },
@@ -3532,6 +3589,7 @@
     "https://www.wikidata.org/wiki/Q112004831"
    ],
    "agoda": "https://www.agoda.com/khaoyai-nature-retreat/hotel/khao-yai-th.html",
+   "booking": "khaoyai-nature-retreat",
    "district": "Wang Nam Khiao",
    "district_th": "วังน้ำเขียว"
   }

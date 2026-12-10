@@ -1,6 +1,6 @@
 // Stay Thailand: the finder, the key-tag results, the detail sheet,
 // saved hotels and the room-wishes note. Plain ES modules, no build step.
-import { UI, LABELS, CITY_TH } from './i18n.js?v=4';
+import { UI, LABELS, CITY_TH } from './i18n.js?v=5';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -31,7 +31,7 @@ let pinned = null; // { lat, lng, name } when the page was opened with #near= or
 let stations = [];
 let stationById = {};
 
-const DATA_V = '2026-12-10c'; // bump when data files change (they are cached for an hour)
+const DATA_V = '2026-12-10d'; // bump when data files change (they are cached for an hour)
 const WALK = 800; // metres that count as "walk to BTS/MRT" (about 10 minutes)
 const BANDS = { 1: [0, 1500], 2: [1500, 3500], 3: [3500, 8000], 4: [8000, null] };
 
@@ -216,6 +216,8 @@ function extraCard(h) {
   const facts = [h.floors ? t('floors', h.floors) : '', h.rooms ? t('d.rooms', h.rooms) : ''].filter(Boolean);
   const place = `${lang === 'th' && h.district_th ? h.district_th : h.district} · ${provName(h.province)}`;
   const kafe = `https://kafe-thailand.pages.dev/#near=${h.lat.toFixed(5)},${h.lng.toFixed(5)}&nn=${encodeURIComponent(h.name)}`;
+  const hp = { name: h.name, city: provName(h.province) };
+  const d = savedDates();
   return `<li class="tag tag--basic">
     <div class="tag__fob"><b>i</b><small>${esc(t('basic'))}</small></div>
     <div class="tag__body">
@@ -223,8 +225,9 @@ function extraCard(h) {
       <p class="meta">${esc(place)}${facts.length ? ` · ${esc(facts.join(' · '))}` : ''}</p>
       ${s ? stationText({ ...s, m: h.st[1] }) : ''}
       <div class="tag__acts">
-        <a class="btn btn--ghost btn--sm" href="${esc(bookingUrl({ name: h.name, city: provName(h.province) }))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
-        <a class="btn btn--ghost btn--sm" href="${esc(mapsUrl({ name: h.name, city: provName(h.province) }))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
+        <a class="btn btn--ghost btn--sm" href="${esc(bookingUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
+        <a class="btn btn--ghost btn--sm" href="${esc(googleUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">Google Hotels</a>
+        <a class="btn btn--ghost btn--sm" href="${esc(mapsUrl(hp))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
         ${h.website ? `<a class="btn btn--ghost btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
         <a class="btn btn--ghost btn--sm" href="${esc(kafe)}">${esc(t('cafesShort'))}</a>
       </div>
@@ -294,9 +297,10 @@ function card(h, r = null) {
 
 /* ---------- links to other sites ---------- */
 function isoDate(d) { return d.toISOString().slice(0, 10); }
+// Booking.com: the hotel's own page when we know it, otherwise a search for it; dates and guests either way
 function bookingUrl(h, inD = '', outD = '', g = guests) {
-  const u = new URL('https://www.booking.com/searchresults.html');
-  u.searchParams.set('ss', `${h.name}, ${h.city}`);
+  const u = new URL(h.booking ? `https://www.booking.com/hotel/th/${h.booking}.html` : 'https://www.booking.com/searchresults.html');
+  if (!h.booking) u.searchParams.set('ss', `${h.name}, ${h.city}`);
   if (inD && outD) { u.searchParams.set('checkin', inD); u.searchParams.set('checkout', outD); }
   u.searchParams.set('group_adults', String(g.adults));
   u.searchParams.set('group_children', String(g.ages.length));
@@ -318,13 +322,34 @@ function agodaUrl(h, inD = '', outD = '', g = guests) {
   if (g.ages.length) u.searchParams.set('childAges', g.ages.join(','));
   return u.href;
 }
+// The dates chosen last time, if they are still in the future
+function savedDates() {
+  const d = store.get('stay-dates', null);
+  return d && d.in > isoDate(new Date()) ? d : { in: '', out: '' };
+}
 // The card's "Live prices": the dates and guests chosen last time, on Agoda when we have its page
 function quickPriceUrl(h) {
-  const d = store.get('stay-dates', null);
-  const ok = d && d.in > isoDate(new Date());
-  return agodaUrl(h, ok ? d.in : '', ok ? d.out : '') || bookingUrl(h, ok ? d.in : '', ok ? d.out : '');
+  const d = savedDates();
+  return agodaUrl(h, d.in, d.out) || bookingUrl(h, d.in, d.out);
 }
-function googleUrl(h) { return `https://www.google.com/travel/search?q=${encodeURIComponent(`${h.name} ${h.city}`)}`; }
+// Google Hotels keeps dates and travellers in a small protobuf, base64url-encoded, in the ts parameter
+function pbVarint(n) { const o = []; while (n > 127) { o.push((n & 127) | 128); n >>>= 7; } o.push(n); return o; }
+function pbNum(f, v) { return [...pbVarint(f << 3), ...pbVarint(v)]; }
+function pbMsg(f, b) { return [...pbVarint((f << 3) | 2), ...pbVarint(b.length), ...b]; }
+function pbDate(iso) { const [y, m, d] = iso.split('-').map(Number); return [...pbNum(1, y), ...pbNum(2, m), ...pbNum(3, d)]; }
+function googleTs(inD, outD, g) {
+  const who = [];
+  for (let i = 0; i < g.adults; i++) who.push(...pbMsg(1, pbNum(1, 3)));
+  g.ages.forEach((a) => who.push(...pbMsg(1, [...pbNum(1, 2), ...pbNum(2, a)])));
+  who.push(...pbNum(2, g.rooms));
+  const when = pbMsg(2, [...pbMsg(2, [...pbMsg(1, pbDate(inD)), ...pbMsg(2, pbDate(outD))]), ...pbMsg(6, pbNum(1, 0))]);
+  const bytes = [...pbNum(1, 1), ...pbMsg(2, who), ...pbMsg(3, [...pbMsg(1, pbMsg(3, [])), ...when])];
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function googleUrl(h, inD = '', outD = '', g = guests) {
+  const u = `https://www.google.com/travel/search?q=${encodeURIComponent(`${h.name} ${h.city}`)}`;
+  return inD && outD ? `${u}&ts=${googleTs(inD, outD, g)}` : u;
+}
 function mapsUrl(h) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name} ${h.city}`)}`; }
 function kafeUrl(h) { return `https://kafe-thailand.pages.dev/#near=${h.lat.toFixed(5)},${h.lng.toFixed(5)}&nn=${encodeURIComponent(h.name)}`; }
 function metroUrl(h) { return `https://metro-buddy.pages.dev/#to=${encodeURIComponent(`pt:${h.lat.toFixed(5)},${h.lng.toFixed(5)},${encodeURIComponent(h.name.slice(0, 80))}`)}`; }
@@ -383,7 +408,7 @@ function openSheet(id) {
     $('#live-links').innerHTML = `
       ${ag ? `<a class="btn btn--brass btn--sm" href="${esc(ag)}" target="_blank" rel="noopener">Agoda</a>` : ''}
       <a class="btn btn--brass btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Booking.com</a>
-      <a class="btn btn--ghost btn--sm" href="${esc(googleUrl(h))}" target="_blank" rel="noopener">Google Hotels</a>
+      <a class="btn btn--ghost btn--sm" href="${esc(googleUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Google Hotels</a>
       ${h.website ? `<a class="btn btn--ghost btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
       ${ag ? '' : `<p class="src">${esc(t('d.noAgoda'))}</p>`}`;
   };
@@ -552,7 +577,7 @@ function bind() {
   window.addEventListener('hashchange', readHash);
   $('#load-map').addEventListener('click', async () => {
     $('#load-map').disabled = true;
-    const m = await import('./map.js?v=4');
+    const m = await import('./map.js?v=5');
     await m.showMap({ hotels, el: $('#leaflet'), t, lang, onOpen: openSheet, more: $('#map-more') });
     $('#load-map').hidden = true;
   });
