@@ -48,6 +48,16 @@ def url(name, w, orig):
     n = name.replace(' ', '_'); h = hashlib.md5(n.encode()).hexdigest(); q = urllib.parse.quote(n)
     if orig <= w: return f'https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{q}'
     return f'https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{q}/{w}px-{q}'
+# Matches from a Wikimedia Commons search by hotel name, checked by hand; wrong ones removed
+WRONG = set('''capella dusit-thani banyan-tree-bkk Q141899510 Q111403421 Q111403494 Q111854982 Q111114632 Q111114536
+Q111114548 Q111114567 Q112005293 Q112005280 Q106345860 Q55009871 Q60761138 Q111331499 Q111331509 Q111399417 Q111399461
+Q111403186 Q111403233 Q111403236 Q111403244 Q111403255 Q111403329 Q111403425 Q111403473 Q111403623 Q111855001 Q111863033
+Q111863045 Q111863267 Q111863308 Q111863351 Q111863383 Q111863533 Q111863556 Q111863678 Q111996619 Q112004683 Q112004795
+Q112004938 Q112005064 Q112005143 Q111403338'''.split())
+F = json.load(open(os.path.join(ROOT, '..', 'stay-raw', 'found.json')))
+for k, v in F.items():
+    if k in WRONG or k in P: continue
+    P[k] = (v['f'], v['w'], v['by'] or 'Wikimedia Commons', v['lic'])
 out = {}
 for k, v in P.items():
     if not v: continue

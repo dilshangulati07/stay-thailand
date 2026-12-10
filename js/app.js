@@ -1,6 +1,6 @@
 // Stay Thailand: the finder, the key-tag results, the detail sheet,
 // saved hotels and the room-wishes note. Plain ES modules, no build step.
-import { UI, LABELS, CITY_TH } from './i18n.js?v=6';
+import { UI, LABELS, CITY_TH } from './i18n.js?v=9';
 import { scene } from './scene.js?v=6';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -31,9 +31,10 @@ let lastList = [];
 let pinned = null; // { lat, lng, name } when the page was opened with #near= or #st=
 let stations = [];
 let stationById = {};
-let photos = {}; // hotel id or Wikidata id -> free Wikimedia Commons photo
+let photos = {}; // hotel id or Wikidata id -> free Wikimedia Commons photo of the hotel itself
+let nearby = { places: [], hotels: {} }; // otherwise: a free photo of a real place close by
 
-const DATA_V = '2026-12-10e'; // bump when data files change (they are cached for an hour)
+const DATA_V = '2026-12-10f'; // bump when data files change (they are cached for an hour)
 const WALK = 800; // metres that count as "walk to BTS/MRT" (about 10 minutes)
 const BANDS = { 1: [0, 1500], 2: [1500, 3500], 3: [3500, 8000], 4: [8000, null] };
 
@@ -48,7 +49,10 @@ async function init() {
   extra = more.rows.map(([name, name_th, lat, lng, floors, rooms, website, qid, province, district, district_th, st]) =>
     ({ name, name_th, lat, lng, floors, rooms, website, qid, province, district, district_th, st }));
   moreCount = extra.length;
-  photos = await fetch(`data/photos.json?v=${DATA_V}`).then((r) => r.json()).catch(() => ({}));
+  [photos, nearby] = await Promise.all([
+    fetch(`data/photos.json?v=${DATA_V}`).then((r) => r.json()).catch(() => ({})),
+    fetch(`data/nearby.json?v=${DATA_V}`).then((r) => r.json()).catch(() => ({ places: [], hotels: {} })),
+  ]);
   // District centres for the Area filter, worked out from the hotels themselves
   const groups = {};
   [...hotels, ...extra].forEach((h) => {
@@ -216,14 +220,34 @@ function filterExtra(p) {
   else list.sort((a, b) => (b.floors || 0) + (b.rooms ? 1 : 0) + (b.website ? 1 : 0) - ((a.floors || 0) + (a.rooms ? 1 : 0) + (a.website ? 1 : 0)) || a.name.localeCompare(b.name));
   return list;
 }
+// The picture for a hotel: its own free photo when there is one, otherwise a free
+// photo of a real place close by (clearly labelled as nearby, not the hotel).
+const commons = (file, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=${w}`;
+function pic(h) {
+  const key = h.id || h.qid;
+  const own = photos[h.id] || photos[h.qid];
+  if (own) return { s: own.s, l: own.l, by: own.by, lic: own.lic, page: own.page, key };
+  const n = nearby.hotels[h.id] || nearby.hotels[h.qid];
+  if (!n) return null;
+  const [name, file, by, lic] = nearby.places[n[0]];
+  return { s: commons(file, 500), l: commons(file, 960), by, lic, page: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, '_'))}`, near: name, km: n[1], key };
+}
 function figure(h, size = 's') {
-  const ph = photos[h.id] || photos[h.qid];
-  if (!ph) return scene(h);
-  return `<img data-seed="${esc(h.id || h.qid)}" data-kind="${esc((h.views && h.views[0]) || 'city')}" src="${esc(size === 'l' ? ph.l : ph.s)}" ${size === 's' ? `srcset="${esc(ph.s)} 500w, ${esc(ph.l)} 960w" sizes="(min-width: 1080px) 400px, (min-width: 680px) 50vw, 100vw"` : ''} alt="${esc(h.name)}" loading="lazy" decoding="async">`;
+  const p = pic(h);
+  if (!p) return scene(h);
+  const alt = p.near ? t('nearAlt', p.near) : h.name;
+  return `<img data-seed="${esc(p.key)}" data-kind="${esc((h.views && h.views[0]) || 'city')}" src="${esc(size === 'l' ? p.l : p.s)}" ${size === 's' ? `srcset="${esc(p.s)} 500w, ${esc(p.l)} 960w" sizes="(min-width: 1080px) 400px, (min-width: 680px) 50vw, 100vw"` : ''} alt="${esc(alt)}" loading="lazy" decoding="async">${p.near ? `<span class="near">${esc(t('near', p.near, p.km))}</span>` : ''}`;
+}
+function nearLine(h) {
+  const p = pic({ ...h, id: h.qid });
+  if (!p) return '';
+  return `<p class="near-line">${p.near ? `${esc(t('near', p.near, p.km))} · ` : ''}<a href="${esc(p.page)}" target="_blank" rel="noopener">${esc(t('photo'))}: ${esc([p.by, p.lic].filter(Boolean).join(', ') || 'Wikimedia Commons')}</a></p>`;
 }
 function photoCredit(h) {
-  const ph = photos[h.id] || photos[h.qid];
-  return ph ? `<a class="credit" href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(t('photo'))}: ${esc(ph.by)}, ${esc(ph.lic)}</a>` : '';
+  const p = pic(h);
+  if (!p) return '';
+  const who = [p.by, p.lic].filter(Boolean).join(', ') || 'Wikimedia Commons';
+  return `<a class="credit" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(t('photo'))}: ${esc(who)}</a>`;
 }
 const COAST = new Set(['phuket', 'krabi', 'surat-thani', 'chonburi', 'phang-nga', 'trat', 'prachuap-khiri-khan', 'rayong', 'satun', 'trang', 'ranong', 'chumphon', 'phetchaburi', 'songkhla', 'pattani', 'narathiwat', 'nakhon-si-thammarat', 'chanthaburi']);
 const HILLS = new Set(['chiang-mai', 'chiang-rai', 'mae-hong-son', 'nan', 'loei', 'phrae', 'lampang', 'phayao', 'tak', 'nakhon-ratchasima', 'kanchanaburi']);
@@ -248,6 +272,7 @@ function extraCard(h, i = 0) {
       <h3>${esc(lang === 'th' && h.name_th ? h.name_th : h.name)}</h3>
       <p class="meta">${esc(place)}${facts.length ? ` · ${esc(facts.join(' · '))}` : ''}</p>
       ${s ? stationText({ ...s, m: h.st[1] }) : ''}
+      ${nearLine(h)}
       <div class="room__acts">
         <a href="${esc(bookingUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">Booking.com</a>
         <a href="${esc(googleUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">Google Hotels</a>
