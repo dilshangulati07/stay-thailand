@@ -1,6 +1,6 @@
 // Stay Thailand: the finder, the key-tag results, the detail sheet,
 // saved hotels and the room-wishes note. Plain ES modules, no build step.
-import { UI, LABELS, CITY_TH } from './i18n.js?v=11';
+import { UI, LABELS, CITY_TH } from './i18n.js?v=13';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -304,7 +304,7 @@ function card(h, r = null, i = 0) {
     <ul class="pills">${views}${high}${feats}</ul>
     ${r && r.why.length ? `<p class="why">${esc(r.why.slice(0, 4).join(' · '))}</p>` : `<p class="why">${esc(h.description)}</p>`}
     <div class="room__acts">
-      <a class="btn btn--gold btn--sm" href="${esc(quickPriceUrl(h))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
+      <a class="btn btn--gold btn--sm" href="${esc(quickPriceUrl(h))}" target="_blank" rel="sponsored noopener">${esc(t('prices'))}</a>
       <button class="btn btn--line btn--sm" type="button" data-open="${h.id}">${esc(t('details'))}</button>
     </div>
   </li>`;
@@ -425,11 +425,12 @@ function openSheet(id) {
     if (ok) store.set('stay-dates', { in: a, out: b });
     const ag = agodaUrl(h, ok ? a : '', ok ? b : '');
     $('#live-links').innerHTML = `
-      ${ag ? `<a class="btn btn--gold btn--sm" href="${esc(ag)}" target="_blank" rel="noopener">Agoda</a>` : ''}
-      ${h.booking ? `<a class="btn btn--gold btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Booking.com</a>` : ''}
-      <a class="btn btn--line btn--sm" href="${esc(googleUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Google Hotels</a>
+      ${ag ? `<a class="btn btn--gold btn--sm" href="${esc(ag)}" target="_blank" rel="sponsored noopener">Agoda</a>` : ''}
+      ${h.booking ? `<a class="btn btn--gold btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="sponsored noopener">Booking.com</a>` : ''}
+      <a class="btn btn--line btn--sm" href="${esc(googleUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="sponsored noopener">Google Hotels</a>
       ${h.website ? `<a class="btn btn--line btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
-      ${ag ? '' : `<p class="src">${esc(t('d.noAgoda'))}</p>`}`;
+      ${ag ? '' : `<p class="src">${esc(t('d.noAgoda'))}</p>`}
+      <p class="aff-note">${esc(t('affNote'))} <a href="terms.html#affiliate">${esc(t('affMore'))}</a></p>`;
   };
   live();
   $('#d-in').addEventListener('change', () => {

@@ -367,3 +367,23 @@ html[lang="th"] .note, .note:lang(th) { font-family: var(--sans); font-style: no
 .sheet__in--bare { margin-top: 0; padding-top: 1.4rem; }
 .room--basic h3 { font-size: clamp(1.3rem, 1.9vw, 1.55rem); }
 .why--unsure { color: var(--silk-faint); font-size: .86rem; border-left: 2px solid var(--rim-strong); padding-left: .7rem; }
+
+/* ---------- plain pages: about, privacy, terms ---------- */
+.page .top { position: sticky; }
+.nav--pages { display: flex; gap: 1.4rem; margin-left: auto; flex-wrap: wrap; }
+.nav--pages a[aria-current="page"]::after { transform: scaleX(1); }
+@media (max-width: 899px) { .page .top__in { flex-wrap: wrap; padding: .6rem 0; } .nav--pages { margin-left: 0; gap: 1rem; font-size: .9rem; } }
+.doc { max-width: 760px; padding: 4rem 0 2rem; }
+.doc__kicker { color: var(--gold); font-size: .92rem; margin-bottom: .8rem; }
+.doc h1 { font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: -.025em; }
+.doc h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-top: 2.6rem; font-style: italic; color: var(--gold-hi); }
+.doc p, .doc li { color: var(--silk-dim); font-size: 1.04rem; }
+.doc b { color: var(--silk); }
+.doc ul { padding-left: 1.2rem; margin: 0 0 1.2rem; }
+.doc li { margin-bottom: .35rem; }
+.doc .lede { color: var(--silk); animation: none; }
+.doc__th { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rim); }
+.doc__th h2 { margin-top: 0; }
+.aff-note { font-size: .8rem; color: var(--silk-faint); margin: .7rem 0 0; }
+.aff-note a { color: var(--silk-dim); }
+.foot__legal { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin-top: 1rem; font-size: .88rem; }
