@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stay Thailand - find a hotel that fits your trip</title>
-  <meta name="claude:search" content="A hotel finder for Bangkok and Thailand. Fill in a check-in card with trip type, view, must-haves and budget to get ranked hotels shown as key tags, with live-price links and a room-wishes note in English and Thai. Celadon and indigo design.">
+  <meta name="claude:search" content="A hotel finder for Bangkok and Thailand. Fill in a check-in card with trip type, view, must-haves and budget to get ranked hotels shown as key tags, with live-price links and a room-wishes note in English and Thai. Black lacquer and gold leaf design with Wikimedia photos.">
   <meta name="description" content="Hotel finder for Bangkok and Thailand: pick your trip, the view you want (river, garden, city, sea), pool, rooftop, high floors, budget and BTS/MRT, then compare live prices and send the hotel your room wishes.">
   <link rel="canonical" href="https://stay-thailand.pages.dev/">
   <meta property="og:type" content="website">
@@ -13,22 +13,24 @@
   <meta property="og:url" content="https://stay-thailand.pages.dev/">
   <meta property="og:image" content="https://stay-thailand.pages.dev/img/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1D2340">
+  <meta name="theme-color" content="#16110D">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <script type="module" src="js/app.js?v=5"></script>
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Anuphan:wght@300..700&family=Chonburi&display=swap">
+  <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG/1920px-An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG" media="(min-width: 961px)">
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script type="module" src="js/app.js?v=6"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to the finder</a>
 
-  <header class="top">
+  <header class="top" id="topbar">
     <div class="wrap top__in">
       <a class="brand" href="#top" aria-label="Stay Thailand home">
-        <svg class="brand__key" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 8h18a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H6z" fill="currentColor"/><circle cx="12" cy="20" r="3.2" fill="var(--paper)"/><path d="M30 20h7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-        <span>Stay <em>Thailand</em></span>
+        <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c3 6 8 9 8 16a8 8 0 0 1-16 0c0-7 5-10 8-16z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M20 12v24M12 36h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Stay <i>Thailand</i></span>
       </a>
       <nav class="nav" aria-label="Main">
         <a href="#main" data-i18n="nav.find">Find</a>
@@ -51,47 +53,30 @@
   </header>
 
   <main id="top">
-    <section class="intro wrap">
-      <div class="intro__text">
-        <h1 data-i18n="h1">A room that fits the trip.</h1>
-        <p class="lede" data-i18n="lede">Pick the view you want to wake up to, the pool, the floor and the budget. Stay Thailand ranks hand-picked hotels in Bangkok and around Thailand, then hands you live prices and a ready-made note for the front desk.</p>
-        <p class="counts" id="counts"></p>
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="hero__photo" aria-hidden="true">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG/960px-An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG"
+             srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG/960px-An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG/1920px-An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG 1920w"
+             sizes="100vw" alt="" fetchpriority="high">
       </div>
-      <ol class="board" aria-label="How it works">
-        <li><b>1</b><span data-i18n="how1">Tell us the trip and the room you want</span></li>
-        <li><b>2</b><span data-i18n="how2">Compare matches by view, floor, price and station</span></li>
-        <li><b>3</b><span data-i18n="how3">Check live prices and send your room wishes</span></li>
-      </ol>
+      <div class="wrap hero__in">
+        <p class="hero__kicker" data-i18n="kicker">Hotels across Thailand, chosen by the view</p>
+        <h1 id="hero-h" class="hero__h"><span class="line"><span data-i18n="h1a">A room that</span></span><span class="line"><span data-i18n="h1b">fits the trip.</span></span></h1>
+        <p class="lede" data-i18n="lede">Pick the view you want to wake up to, the pool, the floor and the budget. Stay Thailand ranks hand-picked hotels in Bangkok and around Thailand, then hands you live prices and a ready-made note for the front desk.</p>
+        <p class="counts"><b id="count-n">3,227</b> <span id="counts"></span></p>
+      </div>
+      <p class="hero__credit"><a href="https://commons.wikimedia.org/wiki/File:An_illuminated_ARUN_WAT_on_the_banks_of_the_Chao_Phraya_river_in_Bangkok_during_the_traditional_Loi_Krathong_festival_on_Nov.11_night..JPG" target="_blank" rel="noopener">Wat Arun on Loi Krathong night · Wikimedia Commons, CC0</a></p>
     </section>
 
     <!-- The check-in card: the finder -->
     <section class="desk wrap" id="main" aria-labelledby="find-h">
-      <form class="card-form" id="finder" novalidate>
-        <h2 id="find-h" class="form-title" data-i18n="find.h">Check-in card</h2>
-
-        <div class="row row--2">
+      <form class="finder" id="finder" novalidate>
+        <h2 id="find-h" class="finder__h" data-i18n="find.h">Check-in card</h2>
+        <div class="finder__bar">
           <label class="field"><span data-i18n="f.city">Where</span>
             <select id="city"></select></label>
           <label class="field"><span data-i18n="f.area">Area</span>
             <select id="area"></select></label>
-        </div>
-
-        <fieldset class="group">
-          <legend data-i18n="f.trip">The trip</legend>
-          <div class="chips" id="moods"></div>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend data-i18n="f.view">The view</legend>
-          <div class="chips" id="views"></div>
-        </fieldset>
-
-        <fieldset class="group">
-          <legend data-i18n="f.must">Must-haves</legend>
-          <div class="chips" id="features"></div>
-        </fieldset>
-
-        <div class="row row--3">
           <label class="field"><span data-i18n="f.budget">Budget a night</span>
             <select id="budget">
               <option value="4" data-i18n="b4">Any budget</option>
@@ -105,57 +90,85 @@
               <option value="4" data-i18n="s4">4 stars and up</option>
               <option value="5" data-i18n="s5">5 stars</option>
             </select></label>
-          <label class="field"><span data-i18n="f.sort">Sort by</span>
+          <button class="btn btn--gold finder__go" type="submit" data-i18n="go">Find rooms</button>
+        </div>
+
+        <div class="finder__more">
+          <fieldset class="group">
+            <legend data-i18n="f.trip">The trip</legend>
+            <div class="chips" id="moods"></div>
+          </fieldset>
+          <fieldset class="group">
+            <legend data-i18n="f.view">The view</legend>
+            <div class="chips" id="views"></div>
+          </fieldset>
+          <fieldset class="group group--wide">
+            <legend data-i18n="f.must">Must-haves</legend>
+            <div class="chips" id="features"></div>
+          </fieldset>
+        </div>
+
+        <div class="finder__foot">
+          <div class="toggles">
+            <label class="switch"><input type="checkbox" id="near"><span data-i18n="t.near">Walk to BTS/MRT (under 10 min)</span></label>
+            <label class="switch"><input type="checkbox" id="high"><span data-i18n="t.high">High floors (tower hotels)</span></label>
+          </div>
+          <label class="field field--q"><span data-i18n="f.sort">Sort by</span>
             <select id="sort">
               <option value="best" data-i18n="o.best">Best match</option>
               <option value="cheap" data-i18n="o.cheap">Price, low to high</option>
               <option value="dear" data-i18n="o.dear">Price, high to low</option>
               <option value="station" data-i18n="o.station">Closest to BTS/MRT</option>
             </select></label>
-        </div>
-
-        <div class="toggles">
-          <label class="switch"><input type="checkbox" id="near"><span data-i18n="t.near">Walk to BTS/MRT (under 10 min)</span></label>
-          <label class="switch"><input type="checkbox" id="high"><span data-i18n="t.high">High floors (tower hotels)</span></label>
-        </div>
-
-        <label class="field field--q"><span data-i18n="f.q">Or type a hotel name</span>
-          <input id="q" type="search" autocomplete="off" data-i18n-ph="f.qph" placeholder="e.g. Peninsula, Ari, rooftop"></label>
-
-        <div class="form-actions">
-          <button class="btn btn--primary" type="submit" data-i18n="go">Find rooms</button>
-          <button class="btn btn--ghost" type="button" id="reset" data-i18n="reset">Start over</button>
-          <button class="btn btn--ghost" type="button" id="surprise" data-i18n="surprise">Surprise me</button>
+          <label class="field field--q"><span data-i18n="f.q">Or type a hotel name</span>
+            <input id="q" type="search" autocomplete="off" data-i18n-ph="f.qph" placeholder="e.g. Peninsula, Ari, rooftop"></label>
+          <div class="form-actions">
+            <button class="btn btn--line" type="button" id="surprise" data-i18n="surprise">Surprise me</button>
+            <button class="btn btn--text" type="button" id="reset" data-i18n="reset">Start over</button>
+          </div>
         </div>
       </form>
+    </section>
+
+    <section class="steps wrap" aria-label="How it works">
+      <ol>
+        <li><span data-i18n="how1">Tell us the trip and the room you want</span></li>
+        <li><span data-i18n="how2">Compare matches by view, floor, price and station</span></li>
+        <li><span data-i18n="how3">Check live prices and send your room wishes</span></li>
+      </ol>
     </section>
 
     <section class="results wrap" id="results" aria-live="polite" hidden>
       <div class="results__head">
         <h2 id="res-h"></h2>
-        <button class="btn btn--ghost btn--sm" type="button" id="share" data-i18n="share">Copy link to this search</button>
+        <button class="btn btn--text" type="button" id="share" data-i18n="share">Copy link to this search</button>
       </div>
       <p class="results__note" id="res-note"></p>
-      <ul class="tags" id="list"></ul>
-      <button class="btn btn--ghost" type="button" id="more" hidden data-i18n="moreRes">Show more</button>
+      <ul class="rooms" id="list"></ul>
+      <button class="btn btn--line" type="button" id="more" hidden data-i18n="moreRes">Show more</button>
       <div class="extra" id="extra" hidden>
         <div class="results__head">
           <h2 id="extra-h"></h2>
-          <a class="btn btn--ghost btn--sm" id="extra-google" href="https://www.google.com/travel/search" target="_blank" rel="noopener" data-i18n="extraGoogle">All hotels on Google</a>
+          <a class="btn btn--text" id="extra-google" href="https://www.google.com/travel/search" target="_blank" rel="noopener" data-i18n="extraGoogle">All hotels on Google</a>
         </div>
         <p class="results__note" id="extra-note"></p>
-        <ul class="tags" id="extra-list"></ul>
-        <button class="btn btn--ghost" type="button" id="extra-more" hidden data-i18n="moreRes">Show more</button>
+        <ul class="ledger" id="extra-list"></ul>
+        <button class="btn btn--line" type="button" id="extra-more" hidden data-i18n="moreRes">Show more</button>
       </div>
     </section>
 
+    <figure class="band" aria-hidden="true">
+      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Sunrise%2C_Koh_Yao_Noi_%28island%29%2C_Phang_Nga_Bay%2C_Thailand.jpg/1920px-Sunrise%2C_Koh_Yao_Noi_%28island%29%2C_Phang_Nga_Bay%2C_Thailand.jpg" alt="">
+      <figcaption class="band__quote wrap"><span data-i18n="band">Sunrise over Phang Nga Bay. Ask for the room that faces it.</span></figcaption>
+    </figure>
+
     <section class="mapsec wrap" id="map" aria-labelledby="map-h">
       <div class="sec-head">
-        <h2 id="map-h" data-i18n="map.h">On the map</h2>
+        <h2 id="map-h" class="reveal" data-i18n="map.h">On the map</h2>
         <p data-i18n="map.p">Brass pins are the hand-picked hotels. Grey dots are 3,000+ more hotels from Wikidata with less detail, so check them yourself.</p>
       </div>
       <div class="map-tools">
-        <button class="btn btn--primary" type="button" id="load-map" data-i18n="map.load">Show the map</button>
+        <button class="btn btn--gold" type="button" id="load-map" data-i18n="map.load">Show the map</button>
         <label class="switch"><input type="checkbox" id="map-more"><span data-i18n="map.more">Also show the other hotels</span></label>
       </div>
       <div id="leaflet" class="leaflet-box" hidden></div>
@@ -163,11 +176,11 @@
 
     <section class="wishes wrap" id="wishes" aria-labelledby="w-h">
       <div class="sec-head">
-        <h2 id="w-h" data-i18n="w.h">Room wishes</h2>
+        <h2 id="w-h" class="reveal" data-i18n="w.h">Room wishes</h2>
         <p data-i18n="w.p">No website can promise a high floor or a garden view in advance: the hotel decides at check-in. What works is asking politely before you arrive. Tick what you want and copy the note, in English and Thai, into an email or the booking's special requests box.</p>
       </div>
       <div class="wish-grid">
-        <form class="card-form card-form--wish" id="wish-form">
+        <form class="panel" id="wish-form">
           <label class="field"><span data-i18n="w.hotel">Hotel</span>
             <select id="w-hotel"></select></label>
           <div class="row row--2">
@@ -190,8 +203,8 @@
           </div>
           <pre class="note" id="w-note" tabindex="0"></pre>
           <div class="form-actions">
-            <button class="btn btn--primary" type="button" id="w-copy" data-i18n="w.copy">Copy the note</button>
-            <a class="btn btn--ghost" id="w-mail" href="#" data-i18n="w.mail">Open in email</a>
+            <button class="btn btn--gold" type="button" id="w-copy" data-i18n="w.copy">Copy the note</button>
+            <a class="btn btn--line" id="w-mail" href="#" data-i18n="w.mail">Open in email</a>
           </div>
         </div>
       </div>
@@ -199,14 +212,14 @@
 
     <section class="saved wrap" id="saved" aria-labelledby="sv-h">
       <div class="sec-head">
-        <h2 id="sv-h" data-i18n="sv.h">Saved hotels</h2>
+        <h2 id="sv-h" class="reveal" data-i18n="sv.h">Saved hotels</h2>
         <p data-i18n="sv.p">Kept in this browser only.</p>
       </div>
-      <ul class="tags" id="saved-list"></ul>
+      <ul class="rooms" id="saved-list"></ul>
     </section>
 
     <section class="about wrap" id="about" aria-labelledby="ab-h">
-      <h2 id="ab-h" data-i18n="ab.h">How the matching works</h2>
+      <h2 id="ab-h" class="reveal" data-i18n="ab.h">How the matching works</h2>
       <div class="about__cols">
         <p data-i18n="ab.1">Each trip type a hotel suits is worth 10 points, each view 8 and each must-have 6. Being a short walk from BTS or MRT adds 3. The match is the points a hotel earned out of the most it could earn, and every point comes with a reason you can read.</p>
         <p data-i18n="ab.2">Prices are bands, not quotes: the usual lowest rate for a standard room. Rates move every day, so the Live prices buttons open Agoda, Booking.com and Google with your dates filled in.</p>
@@ -224,18 +237,18 @@
 
   <footer class="foot">
     <div class="wrap foot__in">
-      <div>
-        <p class="brand brand--foot">Stay <em>Thailand</em></p>
+      <p class="foot__mark">Stay <i>Thailand</i></p>
+      <div class="foot__cols">
         <p data-i18n="foot.by">A portfolio project by Dilshan Gulati. Plain HTML, CSS and JavaScript.</p>
+        <ul>
+          <li><a href="https://kafe-thailand.pages.dev/">Kafé Thailand</a></li>
+          <li><a href="https://thai-trips.pages.dev/">Thai Trips</a></li>
+          <li><a href="https://metro-buddy.pages.dev/">Metro Buddy</a></li>
+          <li><a href="https://dilshangulati.pages.dev/">dilshangulati.pages.dev</a></li>
+          <li><a href="https://github.com/dilshangulati07/stay-thailand">GitHub</a></li>
+        </ul>
+        <p class="credits"><span data-i18n="foot.data">Hotel locations: Wikidata (CC0) and © OpenStreetMap contributors (ODbL). Map tiles © OpenStreetMap. Prices are guides only.</span> <span data-i18n="foot.photos">Photos from Wikimedia Commons; each photo links to its author and licence.</span> <a href="https://commons.wikimedia.org/wiki/File:Sunrise,_Koh_Yao_Noi_(island),_Phang_Nga_Bay,_Thailand.jpg" target="_blank" rel="noopener">Phang Nga Bay: Vyacheslav Argenberg, CC BY 4.0</a>.</p>
       </div>
-      <ul>
-        <li><a href="https://kafe-thailand.pages.dev/">Kafé Thailand</a></li>
-        <li><a href="https://thai-trips.pages.dev/">Thai Trips</a></li>
-        <li><a href="https://metro-buddy.pages.dev/">Metro Buddy</a></li>
-        <li><a href="https://dilshangulati.pages.dev/">dilshangulati.pages.dev</a></li>
-        <li><a href="https://github.com/dilshangulati07/stay-thailand">GitHub</a></li>
-      </ul>
-      <p class="credits" data-i18n="foot.data">Hotel locations: Wikidata (CC0) and © OpenStreetMap contributors (ODbL). Map tiles © OpenStreetMap. Prices are guides only.</p>
     </div>
   </footer>
 </body>

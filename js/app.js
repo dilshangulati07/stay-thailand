@@ -1,6 +1,7 @@
 // Stay Thailand: the finder, the key-tag results, the detail sheet,
 // saved hotels and the room-wishes note. Plain ES modules, no build step.
-import { UI, LABELS, CITY_TH } from './i18n.js?v=5';
+import { UI, LABELS, CITY_TH } from './i18n.js?v=6';
+import { scene } from './scene.js?v=6';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -30,8 +31,9 @@ let lastList = [];
 let pinned = null; // { lat, lng, name } when the page was opened with #near= or #st=
 let stations = [];
 let stationById = {};
+let photos = {}; // hotel id or Wikidata id -> free Wikimedia Commons photo
 
-const DATA_V = '2026-12-10d'; // bump when data files change (they are cached for an hour)
+const DATA_V = '2026-12-10e'; // bump when data files change (they are cached for an hour)
 const WALK = 800; // metres that count as "walk to BTS/MRT" (about 10 minutes)
 const BANDS = { 1: [0, 1500], 2: [1500, 3500], 3: [3500, 8000], 4: [8000, null] };
 
@@ -46,6 +48,7 @@ async function init() {
   extra = more.rows.map(([name, name_th, lat, lng, floors, rooms, website, qid, province, district, district_th, st]) =>
     ({ name, name_th, lat, lng, floors, rooms, website, qid, province, district, district_th, st }));
   moreCount = extra.length;
+  photos = await fetch(`data/photos.json?v=${DATA_V}`).then((r) => r.json()).catch(() => ({}));
   // District centres for the Area filter, worked out from the hotels themselves
   const groups = {};
   [...hotels, ...extra].forEach((h) => {
@@ -66,6 +69,7 @@ async function init() {
     return [st.id, { name: st.name_en, name_th: st.name_th, system: st.system, color: line }];
   }));
   if (location.hash.length > 1) readHash();
+  motion();
 }
 
 /* ---------- language ---------- */
@@ -74,7 +78,8 @@ function applyLang() {
   $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
   $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
   $('#lang').textContent = lang === 'th' ? 'EN' : 'ไทย';
-  $('#counts').textContent = t('counts', hotels.length, moreCount, Object.keys(districtsOf).length);
+  $('#counts').textContent = t('countsTail', hotels.length, moreCount, Object.keys(districtsOf).length);
+  $('#count-n').textContent = (hotels.length + moreCount).toLocaleString(lang === 'th' ? 'th' : 'en');
   // chip labels
   $$('.chip[data-group]').forEach((c) => { const { group, key } = c.dataset; $('span', c).textContent = lab(group, key); });
   $$('#w-list .chip').forEach((c) => { $('span', c).textContent = LABELS.wishes[c.dataset.key][lang === 'th' ? 1 : 0]; });
@@ -211,25 +216,44 @@ function filterExtra(p) {
   else list.sort((a, b) => (b.floors || 0) + (b.rooms ? 1 : 0) + (b.website ? 1 : 0) - ((a.floors || 0) + (a.rooms ? 1 : 0) + (a.website ? 1 : 0)) || a.name.localeCompare(b.name));
   return list;
 }
-function extraCard(h) {
+function figure(h, size = 's') {
+  const ph = photos[h.id] || photos[h.qid];
+  if (!ph) return scene(h);
+  return `<img data-seed="${esc(h.id || h.qid)}" data-kind="${esc((h.views && h.views[0]) || 'city')}" src="${esc(size === 'l' ? ph.l : ph.s)}" ${size === 's' ? `srcset="${esc(ph.s)} 500w, ${esc(ph.l)} 960w" sizes="(min-width: 1080px) 400px, (min-width: 680px) 50vw, 100vw"` : ''} alt="${esc(h.name)}" loading="lazy" decoding="async">`;
+}
+function photoCredit(h) {
+  const ph = photos[h.id] || photos[h.qid];
+  return ph ? `<a class="credit" href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(t('photo'))}: ${esc(ph.by)}, ${esc(ph.lic)}</a>` : '';
+}
+const COAST = new Set(['phuket', 'krabi', 'surat-thani', 'chonburi', 'phang-nga', 'trat', 'prachuap-khiri-khan', 'rayong', 'satun', 'trang', 'ranong', 'chumphon', 'phetchaburi', 'songkhla', 'pattani', 'narathiwat', 'nakhon-si-thammarat', 'chanthaburi']);
+const HILLS = new Set(['chiang-mai', 'chiang-rai', 'mae-hong-son', 'nan', 'loei', 'phrae', 'lampang', 'phayao', 'tak', 'nakhon-ratchasima', 'kanchanaburi']);
+// The view an extra hotel probably has, for its picture: we only know where it is
+function extraView(h) {
+  if (h.floors >= 12) return h.province === 'bangkok' && h.st ? 'city' : COAST.has(h.province) ? 'sea' : 'city';
+  if (COAST.has(h.province)) return 'sea';
+  if (HILLS.has(h.province)) return 'mountain';
+  if (h.province === 'bangkok') return h.lng < 100.515 && h.lat > 13.7 && h.lat < 13.76 ? 'river' : 'city';
+  return 'garden';
+}
+function extraCard(h, i = 0) {
   const s = h.st && stationById[h.st[0]];
   const facts = [h.floors ? t('floors', h.floors) : '', h.rooms ? t('d.rooms', h.rooms) : ''].filter(Boolean);
   const place = `${lang === 'th' && h.district_th ? h.district_th : h.district} · ${provName(h.province)}`;
   const kafe = `https://kafe-thailand.pages.dev/#near=${h.lat.toFixed(5)},${h.lng.toFixed(5)}&nn=${encodeURIComponent(h.name)}`;
   const hp = { name: h.name, city: provName(h.province) };
   const d = savedDates();
-  return `<li class="tag tag--basic">
-    <div class="tag__fob"><b>i</b><small>${esc(t('basic'))}</small></div>
-    <div class="tag__body">
+  return `<li style="--i:${i % 24}">
+    <div class="ledger__fig">${figure({ ...h, id: h.qid, views: [extraView(h)] }, 's')}</div>
+    <div>
       <h3>${esc(lang === 'th' && h.name_th ? h.name_th : h.name)}</h3>
       <p class="meta">${esc(place)}${facts.length ? ` · ${esc(facts.join(' · '))}` : ''}</p>
       ${s ? stationText({ ...s, m: h.st[1] }) : ''}
-      <div class="tag__acts">
-        <a class="btn btn--ghost btn--sm" href="${esc(bookingUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
-        <a class="btn btn--ghost btn--sm" href="${esc(googleUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">Google Hotels</a>
-        <a class="btn btn--ghost btn--sm" href="${esc(mapsUrl(hp))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
-        ${h.website ? `<a class="btn btn--ghost btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
-        <a class="btn btn--ghost btn--sm" href="${esc(kafe)}">${esc(t('cafesShort'))}</a>
+      <div class="room__acts">
+        <a href="${esc(bookingUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">Booking.com</a>
+        <a href="${esc(googleUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">Google Hotels</a>
+        <a href="${esc(mapsUrl(hp))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
+        ${h.website ? `<a href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
+        <a href="${esc(kafe)}">${esc(t('cafesShort'))}</a>
       </div>
     </div>
   </li>`;
@@ -245,16 +269,16 @@ function drawExtra() {
   $('#extra-note').textContent = t('extraNote') + (asked || p.budget !== 4 || p.stars ? ` ${t('extraNoFilter')}` : '');
   const g = p.city === 'any' ? 'hotels in Thailand' : `hotels in ${provinces[p.city] ? provinces[p.city][0] : ''}`;
   $('#extra-google').href = `https://www.google.com/travel/search?q=${encodeURIComponent(g)}`;
-  $('#extra-list').innerHTML = extraList.slice(0, extraShown).map(extraCard).join('');
+  $('#extra-list').innerHTML = extraList.slice(0, extraShown).map((h, i) => extraCard(h, i)).join('');
   $('#extra-more').hidden = extraList.length <= extraShown;
 }
 function drawList() {
-  $('#list').innerHTML = lastList.slice(0, shown).map((r) => card(r.h, r)).join('');
+  $('#list').innerHTML = lastList.slice(0, shown).map((r, i) => card(r.h, r, i)).join('');
   $('#more').hidden = lastList.length <= shown;
 }
 
 /* ---------- cards ---------- */
-const keyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H4z" fill="currentColor"/><circle cx="8" cy="12" r="1.8" fill="var(--card)"/><path d="M17 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const keyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" fill="currentColor"/></svg>';
 function priceText(n) { return `<span class="price" aria-label="price band ${n} of 4">${'฿'.repeat(n)}<i>${'฿'.repeat(4 - n)}</i></span>`; }
 function bandText(n) {
   const [lo, hi] = BANDS[n]; const f = (x) => x.toLocaleString(lang === 'th' ? 'th' : 'en');
@@ -268,29 +292,32 @@ function stationText(s) {
   const how = s.m <= 1500 ? t('walk', Math.max(1, Math.round(s.m / 80))) : t('taxi', (s.m / 1000).toFixed(1));
   return `<span class="station"><i style="background:${esc(s.color)}"></i>${esc(name)} · ${esc(how)}</span>`;
 }
-function card(h, r = null) {
+function card(h, r = null, i = 0) {
   const views = h.views.map((v) => `<li class="pill pill--view">${esc(lab('views', v))}</li>`).join('');
-  const feats = h.features.filter((f) => f !== 'highfloor').slice(0, 5).map((f) => `<li class="pill">${esc(lab('features', f))}</li>`).join('');
+  const feats = h.features.filter((f) => f !== 'highfloor').slice(0, 4).map((f) => `<li class="pill">${esc(lab('features', f))}</li>`).join('');
   const high = h.floors ? `<li class="pill">${esc(t('floors', h.floors))}</li>` : h.features.includes('highfloor') ? `<li class="pill">${esc(t('highfloor'))}</li>` : '';
   const pct = r && r.pct !== null ? r.pct : null;
   const isSaved = saved.has(h.id);
-  return `<li class="tag${pct !== null && pct < 50 ? ' tag--low' : ''}">
-    <div class="tag__fob">${pct !== null ? `<b>${pct}%</b><small>${esc(t('match'))}</small>` : `<b>${h.stars || '–'}</b><small>${h.stars ? '★' : ''}</small>`}</div>
-    <div class="tag__body">
-      <div class="tag__top">
-        <div>
-          <h3><button type="button" data-open="${h.id}">${esc(lang === 'th' && h.name_th ? h.name_th : h.name)}</button></h3>
-          <p class="meta">${esc(h.area)} · ${esc(provName(h.province))} · ${h.stars ? `<span class="stars">${'★'.repeat(h.stars)}</span>` : esc(t('unrated'))} · ${priceText(h.price)}</p>
-        </div>
-        <button class="save" type="button" data-save="${h.id}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t('saved') : t('save'))}: ${esc(h.name)}">${keyIcon}</button>
-      </div>
-      <ul class="pills">${views}${high}${feats}</ul>
-      ${stationText(h.station)}
-      ${r && r.why.length ? `<p class="why">${esc(r.why.slice(0, 4).join(' · '))}</p>` : `<p class="why">${esc(h.description)}</p>`}
-      <div class="tag__acts">
-        <button class="btn btn--ghost btn--sm" type="button" data-open="${h.id}">${esc(t('details'))}</button>
-        <a class="btn btn--ghost btn--sm" href="${esc(quickPriceUrl(h))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
-      </div>
+  const name = lang === 'th' && h.name_th ? h.name_th : h.name;
+  const seal = pct !== null
+    ? `<span class="seal${pct < 50 ? ' seal--low' : ''}"><b>${pct}%</b><small>${esc(t('match'))}</small></span>`
+    : h.stars ? `<span class="seal seal--stars"><b>${h.stars}★</b></span>` : '';
+  return `<li class="room" style="--i:${i % 12}">
+    <figure class="room__fig">
+      ${figure(h)}
+      <button class="room__open" type="button" data-open="${h.id}" aria-label="${esc(t('details'))}: ${esc(name)}"></button>
+      ${seal}
+      <button class="save" type="button" data-save="${h.id}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t('saved') : t('save'))}: ${esc(h.name)}">${keyIcon}</button>
+      ${photoCredit(h)}
+    </figure>
+    <p class="room__place">${esc(h.area)} · ${esc(provName(h.province))}</p>
+    <h3><button type="button" data-open="${h.id}">${esc(name)}</button></h3>
+    <p class="room__line">${h.stars ? `<span class="stars" aria-label="${h.stars} stars">${'★'.repeat(h.stars)}</span>` : `<span>${esc(t('unrated'))}</span>`}${priceText(h.price)}${h.station ? stationText(h.station) : ''}</p>
+    <ul class="pills">${views}${high}${feats}</ul>
+    ${r && r.why.length ? `<p class="why">${esc(r.why.slice(0, 4).join(' · '))}</p>` : `<p class="why">${esc(h.description)}</p>`}
+    <div class="room__acts">
+      <a class="btn btn--gold btn--sm" href="${esc(quickPriceUrl(h))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
+      <button class="btn btn--line btn--sm" type="button" data-open="${h.id}">${esc(t('details'))}</button>
     </div>
   </li>`;
 }
@@ -366,9 +393,12 @@ function openSheet(id) {
   const now = new Date(); const inD = new Date(now.getTime() + 14 * 864e5); const outD = new Date(inD.getTime() + 2 * 864e5);
   const name = lang === 'th' && h.name_th ? h.name_th : h.name;
   $('#sheet-body').innerHTML = `
+    <figure class="sheet__fig">${figure(h, 'l')}${photoCredit(h)}</figure>
+    <div class="sheet__in">
+    <p class="meta">${esc(h.area)} · ${esc(provName(h.province))}${h.stars ? ` · <span class="stars">${'★'.repeat(h.stars)}</span>` : ''}</p>
     <h2 id="sheet-h">${esc(name)}</h2>
     ${lang === 'th' && h.name_th ? `<p class="meta">${esc(h.name)}</p>` : h.name_th ? `<p class="meta" lang="th">${esc(h.name_th)}</p>` : ''}
-    <p>${esc(h.description)}</p>
+    <p class="lead">${esc(h.description)}</p>
     <dl class="facts">
       <dt>${esc(t('d.where'))}</dt><dd>${esc(h.area)}, ${esc(cityName(h.city))}</dd>
       <dt>${esc(t('d.price'))}</dt><dd>${priceText(h.price)} ${esc(bandText(h.price))} <span class="src">${esc(t('d.priceNote'))}</span></dd>
@@ -390,15 +420,16 @@ function openSheet(id) {
     <div class="box">
       <h3>${esc(t('d.around'))}</h3>
       <div class="links">
-        <a class="btn btn--ghost btn--sm" href="${esc(kafeUrl(h))}">${esc(t('d.cafes'))}</a>
-        ${h.city === 'Bangkok' ? `<a class="btn btn--ghost btn--sm" href="${esc(metroUrl(h))}">${esc(t('d.metro'))}</a>` : ''}
-        <a class="btn btn--ghost btn--sm" href="${esc(tripsUrl(h))}">${esc(h.province === 'bangkok' ? t('d.tripOut') : t('d.trip'))}</a>
-        <a class="btn btn--ghost btn--sm" href="${esc(mapsUrl(h))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
+        <a class="btn btn--line btn--sm" href="${esc(kafeUrl(h))}">${esc(t('d.cafes'))}</a>
+        ${h.city === 'Bangkok' ? `<a class="btn btn--line btn--sm" href="${esc(metroUrl(h))}">${esc(t('d.metro'))}</a>` : ''}
+        <a class="btn btn--line btn--sm" href="${esc(tripsUrl(h))}">${esc(h.province === 'bangkok' ? t('d.tripOut') : t('d.trip'))}</a>
+        <a class="btn btn--line btn--sm" href="${esc(mapsUrl(h))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
       </div>
     </div>
-    <p><button class="btn btn--primary" type="button" data-wish="${h.id}">${esc(t('d.wish'))}</button>
-       <button class="btn btn--ghost" type="button" data-save="${h.id}" aria-pressed="${saved.has(h.id)}">${esc(saved.has(h.id) ? t('saved') : t('save'))}</button></p>
-    <p class="src">${esc(t('d.src'))}: ${h.sources.map((s) => `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a>`).join(', ')}</p>`;
+    <div class="sheet__acts"><button class="btn btn--gold" type="button" data-wish="${h.id}">${esc(t('d.wish'))}</button>
+       <button class="btn btn--line" type="button" data-save="${h.id}" aria-pressed="${saved.has(h.id)}">${esc(saved.has(h.id) ? t('saved') : t('save'))}</button></div>
+    <p class="src">${esc(t('d.src'))}: ${h.sources.map((s) => `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a>`).join(', ')}</p>
+    </div>`;
   const stay = store.get('stay-dates', null);
   if (stay && stay.in > isoDate(now)) { $('#d-in').value = stay.in; $('#d-out').value = stay.out; }
   const live = () => {
@@ -406,10 +437,10 @@ function openSheet(id) {
     if (ok) store.set('stay-dates', { in: a, out: b });
     const ag = agodaUrl(h, ok ? a : '', ok ? b : '');
     $('#live-links').innerHTML = `
-      ${ag ? `<a class="btn btn--brass btn--sm" href="${esc(ag)}" target="_blank" rel="noopener">Agoda</a>` : ''}
-      <a class="btn btn--brass btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Booking.com</a>
-      <a class="btn btn--ghost btn--sm" href="${esc(googleUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Google Hotels</a>
-      ${h.website ? `<a class="btn btn--ghost btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
+      ${ag ? `<a class="btn btn--gold btn--sm" href="${esc(ag)}" target="_blank" rel="noopener">Agoda</a>` : ''}
+      <a class="btn btn--gold btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Booking.com</a>
+      <a class="btn btn--line btn--sm" href="${esc(googleUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Google Hotels</a>
+      ${h.website ? `<a class="btn btn--line btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
       ${ag ? '' : `<p class="src">${esc(t('d.noAgoda'))}</p>`}`;
   };
   live();
@@ -577,7 +608,7 @@ function bind() {
   window.addEventListener('hashchange', readHash);
   $('#load-map').addEventListener('click', async () => {
     $('#load-map').disabled = true;
-    const m = await import('./map.js?v=5');
+    const m = await import('./map.js?v=6');
     await m.showMap({ hotels, el: $('#leaflet'), t, lang, onOpen: openSheet, more: $('#map-more') });
     $('#load-map').hidden = true;
   });
@@ -585,3 +616,37 @@ function bind() {
 
 let toastTimer;
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200); }
+
+/* ---------- motion: the bar turns solid, headings settle in, the band drifts ---------- */
+function motion() {
+  const bar = $('#topbar');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const band = $('.band img');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      bar.classList.toggle('is-solid', scrollY > 40);
+      if (band && !still) {
+        const r = band.parentElement.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) band.style.transform = `translateY(${((r.top / innerHeight) * -60).toFixed(1)}px)`;
+      }
+      ticking = false;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  // if a photo cannot load, the hotel gets its gold-line scene instead
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img.tagName === 'IMG' && img.dataset.seed) img.outerHTML = scene({ id: img.dataset.seed }, img.dataset.kind);
+  }, true);
+  onScroll();
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  $$('.reveal').forEach((el) => io.observe(el));
+  // the hotel count ticks up once, as the hero opens
+  const el = $('#count-n'); const end = hotels.length + moreCount;
+  if (still) return;
+  const t0 = performance.now(); const fmt = (n) => n.toLocaleString(lang === 'th' ? 'th' : 'en');
+  const step = (now) => { const k = Math.min(1, (now - t0) / 1600); el.textContent = fmt(Math.round(end * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}

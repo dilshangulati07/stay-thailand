@@ -31,7 +31,7 @@ export async function showMap({ hotels, el, t, lang, onOpen, more }) {
   hotels.forEach((h) => {
     const m = L.marker([h.lat, h.lng], { icon: pin, title: h.name });
     const name = lang === 'th' && h.name_th ? h.name_th : h.name;
-    m.bindPopup(`<b>${esc(name)}</b><br>${esc(h.area)}, ${esc(h.city)} · ${'฿'.repeat(h.price)}<br><button type="button" class="btn btn--ghost btn--sm" data-open="${h.id}">${esc(t('map.open'))}</button>`);
+    m.bindPopup(`<b>${esc(name)}</b><br>${esc(h.area)}, ${esc(h.city)} · ${'฿'.repeat(h.price)}<br><button type="button" class="btn btn--line btn--sm" data-open="${h.id}">${esc(t('map.open'))}</button>`);
     picks.addLayer(m);
   });
   map.addLayer(picks);
@@ -39,15 +39,15 @@ export async function showMap({ hotels, el, t, lang, onOpen, more }) {
   let others = null;
   async function toggleMore() {
     if (more.checked && !others) {
-      const d = await fetch('data/more.json?v=2026-12-10b').then((r) => r.json());
+      const d = await fetch('data/more.json?v=2026-12-10e').then((r) => r.json());
       others = L.markerClusterGroup({ maxClusterRadius: 50, disableClusteringAtZoom: 16 });
       d.rows.forEach(([name, th, lat, lng, floors, rooms, web, qid]) => {
-        const m = L.circleMarker([lat, lng], { radius: 5, color: '#6B7180', weight: 1, fillColor: '#9AA0AE', fillOpacity: 0.8 });
+        const m = L.circleMarker([lat, lng], { radius: 5, color: '#16110D', weight: 1, fillColor: '#BCAE98', fillOpacity: 0.8 });
         const facts = [floors ? t('floors', floors) : '', rooms ? t('d.rooms', rooms) : ''].filter(Boolean).join(' · ');
         const q = encodeURIComponent(name);
         m.bindPopup(`<b>${esc(lang === 'th' && th ? th : name)}</b>${facts ? `<br>${esc(facts)}` : ''}<br><small>${esc(t('more.note'))}</small><br>
           <a href="https://www.booking.com/searchresults.html?ss=${q}" target="_blank" rel="noopener">Booking.com</a> ·
-          <a href="https://www.agoda.com/search?textToSearch=${q}" target="_blank" rel="noopener">Agoda</a>${web ? ` · <a href="${esc(web)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''} ·
+          <a href="https://www.google.com/travel/search?q=${q}" target="_blank" rel="noopener">Google Hotels</a>${web ? ` · <a href="${esc(web)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''} ·
           <a href="https://www.wikidata.org/wiki/${esc(qid)}" target="_blank" rel="noopener">Wikidata</a>`);
         others.addLayer(m);
       });
