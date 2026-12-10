@@ -56,7 +56,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 530
-   }
+   },
+   "district": "Samphanthawong",
+   "district_th": "สัมพันธวงศ์"
   },
   {
    "id": "peninsula",
@@ -101,7 +103,9 @@
     "system": "BTS",
     "color": "#C9A227",
     "m": 430
-   }
+   },
+   "district": "Khlong San",
+   "district_th": "คลองสาน"
   },
   {
    "id": "four-seasons-bkk",
@@ -145,7 +149,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 890
-   }
+   },
+   "district": "Sathon",
+   "district_th": "สาทร"
   },
   {
    "id": "capella",
@@ -188,7 +194,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 700
-   }
+   },
+   "district": "Sathon",
+   "district_th": "สาทร"
   },
   {
    "id": "shangri-la-bkk",
@@ -233,7 +241,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 280
-   }
+   },
+   "district": "Samphanthawong",
+   "district_th": "สัมพันธวงศ์"
   },
   {
    "id": "royal-orchid-sheraton",
@@ -275,7 +285,9 @@
     "system": "BTS",
     "color": "#C9A227",
     "m": 510
-   }
+   },
+   "district": "Samphanthawong",
+   "district_th": "สัมพันธวงศ์"
   },
   {
    "id": "millennium-hilton",
@@ -321,7 +333,9 @@
     "system": "BTS",
     "color": "#C9A227",
     "m": 210
-   }
+   },
+   "district": "Khlong San",
+   "district_th": "คลองสาน"
   },
   {
    "id": "chatrium-riverside",
@@ -366,7 +380,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 1040
-   }
+   },
+   "district": "Sathon",
+   "district_th": "สาทร"
   },
   {
    "id": "avani-riverside",
@@ -412,7 +428,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 1700
-   }
+   },
+   "district": "Bang Kho Laem",
+   "district_th": "บางคอแหลม"
   },
   {
    "id": "anantara-riverside",
@@ -457,7 +475,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 1780
-   }
+   },
+   "district": "Bang Kho Laem",
+   "district_th": "บางคอแหลม"
   },
   {
    "id": "lebua",
@@ -501,7 +521,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 440
-   }
+   },
+   "district": "Samphanthawong",
+   "district_th": "สัมพันธวงศ์"
   },
   {
    "id": "the-siam",
@@ -549,7 +571,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 1120
-   }
+   },
+   "district": "Bang Phlat",
+   "district_th": "บางพลัด"
   },
   {
    "id": "riva-arun",
@@ -588,7 +612,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 380
-   }
+   },
+   "district": "Thon Buri",
+   "district_th": "ธนบุรี"
   },
   {
    "id": "sala-rattanakosin",
@@ -627,7 +653,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 440
-   }
+   },
+   "district": "Phra Nakhon",
+   "district_th": "พระนคร"
   },
   {
    "id": "riva-surya",
@@ -666,7 +694,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 1430
-   }
+   },
+   "district": "Phra Nakhon",
+   "district_th": "พระนคร"
   },
   {
    "id": "ibis-riverside",
@@ -706,7 +736,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 510
-   }
+   },
+   "district": "Khlong San",
+   "district_th": "คลองสาน"
   },
   {
    "id": "sukhothai",
@@ -752,7 +784,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 670
-   }
+   },
+   "district": "Bang Rak",
+   "district_th": "บางรัก"
   },
   {
    "id": "banyan-tree-bkk",
@@ -797,7 +831,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 680
-   }
+   },
+   "district": "Bang Rak",
+   "district_th": "บางรัก"
   },
   {
    "id": "dusit-thani",
@@ -840,7 +876,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 120
-   }
+   },
+   "district": "Bang Rak",
+   "district_th": "บางรัก"
   },
   {
    "id": "so-bangkok",
@@ -885,7 +923,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 280
-   }
+   },
+   "district": "Bang Rak",
+   "district_th": "บางรัก"
   },
   {
    "id": "eastin-grand-sathorn",
@@ -927,7 +967,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 80
-   }
+   },
+   "district": "Sathon",
+   "district_th": "สาทร"
   },
   {
    "id": "sindhorn-kempinski",
@@ -972,7 +1014,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 580
-   }
+   },
+   "district": "Bang Rak",
+   "district_th": "บางรัก"
   },
   {
    "id": "kimpton-maa-lai",
@@ -1017,7 +1061,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 480
-   }
+   },
+   "district": "Pathum Wan",
+   "district_th": "ปทุมวัน"
   },
   {
    "id": "park-hyatt-bkk",
@@ -1060,7 +1106,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 170
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "rosewood-bkk",
@@ -1101,7 +1149,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 50
-   }
+   },
+   "district": "Din Daeng",
+   "district_th": "ดินแดง"
   },
   {
    "id": "okura",
@@ -1144,7 +1194,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 120
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "conrad-bkk",
@@ -1188,7 +1240,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 520
-   }
+   },
+   "district": "Pathum Wan",
+   "district_th": "ปทุมวัน"
   },
   {
    "id": "siam-kempinski",
@@ -1231,7 +1285,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 330
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "anantara-siam",
@@ -1276,7 +1332,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 180
-   }
+   },
+   "district": "Pathum Wan",
+   "district_th": "ปทุมวัน"
   },
   {
    "id": "grand-hyatt-erawan",
@@ -1317,7 +1375,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 280
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "centara-grand-cw",
@@ -1361,7 +1421,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 490
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "novotel-siam",
@@ -1401,7 +1463,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 170
-   }
+   },
+   "district": "Pathum Wan",
+   "district_th": "ปทุมวัน"
   },
   {
    "id": "siam-at-siam",
@@ -1441,7 +1505,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 250
-   }
+   },
+   "district": "Pathum Wan",
+   "district_th": "ปทุมวัน"
   },
   {
    "id": "ibis-siam",
@@ -1476,7 +1542,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 50
-   }
+   },
+   "district": "Pathum Wan",
+   "district_th": "ปทุมวัน"
   },
   {
    "id": "lub-d-siam",
@@ -1511,7 +1579,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 50
-   }
+   },
+   "district": "Pathum Wan",
+   "district_th": "ปทุมวัน"
   },
   {
    "id": "pathumwan-princess",
@@ -1551,7 +1621,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 350
-   }
+   },
+   "district": "Pathum Wan",
+   "district_th": "ปทุมวัน"
   },
   {
    "id": "baiyoke-sky",
@@ -1592,7 +1664,9 @@
     "system": "ARL",
     "color": "#8E1B2E",
     "m": 160
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "amari-bangkok",
@@ -1633,7 +1707,9 @@
     "system": "ARL",
     "color": "#8E1B2E",
     "m": 500
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "marriott-marquis",
@@ -1677,7 +1753,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 620
-   }
+   },
+   "district": "Watthana",
+   "district_th": "วัฒนา"
   },
   {
    "id": "sheraton-grande",
@@ -1720,7 +1798,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 150
-   }
+   },
+   "district": "Din Daeng",
+   "district_th": "ดินแดง"
   },
   {
    "id": "137-pillars-bkk",
@@ -1767,7 +1847,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 820
-   }
+   },
+   "district": "Watthana",
+   "district_th": "วัฒนา"
   },
   {
    "id": "the-standard",
@@ -1808,7 +1890,9 @@
     "system": "BTS",
     "color": "#007A33",
     "m": 150
-   }
+   },
+   "district": "Bang Rak",
+   "district_th": "บางรัก"
   },
   {
    "id": "hotel-indigo-wireless",
@@ -1850,7 +1934,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 410
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "akyra-thonglor",
@@ -1890,7 +1976,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 780
-   }
+   },
+   "district": "Watthana",
+   "district_th": "วัฒนา"
   },
   {
    "id": "movenpick-bdms",
@@ -1932,7 +2020,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 520
-   }
+   },
+   "district": "Ratchathewi",
+   "district_th": "ราชเทวี"
   },
   {
    "id": "ad-lib",
@@ -1972,7 +2062,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 460
-   }
+   },
+   "district": "Din Daeng",
+   "district_th": "ดินแดง"
   },
   {
    "id": "s33",
@@ -2006,7 +2098,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 570
-   }
+   },
+   "district": "Watthana",
+   "district_th": "วัฒนา"
   },
   {
    "id": "ibis-suk4",
@@ -2040,7 +2134,9 @@
     "system": "BTS",
     "color": "#7AC143",
     "m": 330
-   }
+   },
+   "district": "Din Daeng",
+   "district_th": "ดินแดง"
   },
   {
    "id": "hilton-grande-asoke",
@@ -2081,7 +2177,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 190
-   }
+   },
+   "district": "Watthana",
+   "district_th": "วัฒนา"
   },
   {
    "id": "pranakorn-heritage",
@@ -2121,7 +2219,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 2050
-   }
+   },
+   "district": "Phra Nakhon",
+   "district_th": "พระนคร"
   },
   {
    "id": "raweekanlaya",
@@ -2164,7 +2264,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 2200
-   }
+   },
+   "district": "Phra Nakhon",
+   "district_th": "พระนคร"
   },
   {
    "id": "royal-rattanakosin",
@@ -2200,7 +2302,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 1330
-   }
+   },
+   "district": "Phra Nakhon",
+   "district_th": "พระนคร"
   },
   {
    "id": "shanghai-mansion",
@@ -2237,7 +2341,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 300
-   }
+   },
+   "district": "Samphanthawong",
+   "district_th": "สัมพันธวงศ์"
   },
   {
    "id": "everyday-hostel",
@@ -2270,7 +2376,9 @@
     "system": "MRT",
     "color": "#1E4F9C",
     "m": 330
-   }
+   },
+   "district": "Bang Rak",
+   "district_th": "บางรัก"
   },
   {
    "id": "novotel-svb",
@@ -2309,7 +2417,9 @@
     "system": "ARL",
     "color": "#8E1B2E",
     "m": 210
-   }
+   },
+   "district": "Lat Krabang",
+   "district_th": "ลาดกระบัง"
   },
   {
    "id": "canalis-svb",
@@ -2345,7 +2455,9 @@
     "system": "ARL",
     "color": "#8E1B2E",
     "m": 2890
-   }
+   },
+   "district": "Lat Krabang",
+   "district_th": "ลาดกระบัง"
   },
   {
    "id": "sabai-dmk",
@@ -2380,7 +2492,9 @@
     "system": "SRT",
     "color": "#D6001C",
     "m": 2210
-   }
+   },
+   "district": "Don Mueang",
+   "district_th": "ดอนเมือง"
   },
   {
    "id": "akyra-manor-cm",
@@ -2412,7 +2526,9 @@
    "sources": [
     "https://www.aleenta.com/en/",
     "https://www.wikidata.org/wiki/Q111403430"
-   ]
+   ],
+   "district": "Mueang Chiang Mai",
+   "district_th": "เมืองเชียงใหม่"
   },
   {
    "id": "aleenta-cm",
@@ -2443,7 +2559,9 @@
    "sources": [
     "https://www.aleenta.com/en/aleenta-retreat-chiang-mai/",
     "https://www.wikidata.org/wiki/Q140910848"
-   ]
+   ],
+   "district": "Mueang Chiang Mai",
+   "district_th": "เมืองเชียงใหม่"
   },
   {
    "id": "stamps-cm",
@@ -2468,7 +2586,9 @@
    "sources": [
     "https://stamps-backpackers.com/",
     "https://www.wikidata.org/wiki/Q142028250"
-   ]
+   ],
+   "district": "Mueang Chiang Mai",
+   "district_th": "เมืองเชียงใหม่"
   },
   {
    "id": "buchita-nimman",
@@ -2493,7 +2613,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q112005140"
-   ]
+   ],
+   "district": "Mueang Chiang Mai",
+   "district_th": "เมืองเชียงใหม่"
   },
   {
    "id": "the-craft-nimman",
@@ -2517,7 +2639,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q112005132"
-   ]
+   ],
+   "district": "Mueang Chiang Mai",
+   "district_th": "เมืองเชียงใหม่"
   },
   {
    "id": "granary-cm",
@@ -2547,7 +2671,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q112005162"
-   ]
+   ],
+   "district": "Mueang Chiang Mai",
+   "district_th": "เมืองเชียงใหม่"
   },
   {
    "id": "amanpuri",
@@ -2582,7 +2708,9 @@
    "sources": [
     "https://www.aman.com/resorts/amanpuri",
     "https://www.wikidata.org/wiki/Q4739921"
-   ]
+   ],
+   "district": "Thalang",
+   "district_th": "ถลาง"
   },
   {
    "id": "riu-palace-phuket",
@@ -2616,7 +2744,9 @@
    "sources": [
     "https://www.riu.com/en/hotel/tailandia/phuket/hotel-riu-palace-phuket",
     "https://www.wikidata.org/wiki/Q136366454"
-   ]
+   ],
+   "district": "Thalang",
+   "district_th": "ถลาง"
   },
   {
    "id": "hgi-bangtao",
@@ -2645,7 +2775,9 @@
    "sources": [
     "https://www.hilton.com/en/hotels/hktbtgi-hilton-garden-inn-phuket-bang-tao/",
     "https://www.wikidata.org/wiki/Q130633923"
-   ]
+   ],
+   "district": "Thalang",
+   "district_th": "ถลาง"
   },
   {
    "id": "cape-panwa",
@@ -2678,7 +2810,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q5034985"
-   ]
+   ],
+   "district": "Mueang Phuket",
+   "district_th": "เมืองภูเก็ต"
   },
   {
    "id": "rayavadee",
@@ -2713,7 +2847,9 @@
    "sources": [
     "https://www.rayavadee.com/",
     "https://www.wikidata.org/wiki/Q130909025"
-   ]
+   ],
+   "district": "Mueang Krabi",
+   "district_th": "เมืองกระบี่"
   },
   {
    "id": "railay-bay",
@@ -2747,7 +2883,9 @@
    "sources": [
     "https://www.krabi-railaybay.com/",
     "https://www.wikidata.org/wiki/Q111403647"
-   ]
+   ],
+   "district": "Mueang Krabi",
+   "district_th": "เมืองกระบี่"
   },
   {
    "id": "banyan-tree-krabi",
@@ -2781,7 +2919,9 @@
    "sources": [
     "https://www.banyantree.com/thailand/krabi",
     "https://www.wikidata.org/wiki/Q112005332"
-   ]
+   ],
+   "district": "Mueang Krabi",
+   "district_th": "เมืองกระบี่"
   },
   {
    "id": "pak-up",
@@ -2807,7 +2947,9 @@
    "sources": [
     "https://www.pakuphostel.com",
     "https://www.wikidata.org/wiki/Q50675028"
-   ]
+   ],
+   "district": "Mueang Krabi",
+   "district_th": "เมืองกระบี่"
   },
   {
    "id": "kamalaya",
@@ -2840,7 +2982,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q111403560"
-   ]
+   ],
+   "district": "Ko Samui",
+   "district_th": "เกาะสมุย"
   },
   {
    "id": "conrad-samui",
@@ -2874,7 +3018,9 @@
    "sources": [
     "https://www.hilton.com/en/hotels/usmksci-conrad-koh-samui/",
     "https://www.wikidata.org/wiki/Q67765140"
-   ]
+   ],
+   "district": "Ko Samui",
+   "district_th": "เกาะสมุย"
   },
   {
    "id": "lub-d-samui",
@@ -2904,7 +3050,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q111126487"
-   ]
+   ],
+   "district": "Ko Samui",
+   "district_th": "เกาะสมุย"
   },
   {
    "id": "beach-republic",
@@ -2934,7 +3082,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q112005279"
-   ]
+   ],
+   "district": "Ko Samui",
+   "district_th": "เกาะสมุย"
   },
   {
    "id": "royal-cliff",
@@ -2970,7 +3120,9 @@
    "sources": [
     "http://www.royalcliff.com",
     "https://www.wikidata.org/wiki/Q961796"
-   ]
+   ],
+   "district": "Bang Lamung",
+   "district_th": "บางละมุง"
   },
   {
    "id": "ambassador-jomtien",
@@ -3001,7 +3153,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q4741060"
-   ]
+   ],
+   "district": "Bang Lamung",
+   "district_th": "บางละมุง"
   },
   {
    "id": "garden-cliff",
@@ -3034,7 +3188,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q112004855"
-   ]
+   ],
+   "district": "Bang Lamung",
+   "district_th": "บางละมุง"
   },
   {
    "id": "tiennara-koh-larn",
@@ -3064,7 +3220,9 @@
    "sources": [
     "https://tiennara.com",
     "https://www.wikidata.org/wiki/Q115742212"
-   ]
+   ],
+   "district": "Bang Lamung",
+   "district_th": "บางละมุง"
   },
   {
    "id": "centara-hua-hin",
@@ -3100,7 +3258,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q7759299"
-   ]
+   ],
+   "district": "Hua Hin",
+   "district_th": "หัวหิน"
   },
   {
    "id": "aleenta-pranburi",
@@ -3133,7 +3293,9 @@
    "sources": [
     "https://www.aleenta.com/en/aleenta-hua-hin-pranburi/",
     "https://www.wikidata.org/wiki/Q140910847"
-   ]
+   ],
+   "district": "Pran Buri",
+   "district_th": "ปราณบุรี"
   },
   {
    "id": "pavilion-rim-kwai",
@@ -3165,7 +3327,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q112004807"
-   ]
+   ],
+   "district": "Sai Yok",
+   "district_th": "ไทรโยค"
   },
   {
    "id": "chuchaiburi-amphawa",
@@ -3192,7 +3356,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q112004823"
-   ]
+   ],
+   "district": "Amphawa",
+   "district_th": "อัมพวา"
   },
   {
    "id": "nan-boutique",
@@ -3223,7 +3389,9 @@
    "sources": [
     "https://www.nanboutique.com/home-1",
     "https://www.wikidata.org/wiki/Q113768864"
-   ]
+   ],
+   "district": "Phu Phiang",
+   "district_th": "ภูเพียง"
   },
   {
    "id": "sarojin",
@@ -3257,7 +3425,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q111403567"
-   ]
+   ],
+   "district": "Takua Pa",
+   "district_th": "ตะกั่วป่า"
   },
   {
    "id": "khaoyai-nature",
@@ -3287,7 +3457,9 @@
    "website": "",
    "sources": [
     "https://www.wikidata.org/wiki/Q112004831"
-   ]
+   ],
+   "district": "Wang Nam Khiao",
+   "district_th": "วังน้ำเขียว"
   }
  ]
 }

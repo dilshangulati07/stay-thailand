@@ -219,3 +219,8 @@ p { margin: 0 0 1em; }
 .marker-cluster { background: rgb(168 129 58 / .35); border-radius: 50%; }
 .marker-cluster div { width: 30px; height: 30px; margin: 5px; border-radius: 50%; background: var(--brass); color: #fff; display: grid; place-items: center; font: 700 12px var(--sans); }
 .marker-cluster span { line-height: 1; }
+
+/* Extra hotels (basic info) */
+.extra { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px dashed var(--line-strong); }
+.tag--basic .tag__fob { background: #8A93A6; }
+.tag--basic .tag__fob b { font-style: italic; }

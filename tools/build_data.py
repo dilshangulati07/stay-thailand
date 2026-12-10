@@ -76,3 +76,33 @@ print(len(out), 'picks,', len(more), 'more;', sum(1 for h in out if 'station' in
 # Stations for #st= links from Metro Buddy: [id, name_en, name_th, lat, lng, system]
 json.dump([[s['id'], s['name_en'], s['name_th'], s['lat'], s['lng'], lines[s['line']]['short']] for s in stations],
           open(os.path.join(ROOT, 'data', 'stations.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
+# ---- Give every extra hotel a province and district (nearest place in Thai Trips' list),
+# and Bangkok-area ones their nearest station.
+P = json.load(open(os.path.join(ROOT, '..', 'thai-trips', 'data', 'places.json'))) + json.load(open(os.path.join(ROOT, 'tools', 'bangkok-districts.json')))  # Bangkok's 50 districts (Wikidata)
+TT = json.load(open(os.path.join(ROOT, '..', 'thai-trips', 'data', 'trips.json')))
+dists = [p for p in P if p[5] == 'd']
+def near_place(lat, lng, pool):
+    best = None; bm = 9e9
+    for p in pool:
+        dlat = (p[3] - lat) * 111; dlng = (p[4] - lng) * 108
+        m = dlat * dlat + dlng * dlng
+        if m < bm: bm, best = m, p
+    return best
+rows = []
+for name, th, lat, lng, floors, rooms, web, qid in more:
+    prov = near_place(lat, lng, P)[2]
+    d = near_place(lat, lng, [p for p in dists if p[2] == prov] or dists)
+    st = nearest(lat, lng) if prov in ('bangkok', 'nonthaburi', 'samut-prakan', 'pathum-thani') else None
+    rows.append([name, th, lat, lng, floors, rooms, web, qid, prov, d[0], d[1], [st['id'], st['m']] if st else 0])
+for h in out:
+    d = near_place(h['lat'], h['lng'], [p for p in dists if p[2] == h['province']] or dists)
+    h['district'], h['district_th'] = d[0], d[1]
+json.dump({'meta': meta, 'hotels': out}, open(os.path.join(ROOT, 'data', 'hotels.json'), 'w'), ensure_ascii=False, indent=1)
+provs = {p['id']: [p['name_en'], p['name_th']] for p in TT['provinces']}
+json.dump({'source': 'Wikidata (CC0), query of 10 Dec 2026; province and district from Thai Trips place list',
+           'cols': ['name', 'name_th', 'lat', 'lng', 'floors', 'rooms', 'website', 'qid', 'province', 'district', 'district_th', 'station'],
+           'provinces': provs, 'rows': rows},
+          open(os.path.join(ROOT, 'data', 'more.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+from collections import Counter
+c = Counter(r[8] for r in rows); print(len(c), 'provinces;', c.most_common(12))
