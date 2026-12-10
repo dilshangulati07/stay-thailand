@@ -1,0 +1,3293 @@
+{
+ "meta": {
+  "checked": "2026-12-10",
+  "priceBands": {
+   "1": "under 1,500",
+   "2": "1,500-3,500",
+   "3": "3,500-8,000",
+   "4": "over 8,000"
+  },
+  "note": "Price bands are the usual lowest nightly rate for a standard room, in Thai baht. Check live prices before booking."
+ },
+ "hotels": [
+  {
+   "id": "mandarin-oriental",
+   "name": "Mandarin Oriental, Bangkok",
+   "name_th": "โรงแรมแมนดาริน โอเรียนเต็ล กรุงเทพ",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.72361,
+   "lng": 100.51444,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple",
+    "culture"
+   ],
+   "views": [
+    "river",
+    "garden"
+   ],
+   "features": [
+    "boat",
+    "garden",
+    "gym",
+    "heritage",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "The city's grand old riverside hotel, open since 1876, with gardens on the water and its own boat across the river to the spa.",
+   "website": "https://www.mandarinoriental.com/en/bangkok/chao-phraya-river",
+   "sources": [
+    "https://www.phuket101.net/best-riverside-hotels-in-bangkok",
+    "https://grantourismotravels.com/best-bangkok-riverside-hotels/",
+    "https://www.hotels.com/ho109288/",
+    "https://www.wikidata.org/wiki/Q1631000"
+   ],
+   "station": {
+    "id": "S6",
+    "name": "Saphan Taksin",
+    "name_th": "สะพานตากสิน",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 530
+   }
+  },
+  {
+   "id": "peninsula",
+   "name": "The Peninsula Bangkok",
+   "name_th": "โรงแรมเพนนินซูล่า",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.72291,
+   "lng": 100.51094,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "family"
+   ],
+   "views": [
+    "river",
+    "city"
+   ],
+   "features": [
+    "boat",
+    "gym",
+    "highfloor",
+    "pool",
+    "spa"
+   ],
+   "floors": 40,
+   "rooms": 0,
+   "description": "A tall tower on the Thonburi bank where every room looks over the river, with a three-level riverside pool and a free shuttle boat to Saphan Taksin.",
+   "website": "",
+   "sources": [
+    "https://www.phuket101.net/best-riverside-hotels-in-bangkok",
+    "https://thaiest.com/blog/bangkok-riverside-sha-plus-hotels",
+    "https://www.wikidata.org/wiki/Q7756548"
+   ],
+   "station": {
+    "id": "G2",
+    "name": "Charoen Nakhon",
+    "name_th": "เจริญนคร",
+    "line": "gold",
+    "system": "BTS",
+    "color": "#C9A227",
+    "m": 430
+   }
+  },
+  {
+   "id": "four-seasons-bkk",
+   "name": "Four Seasons Hotel Bangkok at Chao Phraya River",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.7119,
+   "lng": 100.5101,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple"
+   ],
+   "views": [
+    "river",
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Low-rise riverside resort in the city, built around courtyards and art, with river-view suites and a long pool.",
+   "website": "",
+   "sources": [
+    "https://www.phuket101.net/best-riverside-hotels-in-bangkok",
+    "https://www.tatlerasia.com/lifestyle/travel/luxury-hotels-bangkok-chao-phraya-river",
+    "https://www.wikidata.org/wiki/Q112004772"
+   ],
+   "station": {
+    "id": "S6",
+    "name": "Saphan Taksin",
+    "name_th": "สะพานตากสิน",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 890
+   }
+  },
+  {
+   "id": "capella",
+   "name": "Capella Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.71327,
+   "lng": 100.51116,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple",
+    "wellness"
+   ],
+   "views": [
+    "river"
+   ],
+   "features": [
+    "gym",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Small, calm riverside hotel where every room faces the water, next to the Four Seasons on Charoen Krung.",
+   "website": "",
+   "sources": [
+    "https://www.phuket101.net/best-riverside-hotels-in-bangkok",
+    "https://breathingtravel.com/14-best-bangkok-rooftop-hotel-pools/"
+   ],
+   "station": {
+    "id": "S6",
+    "name": "Saphan Taksin",
+    "name_th": "สะพานตากสิน",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 700
+   }
+  },
+  {
+   "id": "shangri-la-bkk",
+   "name": "Shangri-La Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.72127,
+   "lng": 100.51457,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "business"
+   ],
+   "views": [
+    "river",
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Big riverside hotel right by BTS Saphan Taksin and Sathorn Pier, with riverside gardens and two pools.",
+   "website": "",
+   "sources": [
+    "https://www.timeout.com/bangkok/hotels/best-riverside-hotels-in-bangkok",
+    "https://www.phuket101.net/best-riverside-hotels-in-bangkok",
+    "https://www.wikidata.org/wiki/Q111403262"
+   ],
+   "station": {
+    "id": "S6",
+    "name": "Saphan Taksin",
+    "name_th": "สะพานตากสิน",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 280
+   }
+  },
+  {
+   "id": "royal-orchid-sheraton",
+   "name": "Royal Orchid Sheraton Hotel & Towers",
+   "name_th": "โรงแรมรอยัล ออคิด (ประเทศไทย)",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.72919,
+   "lng": 100.51384,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "business"
+   ],
+   "views": [
+    "river"
+   ],
+   "features": [
+    "gym",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Long-running riverside hotel next to River City where the rooms look over the river.",
+   "website": "",
+   "sources": [
+    "https://www.agoda.com/royal-orchid-sheraton-riverside-hotel-bangkok/hotel/bangkok-th.html",
+    "https://www.phuket101.net/best-riverside-hotels-in-bangkok",
+    "https://www.wikidata.org/wiki/Q111403257"
+   ],
+   "station": {
+    "id": "G2",
+    "name": "Charoen Nakhon",
+    "name_th": "เจริญนคร",
+    "line": "gold",
+    "system": "BTS",
+    "color": "#C9A227",
+    "m": 510
+   }
+  },
+  {
+   "id": "millennium-hilton",
+   "name": "Millennium Hilton Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.72847,
+   "lng": 100.5095,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "couple",
+    "family"
+   ],
+   "views": [
+    "river",
+    "city"
+   ],
+   "features": [
+    "boat",
+    "gym",
+    "highfloor",
+    "infinity",
+    "pool",
+    "spa"
+   ],
+   "floors": 32,
+   "rooms": 0,
+   "description": "Riverside tower next to ICONSIAM with an infinity-edge pool over the river and a shuttle boat to Sathorn Pier.",
+   "website": "http://www3.hilton.com/en/hotels/thailand/millennium-hilton-bangkok-BKKHITW/index.html",
+   "sources": [
+    "https://www.expedia.com/Bangkok-Riverside-Bangkok-Hotels.0-n6160156-0.Travel-Guide-Filter-Hotels",
+    "https://www.phuket101.net/best-riverside-hotels-in-bangkok",
+    "https://www.wikidata.org/wiki/Q47518776"
+   ],
+   "station": {
+    "id": "G2",
+    "name": "Charoen Nakhon",
+    "name_th": "เจริญนคร",
+    "line": "gold",
+    "system": "BTS",
+    "color": "#C9A227",
+    "m": 210
+   }
+  },
+  {
+   "id": "chatrium-riverside",
+   "name": "Chatrium Hotel Riverside Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.70999,
+   "lng": 100.51109,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family"
+   ],
+   "views": [
+    "river",
+    "city"
+   ],
+   "features": [
+    "boat",
+    "gym",
+    "highfloor",
+    "kitchen",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Riverside tower of large rooms and suites, good for families who want space and a river view.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/landmark/th/chao-phraya-river.html",
+    "https://www.phuket101.net/best-riverside-hotels-in-bangkok",
+    "https://www.wikidata.org/wiki/Q111114592"
+   ],
+   "station": {
+    "id": "S6",
+    "name": "Saphan Taksin",
+    "name_th": "สะพานตากสิน",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 1040
+   }
+  },
+  {
+   "id": "avani-riverside",
+   "name": "Avani+ Riverside Bangkok Hotel",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.70501,
+   "lng": 100.49143,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "couple"
+   ],
+   "views": [
+    "river",
+    "city"
+   ],
+   "features": [
+    "boat",
+    "gym",
+    "highfloor",
+    "infinity",
+    "pool",
+    "rooftop",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Modern riverside tower with a rooftop infinity pool high above the river, joined to Anantara Riverside's grounds.",
+   "website": "",
+   "sources": [
+    "https://www.timeout.com/bangkok/hotels/best-riverside-hotels-in-bangkok",
+    "https://www.booking.com/landmark/th/chao-phraya-river.html",
+    "https://www.wikidata.org/wiki/Q111403267"
+   ],
+   "station": {
+    "id": "S9",
+    "name": "Pho Nimit",
+    "name_th": "โพธิ์นิมิตร",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 1700
+   }
+  },
+  {
+   "id": "anantara-riverside",
+   "name": "Anantara Riverside Bangkok Resort",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.7045,
+   "lng": 100.49197,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "wellness"
+   ],
+   "views": [
+    "river",
+    "garden"
+   ],
+   "features": [
+    "boat",
+    "garden",
+    "gym",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Resort-style hotel in tropical gardens on the river, with a big pool and a shuttle boat into town.",
+   "website": "",
+   "sources": [
+    "https://www.tatlerasia.com/lifestyle/travel/luxury-hotels-bangkok-chao-phraya-river",
+    "https://www.wikidata.org/wiki/Q647669"
+   ],
+   "station": {
+    "id": "S9",
+    "name": "Pho Nimit",
+    "name_th": "โพธิ์นิมิตร",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 1780
+   }
+  },
+  {
+   "id": "lebua",
+   "name": "lebua at State Tower",
+   "name_th": "เลอบัว แอท สเตททาวเวอร์",
+   "city": "Bangkok",
+   "area": "Silom",
+   "province": "bangkok",
+   "lat": 13.72111,
+   "lng": 100.5175,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "couple",
+    "nightlife"
+   ],
+   "views": [
+    "river",
+    "city"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "kitchen",
+    "pool",
+    "rooftop"
+   ],
+   "floors": 68,
+   "rooms": 0,
+   "description": "All-suite hotel high in State Tower, home of the Sky Bar, with river and city views from balconies.",
+   "website": "http://www.lebua.com/state-tower",
+   "sources": [
+    "https://www.expedia.com/Bangkok-Hotels-Riverside-Hotels.0-0-d178236-tRiversideHotels.Travel-Guide-Filter-Hotels",
+    "https://www.wikidata.org/wiki/Q11349080"
+   ],
+   "station": {
+    "id": "S6",
+    "name": "Saphan Taksin",
+    "name_th": "สะพานตากสิน",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 440
+   }
+  },
+  {
+   "id": "the-siam",
+   "name": "The Siam",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Dusit",
+   "province": "bangkok",
+   "lat": 13.78133,
+   "lng": 100.50557,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "culture",
+    "couple"
+   ],
+   "views": [
+    "river",
+    "garden"
+   ],
+   "features": [
+    "boat",
+    "garden",
+    "gym",
+    "heritage",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Art-deco riverside estate in the old Dusit district with villas, gardens, a Muay Thai ring and its own boat.",
+   "website": "http://www.thesiamhotel.com/",
+   "sources": [
+    "https://www.tatlerasia.com/lifestyle/travel/luxury-hotels-bangkok-chao-phraya-river",
+    "https://grantourismotravels.com/best-bangkok-riverside-hotels/",
+    "https://www.wikidata.org/wiki/Q66426721"
+   ],
+   "station": {
+    "id": "BL07",
+    "name": "Bang Phlat",
+    "name_th": "บางพลัด",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 1120
+   }
+  },
+  {
+   "id": "riva-arun",
+   "name": "Riva Arun Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Old Town",
+   "province": "bangkok",
+   "lat": 13.74487,
+   "lng": 100.49111,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "culture",
+    "couple"
+   ],
+   "views": [
+    "river"
+   ],
+   "features": [
+    "rooftop"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Small hotel by Tha Tien pier with rooms and a rooftop bar looking across to Wat Arun.",
+   "website": "",
+   "sources": [
+    "https://thaiest.com/blog/bangkok-riverside-sha-plus-hotels?rCH=2",
+    "https://www.wikidata.org/wiki/Q111863005"
+   ],
+   "station": {
+    "id": "BL31",
+    "name": "Sanam Chai",
+    "name_th": "สนามไชย",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 380
+   }
+  },
+  {
+   "id": "sala-rattanakosin",
+   "name": "Sala Rattanakosin Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Old Town",
+   "province": "bangkok",
+   "lat": 13.7454,
+   "lng": 100.49074,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "culture",
+    "couple"
+   ],
+   "views": [
+    "river"
+   ],
+   "features": [
+    "rooftop"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Boutique hotel next to Wat Pho on the river, with rooms and a rooftop facing Wat Arun.",
+   "website": "",
+   "sources": [
+    "https://grantourismotravels.com/best-bangkok-riverside-hotels/",
+    "https://www.wikidata.org/wiki/Q111403229"
+   ],
+   "station": {
+    "id": "BL31",
+    "name": "Sanam Chai",
+    "name_th": "สนามไชย",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 440
+   }
+  },
+  {
+   "id": "riva-surya",
+   "name": "Riva Surya Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Old Town",
+   "province": "bangkok",
+   "lat": 13.76201,
+   "lng": 100.49311,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "culture",
+    "couple"
+   ],
+   "views": [
+    "river"
+   ],
+   "features": [
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Riverside hotel on Phra Athit Road near Khao San, with a pool beside the river.",
+   "website": "",
+   "sources": [
+    "https://grantourismotravels.com/best-bangkok-riverside-hotels/",
+    "https://www.wikidata.org/wiki/Q111403161"
+   ],
+   "station": {
+    "id": "BL05",
+    "name": "Bang Yi Khan",
+    "name_th": "บางยี่ขัน",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 1430
+   }
+  },
+  {
+   "id": "ibis-riverside",
+   "name": "ibis Bangkok Riverside",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Riverside",
+   "province": "bangkok",
+   "lat": 13.71738,
+   "lng": 100.50969,
+   "stars": 3,
+   "price": 2,
+   "moods": [
+    "budget",
+    "family"
+   ],
+   "views": [
+    "river"
+   ],
+   "features": [
+    "boat",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Low-cost riverside option with a pool on the water and a shuttle boat to the BTS pier.",
+   "website": "",
+   "sources": [
+    "https://trip101.com/article/hotels-on-the-river-in-bangkok",
+    "https://www.trip.com/hotels/bangkok-chao-phraya/hotels-c359m6789956/"
+   ],
+   "station": {
+    "id": "S6",
+    "name": "Saphan Taksin",
+    "name_th": "สะพานตากสิน",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 510
+   }
+  },
+  {
+   "id": "sukhothai",
+   "name": "The Sukhothai Bangkok",
+   "name_th": "โรงแรมสุโขทัย กรุงเทพ",
+   "city": "Bangkok",
+   "area": "Sathorn",
+   "province": "bangkok",
+   "lat": 13.7234,
+   "lng": 100.53864,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple",
+    "wellness"
+   ],
+   "views": [
+    "garden",
+    "pool"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Calm low-rise hotel on South Sathorn set in landscaped gardens and lotus ponds, close to MRT Lumphini.",
+   "website": "https://www.sukhothai.com/bangkok",
+   "sources": [
+    "https://www.slh.com/hotels/the-sukhothai-bangkok/",
+    "https://qantas.com/travelinsider/en/explore/asia/thailand/bangkok/the-sukhothai-hotel-review.html",
+    "https://www.wikidata.org/wiki/Q11306576"
+   ],
+   "station": {
+    "id": "BL26",
+    "name": "Si Lom",
+    "name_th": "สีลม",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 670
+   }
+  },
+  {
+   "id": "banyan-tree-bkk",
+   "name": "Banyan Tree Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Sathorn",
+   "province": "bangkok",
+   "lat": 13.72364,
+   "lng": 100.53969,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "couple",
+    "wellness",
+    "nightlife"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "pool",
+    "rooftop",
+    "spa"
+   ],
+   "floors": 61,
+   "rooms": 0,
+   "description": "Slim Sathorn tower with the Vertigo rooftop bar and restaurant at the top and a well-known spa.",
+   "website": "",
+   "sources": [
+    "https://www.therooftopguide.com/rooftop-pools/best-rooftop-pools-at-hotels-in-bangkok.html",
+    "https://thaiest.com/en/blog/best-rooftop-pools-infinity-pools-in-bangkok-hotels",
+    "https://www.wikidata.org/wiki/Q11328466"
+   ],
+   "station": {
+    "id": "BL26",
+    "name": "Si Lom",
+    "name_th": "สีลม",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 680
+   }
+  },
+  {
+   "id": "dusit-thani",
+   "name": "Dusit Thani Bangkok",
+   "name_th": "โรงแรมดุสิตธานี กรุงเทพฯ",
+   "city": "Bangkok",
+   "area": "Silom",
+   "province": "bangkok",
+   "lat": 13.72817,
+   "lng": 100.5375,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "business"
+   ],
+   "views": [
+    "garden",
+    "city"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "The rebuilt Dusit Thani, reopened opposite Lumphini Park at the Dusit Central Park development, with a rooftop park.",
+   "website": "",
+   "sources": [
+    "https://sethlui.com/?p=226992",
+    "https://www.wikidata.org/wiki/Q6673698"
+   ],
+   "station": {
+    "id": "BL26",
+    "name": "Si Lom",
+    "name_th": "สีลม",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 120
+   }
+  },
+  {
+   "id": "so-bangkok",
+   "name": "SO/ Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Sathorn",
+   "province": "bangkok",
+   "lat": 13.72623,
+   "lng": 100.54319,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "couple",
+    "nightlife"
+   ],
+   "views": [
+    "garden",
+    "city"
+   ],
+   "features": [
+    "gym",
+    "infinity",
+    "pool",
+    "rooftop",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Playful design hotel facing Lumphini Park, with an infinity pool over the park.",
+   "website": "",
+   "sources": [
+    "https://www.luxurytraveladvisor.com/hotels/top-10-best-bangkok-hotels-rooftop-pools",
+    "https://thaiest.com/en/blog/best-rooftop-pools-infinity-pools-in-bangkok-hotels",
+    "https://www.wikidata.org/wiki/Q111403234"
+   ],
+   "station": {
+    "id": "BL25",
+    "name": "Lumphini",
+    "name_th": "ลุมพินี",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 280
+   }
+  },
+  {
+   "id": "eastin-grand-sathorn",
+   "name": "Eastin Grand Hotel Sathorn",
+   "name_th": "โรงแรมอีสติน แกรนด์ สาทร",
+   "city": "Bangkok",
+   "area": "Sathorn",
+   "province": "bangkok",
+   "lat": 13.71876,
+   "lng": 100.52195,
+   "stars": 5,
+   "price": 2,
+   "moods": [
+    "business",
+    "couple"
+   ],
+   "views": [
+    "city",
+    "river"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Tower joined to BTS Surasak, with a high-up pool looking across to the State Tower dome.",
+   "website": "",
+   "sources": [
+    "https://theculturetrip.com/asia/thailand/articles/the-9-best-hotel-swimming-pools-in-bangkok",
+    "https://www.wikidata.org/wiki/Q111403261"
+   ],
+   "station": {
+    "id": "S5",
+    "name": "Surasak",
+    "name_th": "สุรศักดิ์",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 80
+   }
+  },
+  {
+   "id": "sindhorn-kempinski",
+   "name": "Sindhorn Kempinski Hotel Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Lumpini",
+   "province": "bangkok",
+   "lat": 13.73651,
+   "lng": 100.54391,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "wellness",
+    "family"
+   ],
+   "views": [
+    "garden",
+    "city"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "kitchen",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Newer luxury hotel in the green Sindhorn Village next to Lumphini Park, with a large pool and wellness floor.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html",
+    "https://www.wikidata.org/wiki/Q111862997"
+   ],
+   "station": {
+    "id": "S1",
+    "name": "Ratchadamri",
+    "name_th": "ราชดำริ",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 580
+   }
+  },
+  {
+   "id": "kimpton-maa-lai",
+   "name": "Kimpton Maa-Lai Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Lumpini",
+   "province": "bangkok",
+   "lat": 13.73766,
+   "lng": 100.54352,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "family",
+    "couple"
+   ],
+   "views": [
+    "garden",
+    "city"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "kids",
+    "kitchen",
+    "pets",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Leafy hotel on Langsuan with gardens and pools, big rooms and residences, and a pet-friendly policy.",
+   "website": "",
+   "sources": [
+    "https://sethlui.com/?p=226992"
+   ],
+   "station": {
+    "id": "S1",
+    "name": "Ratchadamri",
+    "name_th": "ราชดำริ",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 480
+   }
+  },
+  {
+   "id": "park-hyatt-bkk",
+   "name": "Park Hyatt Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Ploenchit",
+   "province": "bangkok",
+   "lat": 13.74358,
+   "lng": 100.5475,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "business"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "pool",
+    "rooftop",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Hotel above Central Embassy mall with the Penthouse rooftop bar and a skyline pool.",
+   "website": "",
+   "sources": [
+    "https://www.therooftopguide.com/rooftop-pools/best-rooftop-pools-at-hotels-in-bangkok.html",
+    "https://www.wikidata.org/wiki/Q111403155"
+   ],
+   "station": {
+    "id": "E2",
+    "name": "Phloen Chit",
+    "name_th": "เพลินจิต",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 170
+   }
+  },
+  {
+   "id": "rosewood-bkk",
+   "name": "Rosewood Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Ploenchit",
+   "province": "bangkok",
+   "lat": 13.74354,
+   "lng": 100.54899,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Distinctive tilted tower on Ploenchit with plunge pools in some suites, near BTS Phloen Chit.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html"
+   ],
+   "station": {
+    "id": "E2",
+    "name": "Phloen Chit",
+    "name_th": "เพลินจิต",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 50
+   }
+  },
+  {
+   "id": "okura",
+   "name": "The Okura Prestige Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Ploenchit",
+   "province": "bangkok",
+   "lat": 13.74261,
+   "lng": 100.54794,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "business",
+    "couple"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "infinity",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Japanese-run hotel in Park Ventures with a 25-metre infinity pool on the 25th floor, linked to BTS Phloen Chit.",
+   "website": "https://www.okurabangkok.com/en/index.html",
+   "sources": [
+    "https://thaiest.com/en/blog/best-rooftop-pools-infinity-pools-in-bangkok-hotels",
+    "https://www.wikidata.org/wiki/Q11293150"
+   ],
+   "station": {
+    "id": "E2",
+    "name": "Phloen Chit",
+    "name_th": "เพลินจิต",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 120
+   }
+  },
+  {
+   "id": "conrad-bkk",
+   "name": "Conrad Bangkok",
+   "name_th": "โรงแรมคอนราด กรุงเทพ",
+   "city": "Bangkok",
+   "area": "Ploenchit",
+   "province": "bangkok",
+   "lat": 13.73842,
+   "lng": 100.54814,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "business",
+    "family"
+   ],
+   "views": [
+    "city",
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "All Seasons Place hotel on Wireless Road with gardens around the pool and skyline views.",
+   "website": "https://www.hilton.com/en/hotels/bkkcici-conrad-bangkok/",
+   "sources": [
+    "https://sethlui.com/?p=226992",
+    "https://www.wikidata.org/wiki/Q11303288"
+   ],
+   "station": {
+    "id": "E2",
+    "name": "Phloen Chit",
+    "name_th": "เพลินจิต",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 520
+   }
+  },
+  {
+   "id": "siam-kempinski",
+   "name": "Siam Kempinski Hotel Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Siam",
+   "province": "bangkok",
+   "lat": 13.74854,
+   "lng": 100.53482,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "family"
+   ],
+   "views": [
+    "garden",
+    "pool"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Resort-style hotel behind Siam Paragon with several pools in landscaped gardens.",
+   "website": "",
+   "sources": [
+    "https://layla.ai/hotels/bangkok.-hotel-with-garden-and-pool/01J8TYZVS0SA8MRQR77KMP6A8T"
+   ],
+   "station": {
+    "id": "CEN",
+    "name": "Siam",
+    "name_th": "สยาม",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 330
+   }
+  },
+  {
+   "id": "anantara-siam",
+   "name": "Anantara Siam Bangkok Hotel",
+   "name_th": "โรงแรมอนันตรา สยาม กรุงเทพฯ",
+   "city": "Bangkok",
+   "area": "Ratchaprasong",
+   "province": "bangkok",
+   "lat": 13.74092,
+   "lng": 100.54012,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "culture"
+   ],
+   "views": [
+    "garden",
+    "pool"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "heritage",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Classic Thai-style hotel on Ratchadamri with a garden pool and garden pool villas, by BTS Ratchadamri.",
+   "website": "https://www.anantara.com/en/siam-bangkok",
+   "sources": [
+    "https://www.anantara.com/en/siam-bangkok/garden-pool-villas-at-anantara-siam-bangkok",
+    "https://www.wikidata.org/wiki/Q21479774"
+   ],
+   "station": {
+    "id": "S1",
+    "name": "Ratchadamri",
+    "name_th": "ราชดำริ",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 180
+   }
+  },
+  {
+   "id": "grand-hyatt-erawan",
+   "name": "Grand Hyatt Erawan Bangkok",
+   "name_th": "โรงแรมแกรนด์ ไฮแอท เอราวัณ",
+   "city": "Bangkok",
+   "area": "Ratchaprasong",
+   "province": "bangkok",
+   "lat": 13.74333,
+   "lng": 100.54056,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "business",
+    "family"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Big hotel next to the Erawan Shrine and BTS Chit Lom, in the middle of the shopping district.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html",
+    "https://www.wikidata.org/wiki/Q11300359"
+   ],
+   "station": {
+    "id": "E1",
+    "name": "Chit Lom",
+    "name_th": "ชิดลม",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 280
+   }
+  },
+  {
+   "id": "centara-grand-cw",
+   "name": "Centara Grand at CentralWorld",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Ratchaprasong",
+   "province": "bangkok",
+   "lat": 13.74742,
+   "lng": 100.53832,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "nightlife"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "kids",
+    "pool",
+    "rooftop",
+    "spa"
+   ],
+   "floors": 55,
+   "rooms": 0,
+   "description": "Tall tower on top of CentralWorld with the Red Sky rooftop bar and a family pool.",
+   "website": "",
+   "sources": [
+    "https://www.therooftopguide.com/rooftop-pools/best-rooftop-pools-at-hotels-in-bangkok.html",
+    "https://www.wikidata.org/wiki/Q111403148"
+   ],
+   "station": {
+    "id": "CEN",
+    "name": "Siam",
+    "name_th": "สยาม",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 490
+   }
+  },
+  {
+   "id": "novotel-siam",
+   "name": "Novotel Bangkok on Siam Square",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Siam",
+   "province": "bangkok",
+   "lat": 13.74426,
+   "lng": 100.53484,
+   "stars": 4,
+   "price": 2,
+   "moods": [
+    "family",
+    "budget"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Mid-range hotel in Siam Square, a short walk to BTS Siam and the malls.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html",
+    "https://www.wikidata.org/wiki/Q111403187"
+   ],
+   "station": {
+    "id": "CEN",
+    "name": "Siam",
+    "name_th": "สยาม",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 170
+   }
+  },
+  {
+   "id": "siam-at-siam",
+   "name": "Siam@Siam Design Hotel Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Siam",
+   "province": "bangkok",
+   "lat": 13.74723,
+   "lng": 100.52691,
+   "stars": 4,
+   "price": 2,
+   "moods": [
+    "couple",
+    "budget"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "pool",
+    "rooftop"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Industrial-style design hotel by BTS National Stadium with a rooftop pool.",
+   "website": "",
+   "sources": [
+    "https://gretastravels.com/best-rooftop-pool-hotels-in-bangkok"
+   ],
+   "station": {
+    "id": "W1",
+    "name": "National Stadium",
+    "name_th": "สนามกีฬาแห่งชาติ",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 250
+   }
+  },
+  {
+   "id": "ibis-siam",
+   "name": "ibis Bangkok Siam",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Siam",
+   "province": "bangkok",
+   "lat": 13.74697,
+   "lng": 100.529,
+   "stars": 3,
+   "price": 2,
+   "moods": [
+    "budget"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Simple rooms right next to BTS National Stadium, walking distance to MBK.",
+   "website": "",
+   "sources": [
+    "https://all.accor.com/a/en/experiences/bangkok-budget-hotels.html"
+   ],
+   "station": {
+    "id": "W1",
+    "name": "National Stadium",
+    "name_th": "สนามกีฬาแห่งชาติ",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 50
+   }
+  },
+  {
+   "id": "lub-d-siam",
+   "name": "Lub d Bangkok Siam",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Siam",
+   "province": "bangkok",
+   "lat": 13.7467,
+   "lng": 100.52867,
+   "stars": 0,
+   "price": 1,
+   "moods": [
+    "budget",
+    "nightlife"
+   ],
+   "views": [],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Social hostel with dorms and private rooms by BTS National Stadium.",
+   "website": "",
+   "sources": [
+    "https://www.klook.com/blog/cheap-bangkok-hotels",
+    "https://www.wikidata.org/wiki/Q111114476"
+   ],
+   "station": {
+    "id": "W1",
+    "name": "National Stadium",
+    "name_th": "สนามกีฬาแห่งชาติ",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 50
+   }
+  },
+  {
+   "id": "pathumwan-princess",
+   "name": "Pathumwan Princess Hotel",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Siam",
+   "province": "bangkok",
+   "lat": 13.74346,
+   "lng": 100.5297,
+   "stars": 4,
+   "price": 2,
+   "moods": [
+    "family",
+    "budget"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "kids",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Family-friendly hotel joined to MBK Center with a pool and kids' area.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html"
+   ],
+   "station": {
+    "id": "W1",
+    "name": "National Stadium",
+    "name_th": "สนามกีฬาแห่งชาติ",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 350
+   }
+  },
+  {
+   "id": "baiyoke-sky",
+   "name": "Baiyoke Sky Hotel",
+   "name_th": "โรงแรมใบหยก",
+   "city": "Bangkok",
+   "area": "Pratunam",
+   "province": "bangkok",
+   "lat": 13.75417,
+   "lng": 100.54056,
+   "stars": 4,
+   "price": 2,
+   "moods": [
+    "family",
+    "budget"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "highfloor",
+    "pool",
+    "rooftop"
+   ],
+   "floors": 88,
+   "rooms": 0,
+   "description": "Rooms high in one of Bangkok's tallest towers, with an observation deck at the top, in the Pratunam market area.",
+   "website": "https://baiyokesky.baiyokehotel.com/",
+   "sources": [
+    "https://baiyokesky.baiyokehotel.com/",
+    "https://www.wikidata.org/wiki/Q2880011"
+   ],
+   "station": {
+    "id": "A7",
+    "name": "Ratchaprarop",
+    "name_th": "ราชปรารภ",
+    "line": "arl",
+    "system": "ARL",
+    "color": "#8E1B2E",
+    "m": 160
+   }
+  },
+  {
+   "id": "amari-bangkok",
+   "name": "Amari Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Pratunam",
+   "province": "bangkok",
+   "lat": 13.7509,
+   "lng": 100.53974,
+   "stars": 4,
+   "price": 2,
+   "moods": [
+    "family",
+    "business"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "kids",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Big Petchaburi Road hotel near Pratunam and the Airport Rail Link at Ratchaprarop.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html",
+    "https://www.wikidata.org/wiki/Q11284909"
+   ],
+   "station": {
+    "id": "A7",
+    "name": "Ratchaprarop",
+    "name_th": "ราชปรารภ",
+    "line": "arl",
+    "system": "ARL",
+    "color": "#8E1B2E",
+    "m": 500
+   }
+  },
+  {
+   "id": "marriott-marquis",
+   "name": "Bangkok Marriott Marquis Queen's Park",
+   "name_th": "โรงแรมแบงค็อก แมริออท มาร์คีส์ ควีนส์ปาร์ค",
+   "city": "Bangkok",
+   "area": "Sukhumvit",
+   "province": "bangkok",
+   "lat": 13.72722,
+   "lng": 100.565,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "business"
+   ],
+   "views": [
+    "garden",
+    "city"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Huge Sukhumvit 22 hotel next to Benjasiri Park, near BTS Phrom Phong and the QSNCC.",
+   "website": "http://www.imperialhotels.com/imperialqueenspark/default-en.html",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html",
+    "https://www.wikidata.org/wiki/Q15228592"
+   ],
+   "station": {
+    "id": "E5",
+    "name": "Phrom Phong",
+    "name_th": "พร้อมพงษ์",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 620
+   }
+  },
+  {
+   "id": "sheraton-grande",
+   "name": "Sheraton Grande Sukhumvit",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Sukhumvit",
+   "province": "bangkok",
+   "lat": 13.73754,
+   "lng": 100.55909,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "business",
+    "couple"
+   ],
+   "views": [
+    "city",
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Asok hotel linked to BTS Asok, with a garden-style pool on a lower floor.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html",
+    "https://www.wikidata.org/wiki/Q11306972"
+   ],
+   "station": {
+    "id": "E4",
+    "name": "Asok",
+    "name_th": "อโศก",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 150
+   }
+  },
+  {
+   "id": "137-pillars-bkk",
+   "name": "137 Pillars Suites & Residences Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Sukhumvit",
+   "province": "bangkok",
+   "lat": 13.73755,
+   "lng": 100.57179,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple",
+    "family"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "infinity",
+    "kitchen",
+    "pool",
+    "rooftop",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "All-suite hotel on Sukhumvit 39 with a rooftop infinity pool and serviced residences with kitchens.",
+   "website": "",
+   "sources": [
+    "https://thaiest.com/en/blog/best-rooftop-pools-infinity-pools-in-bangkok-hotels",
+    "https://breathingtravel.com/14-best-bangkok-rooftop-hotel-pools/",
+    "https://www.wikidata.org/wiki/Q111862958"
+   ],
+   "station": {
+    "id": "E5",
+    "name": "Phrom Phong",
+    "name_th": "พร้อมพงษ์",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 820
+   }
+  },
+  {
+   "id": "the-standard",
+   "name": "The Standard, Bangkok Mahanakhon",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Silom",
+   "province": "bangkok",
+   "lat": 13.72315,
+   "lng": 100.52808,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "nightlife",
+    "couple"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "pets",
+    "pool",
+    "rooftop"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Colourful design hotel at the base of the King Power Mahanakhon tower, next to BTS Chong Nonsi.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html"
+   ],
+   "station": {
+    "id": "S3",
+    "name": "Chong Nonsi",
+    "name_th": "ช่องนนทรี",
+    "line": "silom",
+    "system": "BTS",
+    "color": "#007A33",
+    "m": 150
+   }
+  },
+  {
+   "id": "hotel-indigo-wireless",
+   "name": "Hotel Indigo Bangkok Wireless Road",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Ploenchit",
+   "province": "bangkok",
+   "lat": 13.73978,
+   "lng": 100.54723,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "couple",
+    "business"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "infinity",
+    "pool",
+    "rooftop"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Design hotel on Wireless Road with a glass-edged rooftop pool, near BTS Phloen Chit.",
+   "website": "",
+   "sources": [
+    "https://thaiest.com/en/blog/best-rooftop-pools-infinity-pools-in-bangkok-hotels",
+    "https://www.wikidata.org/wiki/Q111403188"
+   ],
+   "station": {
+    "id": "E2",
+    "name": "Phloen Chit",
+    "name_th": "เพลินจิต",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 410
+   }
+  },
+  {
+   "id": "akyra-thonglor",
+   "name": "Akyra Thonglor Bangkok",
+   "name_th": "อคีรา ทองหล่อ กรุงเทพ",
+   "city": "Bangkok",
+   "area": "Thonglor",
+   "province": "bangkok",
+   "lat": 13.73058,
+   "lng": 100.58168,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "couple",
+    "nightlife"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "pool",
+    "rooftop"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Thonglor boutique hotel with a rooftop pool, in the middle of the area's bars and restaurants.",
+   "website": "",
+   "sources": [
+    "https://www.aleenta.com/en/",
+    "https://www.wikidata.org/wiki/Q111403178"
+   ],
+   "station": {
+    "id": "E6",
+    "name": "Thong Lo",
+    "name_th": "ทองหล่อ",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 780
+   }
+  },
+  {
+   "id": "movenpick-bdms",
+   "name": "Mövenpick BDMS Wellness Resort Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Ploenchit",
+   "province": "bangkok",
+   "lat": 13.7475,
+   "lng": 100.54739,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "wellness",
+    "family"
+   ],
+   "views": [
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Wellness hotel on Wireless Road with a garden, pool and big spa, tied to the BDMS hospital group.",
+   "website": "",
+   "sources": [
+    "https://www.expedia.com/cn/Bangkok-Hotels-Movenpick-BDMS-Wellness-Resort-Bangkok.h3506.Hotel-Information",
+    "https://www.aol.com/articles/best-budget-friendly-hotels-bangkok-101629855.html"
+   ],
+   "station": {
+    "id": "E2",
+    "name": "Phloen Chit",
+    "name_th": "เพลินจิต",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 520
+   }
+  },
+  {
+   "id": "ad-lib",
+   "name": "Ad Lib Hotel Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Sukhumvit",
+   "province": "bangkok",
+   "lat": 13.74507,
+   "lng": 100.55275,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "couple"
+   ],
+   "views": [
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "pool",
+    "quiet"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Quiet hideaway on Sukhumvit Soi 1 around a green courtyard with a pool, near BTS Phloen Chit.",
+   "website": "",
+   "sources": [
+    "https://www.expedia.com/cn/Bangkok-Hotels-Ad-Lib.h7684258.Hotel-Information",
+    "https://www.wikidata.org/wiki/Q111403131"
+   ],
+   "station": {
+    "id": "E2",
+    "name": "Phloen Chit",
+    "name_th": "เพลินจิต",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 460
+   }
+  },
+  {
+   "id": "s33",
+   "name": "S33 Compact Sukhumvit Hotel",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Sukhumvit",
+   "province": "bangkok",
+   "lat": 13.73489,
+   "lng": 100.56707,
+   "stars": 3,
+   "price": 1,
+   "moods": [
+    "budget",
+    "business"
+   ],
+   "views": [],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Clean, minimal budget hotel about 500 m from BTS Phrom Phong.",
+   "website": "",
+   "sources": [
+    "https://bangkokpost.com/thailand/pr/1783109/5-best-budget-hotels-in-bangkok-near-bts-station"
+   ],
+   "station": {
+    "id": "E5",
+    "name": "Phrom Phong",
+    "name_th": "พร้อมพงษ์",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 570
+   }
+  },
+  {
+   "id": "ibis-suk4",
+   "name": "ibis Bangkok Sukhumvit 4",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Sukhumvit",
+   "province": "bangkok",
+   "lat": 13.73799,
+   "lng": 100.55352,
+   "stars": 3,
+   "price": 1,
+   "moods": [
+    "budget",
+    "nightlife"
+   ],
+   "views": [],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Low-cost hotel on lively Sukhumvit Soi 4, a short walk from BTS Nana.",
+   "website": "",
+   "sources": [
+    "https://all.accor.com/a/en/experiences/bangkok-budget-hotels.html"
+   ],
+   "station": {
+    "id": "E3",
+    "name": "Nana",
+    "name_th": "นานา",
+    "line": "sukhumvit",
+    "system": "BTS",
+    "color": "#7AC143",
+    "m": 330
+   }
+  },
+  {
+   "id": "hilton-grande-asoke",
+   "name": "Hilton Bangkok Grande Asoke",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Sukhumvit",
+   "province": "bangkok",
+   "lat": 13.73889,
+   "lng": 100.56209,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "business",
+    "family"
+   ],
+   "views": [
+    "city"
+   ],
+   "features": [
+    "gym",
+    "highfloor",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 325,
+   "description": "Newer tower near BTS Asok and MRT Sukhumvit with 325 rooms.",
+   "website": "https://www.hilton.com/en/hotels/bkkashi-hilton-bangkok-grande-asoke/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/bkkashi-hilton-bangkok-grande-asoke/",
+    "https://www.wikidata.org/wiki/Q124359183"
+   ],
+   "station": {
+    "id": "BL22",
+    "name": "Sukhumvit",
+    "name_th": "สุขุมวิท",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 190
+   }
+  },
+  {
+   "id": "pranakorn-heritage",
+   "name": "Pranakorn Heritage Hotel",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Old Town",
+   "province": "bangkok",
+   "lat": 13.7651,
+   "lng": 100.50582,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "culture",
+    "couple"
+   ],
+   "views": [
+    "garden",
+    "pool"
+   ],
+   "features": [
+    "garden",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Old Town hotel about 2 km from Wat Saket, with an outdoor pool, garden and terrace.",
+   "website": "",
+   "sources": [
+    "https://www.booking.com/luxury/city/th/bangkok.html"
+   ],
+   "station": {
+    "id": "BL30",
+    "name": "Sam Yot",
+    "name_th": "สามยอด",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 2050
+   }
+  },
+  {
+   "id": "raweekanlaya",
+   "name": "The Raweekanlaya Hotel Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Dusit",
+   "province": "bangkok",
+   "lat": 13.76772,
+   "lng": 100.50503,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "culture",
+    "wellness"
+   ],
+   "views": [
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Peaceful hotel in the Dusit/Samsen area with a garden, spa and pool.",
+   "website": "",
+   "sources": [
+    "https://hotels.com/ho551524/the-raweekanlaya-hotel-bangkok-bangkok-thailand",
+    "https://www.wikidata.org/wiki/Q111854894"
+   ],
+   "station": {
+    "id": "BL06",
+    "name": "Sirindhorn",
+    "name_th": "สิรินธร",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 2200
+   }
+  },
+  {
+   "id": "royal-rattanakosin",
+   "name": "Royal Rattanakosin Hotel",
+   "name_th": "โรงแรมรัตนโกสินทร์",
+   "city": "Bangkok",
+   "area": "Old Town",
+   "province": "bangkok",
+   "lat": 13.75708,
+   "lng": 100.49561,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "culture",
+    "budget"
+   ],
+   "views": [],
+   "features": [
+    "heritage"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Long-standing hotel on Ratchadamnoen Avenue by Democracy Monument, walking distance to Khao San.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q13027475"
+   ],
+   "station": {
+    "id": "BL30",
+    "name": "Sam Yot",
+    "name_th": "สามยอด",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 1330
+   }
+  },
+  {
+   "id": "shanghai-mansion",
+   "name": "Shanghai Mansion Bangkok",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Chinatown",
+   "province": "bangkok",
+   "lat": 13.73981,
+   "lng": 100.51123,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "culture",
+    "couple"
+   ],
+   "views": [],
+   "features": [
+    "heritage"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Colourful 1930s-style boutique hotel on Yaowarat Road, near MRT Wat Mangkon.",
+   "website": "",
+   "sources": [
+    "https://grantourismotravels.com/best-bangkok-riverside-hotels/",
+    "https://www.wikidata.org/wiki/Q111403225"
+   ],
+   "station": {
+    "id": "BL29",
+    "name": "Wat Mangkon",
+    "name_th": "วัดมังกร",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 300
+   }
+  },
+  {
+   "id": "everyday-hostel",
+   "name": "Everyday Bangkok Hostel",
+   "name_th": "เอฟวรี่เดย์ บางกอก โฮสเทล",
+   "city": "Bangkok",
+   "area": "Silom",
+   "province": "bangkok",
+   "lat": 13.732,
+   "lng": 100.52687,
+   "stars": 0,
+   "price": 1,
+   "moods": [
+    "budget"
+   ],
+   "views": [],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Small hostel in the Silom area, listed on Wikidata with its location.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q111114531"
+   ],
+   "station": {
+    "id": "BL27",
+    "name": "Sam Yan",
+    "name_th": "สามย่าน",
+    "line": "blue",
+    "system": "MRT",
+    "color": "#1E4F9C",
+    "m": 330
+   }
+  },
+  {
+   "id": "novotel-svb",
+   "name": "Novotel Bangkok Suvarnabhumi Airport",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Suvarnabhumi Airport",
+   "province": "bangkok",
+   "lat": 13.69623,
+   "lng": 100.75169,
+   "stars": 4,
+   "price": 3,
+   "moods": [
+    "business",
+    "family"
+   ],
+   "views": [],
+   "features": [
+    "airport",
+    "gym",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "The hotel inside Suvarnabhumi Airport, reached on foot through the terminal's basement level.",
+   "website": "",
+   "sources": [
+    "https://all.accor.com/",
+    "https://www.wikidata.org/wiki/Q111403127"
+   ],
+   "station": {
+    "id": "A1",
+    "name": "Suvarnabhumi",
+    "name_th": "สุวรรณภูมิ",
+    "line": "arl",
+    "system": "ARL",
+    "color": "#8E1B2E",
+    "m": 210
+   }
+  },
+  {
+   "id": "canalis-svb",
+   "name": "Canalis Suvarnabhumi Airport Hotel",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Suvarnabhumi Airport",
+   "province": "bangkok",
+   "lat": 13.72202,
+   "lng": 100.7749,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "budget",
+    "business"
+   ],
+   "views": [],
+   "features": [
+    "airport"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Mid-range stop-over hotel close to Suvarnabhumi Airport.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112005235"
+   ],
+   "station": {
+    "id": "A2",
+    "name": "Lat Krabang",
+    "name_th": "ลาดกระบัง",
+    "line": "arl",
+    "system": "ARL",
+    "color": "#8E1B2E",
+    "m": 2890
+   }
+  },
+  {
+   "id": "sabai-dmk",
+   "name": "Sabai Place Donmueang Airport",
+   "name_th": "",
+   "city": "Bangkok",
+   "area": "Don Mueang Airport",
+   "province": "bangkok",
+   "lat": 13.91789,
+   "lng": 100.57931,
+   "stars": 0,
+   "price": 1,
+   "moods": [
+    "budget"
+   ],
+   "views": [],
+   "features": [
+    "airport"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Budget stay near Don Mueang Airport for early flights.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112004910"
+   ],
+   "station": {
+    "id": "RN07",
+    "name": "Kan Kheha",
+    "name_th": "การเคหะ",
+    "line": "red",
+    "system": "SRT",
+    "color": "#D6001C",
+    "m": 2210
+   }
+  },
+  {
+   "id": "akyra-manor-cm",
+   "name": "Akyra Manor Chiang Mai",
+   "name_th": "อคีรา แมเนอร์ เชียงใหม่",
+   "city": "Chiang Mai",
+   "area": "Nimman",
+   "province": "chiang-mai",
+   "lat": 18.79733,
+   "lng": 98.96936,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "couple",
+    "nightlife"
+   ],
+   "views": [
+    "city",
+    "mountain"
+   ],
+   "features": [
+    "pool",
+    "rooftop"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Nimman boutique hotel with a rooftop pool looking toward Doi Suthep.",
+   "website": "",
+   "sources": [
+    "https://www.aleenta.com/en/",
+    "https://www.wikidata.org/wiki/Q111403430"
+   ]
+  },
+  {
+   "id": "aleenta-cm",
+   "name": "Aleenta Retreat Chiang Mai",
+   "name_th": "อลีนตา รีทรีท เชียงใหม่",
+   "city": "Chiang Mai",
+   "area": "Old City",
+   "province": "chiang-mai",
+   "lat": 18.78644,
+   "lng": 98.95308,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "culture",
+    "wellness",
+    "couple"
+   ],
+   "views": [],
+   "features": [
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Small wellness retreat near the Old City.",
+   "website": "https://www.aleenta.com/en/aleenta-retreat-chiang-mai/",
+   "sources": [
+    "https://www.aleenta.com/en/aleenta-retreat-chiang-mai/",
+    "https://www.wikidata.org/wiki/Q140910848"
+   ]
+  },
+  {
+   "id": "stamps-cm",
+   "name": "Stamps Backpackers",
+   "name_th": "",
+   "city": "Chiang Mai",
+   "area": "Night Bazaar",
+   "province": "chiang-mai",
+   "lat": 18.79259,
+   "lng": 98.99401,
+   "stars": 0,
+   "price": 1,
+   "moods": [
+    "budget"
+   ],
+   "views": [],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Backpacker hostel east of the Old City.",
+   "website": "https://stamps-backpackers.com/",
+   "sources": [
+    "https://stamps-backpackers.com/",
+    "https://www.wikidata.org/wiki/Q142028250"
+   ]
+  },
+  {
+   "id": "buchita-nimman",
+   "name": "Buchita Nimman",
+   "name_th": "",
+   "city": "Chiang Mai",
+   "area": "Nimman",
+   "province": "chiang-mai",
+   "lat": 18.80155,
+   "lng": 98.96329,
+   "stars": 0,
+   "price": 1,
+   "moods": [
+    "budget",
+    "couple"
+   ],
+   "views": [],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Small budget stay in the Nimman area.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112005140"
+   ]
+  },
+  {
+   "id": "the-craft-nimman",
+   "name": "The Craft Nimman",
+   "name_th": "",
+   "city": "Chiang Mai",
+   "area": "Nimman",
+   "province": "chiang-mai",
+   "lat": 18.79755,
+   "lng": 98.96804,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "couple"
+   ],
+   "views": [],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Boutique hotel in Nimman, walking distance to its cafés.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112005132"
+   ]
+  },
+  {
+   "id": "granary-cm",
+   "name": "The Granary Resort",
+   "name_th": "",
+   "city": "Chiang Mai",
+   "area": "Mae Rim",
+   "province": "chiang-mai",
+   "lat": 18.84682,
+   "lng": 98.98654,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "family"
+   ],
+   "views": [
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "pool",
+    "quiet"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Resort north of the city with gardens and a pool.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112005162"
+   ]
+  },
+  {
+   "id": "amanpuri",
+   "name": "Amanpuri",
+   "name_th": "อมันปุรี",
+   "city": "Phuket",
+   "area": "Pansea Beach",
+   "province": "phuket",
+   "lat": 7.98408,
+   "lng": 98.27655,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple",
+    "wellness"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "beach",
+    "gym",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 72,
+   "description": "Aman's first resort, with 72 rooms and pavilions over a private bay near Surin.",
+   "website": "https://www.aman.com/resorts/amanpuri",
+   "sources": [
+    "https://www.aman.com/resorts/amanpuri",
+    "https://www.wikidata.org/wiki/Q4739921"
+   ]
+  },
+  {
+   "id": "riu-palace-phuket",
+   "name": "Hotel Riu Palace Phuket",
+   "name_th": "",
+   "city": "Phuket",
+   "area": "Mai Khao",
+   "province": "phuket",
+   "lat": 8.17714,
+   "lng": 98.29124,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "couple"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "beach",
+    "gym",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Large all-inclusive beach resort on Mai Khao, north Phuket, near the airport.",
+   "website": "https://www.riu.com/en/hotel/tailandia/phuket/hotel-riu-palace-phuket",
+   "sources": [
+    "https://www.riu.com/en/hotel/tailandia/phuket/hotel-riu-palace-phuket",
+    "https://www.wikidata.org/wiki/Q136366454"
+   ]
+  },
+  {
+   "id": "hgi-bangtao",
+   "name": "Hilton Garden Inn Phuket Bang Tao",
+   "name_th": "",
+   "city": "Phuket",
+   "area": "Bang Tao",
+   "province": "phuket",
+   "lat": 7.99653,
+   "lng": 98.29978,
+   "stars": 4,
+   "price": 2,
+   "moods": [
+    "family",
+    "budget"
+   ],
+   "views": [],
+   "features": [
+    "gym",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 177,
+   "description": "177-room mid-range hotel in the Bang Tao area.",
+   "website": "https://www.hilton.com/en/hotels/hktbtgi-hilton-garden-inn-phuket-bang-tao/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/hktbtgi-hilton-garden-inn-phuket-bang-tao/",
+    "https://www.wikidata.org/wiki/Q130633923"
+   ]
+  },
+  {
+   "id": "cape-panwa",
+   "name": "Cape Panwa Hotel",
+   "name_th": "",
+   "city": "Phuket",
+   "area": "Cape Panwa",
+   "province": "phuket",
+   "lat": 7.80726,
+   "lng": 98.4092,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "family"
+   ],
+   "views": [
+    "sea",
+    "garden"
+   ],
+   "features": [
+    "beach",
+    "garden",
+    "kids",
+    "pool",
+    "quiet"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Resort on its own beach on Cape Panwa, south-east Phuket.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q5034985"
+   ]
+  },
+  {
+   "id": "rayavadee",
+   "name": "Rayavadee",
+   "name_th": "รายาวดี รีสอร์ท",
+   "city": "Krabi",
+   "area": "Railay",
+   "province": "krabi",
+   "lat": 8.00767,
+   "lng": 98.84093,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple"
+   ],
+   "views": [
+    "sea",
+    "garden"
+   ],
+   "features": [
+    "beach",
+    "garden",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Pavilions in a coconut grove on the Phra Nang headland, between three beaches, reached by boat.",
+   "website": "https://www.rayavadee.com/",
+   "sources": [
+    "https://www.rayavadee.com/",
+    "https://www.wikidata.org/wiki/Q130909025"
+   ]
+  },
+  {
+   "id": "railay-bay",
+   "name": "Railay Bay Resort & Spa",
+   "name_th": "",
+   "city": "Krabi",
+   "area": "Railay",
+   "province": "krabi",
+   "lat": 8.01033,
+   "lng": 98.83806,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "couple",
+    "family"
+   ],
+   "views": [
+    "sea",
+    "garden"
+   ],
+   "features": [
+    "beach",
+    "garden",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Bungalows in gardens running from Railay West beach, with a pool by the sea.",
+   "website": "",
+   "sources": [
+    "https://www.krabi-railaybay.com/",
+    "https://www.wikidata.org/wiki/Q111403647"
+   ]
+  },
+  {
+   "id": "banyan-tree-krabi",
+   "name": "Banyan Tree Krabi",
+   "name_th": "",
+   "city": "Krabi",
+   "area": "Tubkaek",
+   "province": "krabi",
+   "lat": 8.09448,
+   "lng": 98.74832,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple",
+    "wellness"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "beach",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Pool-villa resort on quiet Tubkaek beach facing the Hong islands.",
+   "website": "https://www.banyantree.com/thailand/krabi",
+   "sources": [
+    "https://www.banyantree.com/thailand/krabi",
+    "https://www.wikidata.org/wiki/Q112005332"
+   ]
+  },
+  {
+   "id": "pak-up",
+   "name": "Pak-Up Hostel",
+   "name_th": "แพ็คอัพ โฮสเทล",
+   "city": "Krabi",
+   "area": "Krabi Town",
+   "province": "krabi",
+   "lat": 8.06249,
+   "lng": 98.91788,
+   "stars": 0,
+   "price": 1,
+   "moods": [
+    "budget",
+    "nightlife"
+   ],
+   "views": [],
+   "features": [],
+   "floors": 0,
+   "rooms": 14,
+   "description": "Social hostel in Krabi Town for backpackers heading to the islands.",
+   "website": "https://www.pakuphostel.com",
+   "sources": [
+    "https://www.pakuphostel.com",
+    "https://www.wikidata.org/wiki/Q50675028"
+   ]
+  },
+  {
+   "id": "kamalaya",
+   "name": "Kamalaya Koh Samui",
+   "name_th": "",
+   "city": "Koh Samui",
+   "area": "Laem Set",
+   "province": "surat-thani",
+   "lat": 9.42228,
+   "lng": 100.00698,
+   "stars": 0,
+   "price": 4,
+   "moods": [
+    "wellness"
+   ],
+   "views": [
+    "sea",
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "gym",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Wellness sanctuary on Samui's south coast built around a monks' cave, with detox and yoga programmes.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q111403560"
+   ]
+  },
+  {
+   "id": "conrad-samui",
+   "name": "Conrad Koh Samui",
+   "name_th": "โรงแรมคอนราด เกาะสมุย",
+   "city": "Koh Samui",
+   "area": "Taling Ngam",
+   "province": "surat-thani",
+   "lat": 9.42124,
+   "lng": 99.93027,
+   "stars": 5,
+   "price": 4,
+   "moods": [
+    "luxury",
+    "couple"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "gym",
+    "infinity",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Hillside pool villas on Samui's quiet south-west coast, known for sunset views.",
+   "website": "https://www.hilton.com/en/hotels/usmksci-conrad-koh-samui/",
+   "sources": [
+    "https://www.hilton.com/en/hotels/usmksci-conrad-koh-samui/",
+    "https://www.wikidata.org/wiki/Q67765140"
+   ]
+  },
+  {
+   "id": "lub-d-samui",
+   "name": "Lub d Koh Samui Chaweng Beach",
+   "name_th": "",
+   "city": "Koh Samui",
+   "area": "Chaweng",
+   "province": "surat-thani",
+   "lat": 9.53114,
+   "lng": 100.06549,
+   "stars": 0,
+   "price": 1,
+   "moods": [
+    "budget",
+    "nightlife"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "beach",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Beachfront hostel on Chaweng with a pool.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q111126487"
+   ]
+  },
+  {
+   "id": "beach-republic",
+   "name": "Beach Republic Koh Samui",
+   "name_th": "",
+   "city": "Koh Samui",
+   "area": "Lamai",
+   "province": "surat-thani",
+   "lat": 9.47276,
+   "lng": 100.06324,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "couple",
+    "nightlife"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "beach",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Beachfront hotel and beach club on Lamai.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112005279"
+   ]
+  },
+  {
+   "id": "royal-cliff",
+   "name": "Royal Cliff Hotels Group",
+   "name_th": "รอยัล คลิฟ โฮเต็ลส์ กรุ๊ป",
+   "city": "Pattaya",
+   "area": "Pratumnak",
+   "province": "chonburi",
+   "lat": 12.92342,
+   "lng": 100.85979,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "business"
+   ],
+   "views": [
+    "sea",
+    "garden"
+   ],
+   "features": [
+    "beach",
+    "garden",
+    "gym",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Big clifftop resort complex between Pattaya and Jomtien with several pools and a private beach.",
+   "website": "http://www.royalcliff.com",
+   "sources": [
+    "http://www.royalcliff.com",
+    "https://www.wikidata.org/wiki/Q961796"
+   ]
+  },
+  {
+   "id": "ambassador-jomtien",
+   "name": "Ambassador City Jomtien",
+   "name_th": "แอมบาสซาเดอร์ ซิตี้ จอมเทียน",
+   "city": "Pattaya",
+   "area": "Jomtien",
+   "province": "chonburi",
+   "lat": 12.83892,
+   "lng": 100.90852,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "family",
+    "budget"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "beach",
+    "kids",
+    "pool"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Very large resort on Jomtien Beach with many pools, popular with families and groups.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q4741060"
+   ]
+  },
+  {
+   "id": "garden-cliff",
+   "name": "Garden Cliff Resort & Spa Pattaya",
+   "name_th": "",
+   "city": "Pattaya",
+   "area": "Wong Amat",
+   "province": "chonburi",
+   "lat": 12.97041,
+   "lng": 100.88614,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "family",
+    "couple"
+   ],
+   "views": [
+    "sea",
+    "garden"
+   ],
+   "features": [
+    "beach",
+    "garden",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Resort at the north end of Pattaya with gardens running down to the sea.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112004855"
+   ]
+  },
+  {
+   "id": "tiennara-koh-larn",
+   "name": "Tiennara Koh Larn Resort",
+   "name_th": "",
+   "city": "Pattaya",
+   "area": "Koh Larn",
+   "province": "chonburi",
+   "lat": 12.91888,
+   "lng": 100.7702,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "couple"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "pool",
+    "quiet"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Hillside resort on Koh Larn, a short boat ride from Pattaya.",
+   "website": "https://tiennara.com",
+   "sources": [
+    "https://tiennara.com",
+    "https://www.wikidata.org/wiki/Q115742212"
+   ]
+  },
+  {
+   "id": "centara-hua-hin",
+   "name": "Centara Grand Beach Resort & Villas Hua Hin",
+   "name_th": "โรงแรมรถไฟ",
+   "city": "Hua Hin",
+   "area": "Hua Hin Beach",
+   "province": "prachuap-khiri-khan",
+   "lat": 12.56821,
+   "lng": 99.96179,
+   "stars": 5,
+   "price": 3,
+   "moods": [
+    "family",
+    "culture"
+   ],
+   "views": [
+    "sea",
+    "garden"
+   ],
+   "features": [
+    "beach",
+    "garden",
+    "gym",
+    "heritage",
+    "kids",
+    "pool",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "The historic 1923 Railway Hotel on Hua Hin beach, with topiary gardens and pools.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q7759299"
+   ]
+  },
+  {
+   "id": "aleenta-pranburi",
+   "name": "Aleenta Hua Hin–Pranburi Resort & Spa",
+   "name_th": "อลีนตา หัวหิน ปราณบุรี รีสอร์ท แอนด์ สปา",
+   "city": "Hua Hin",
+   "area": "Pranburi",
+   "province": "prachuap-khiri-khan",
+   "lat": 12.35485,
+   "lng": 99.99747,
+   "stars": 0,
+   "price": 3,
+   "moods": [
+    "couple",
+    "wellness"
+   ],
+   "views": [
+    "sea"
+   ],
+   "features": [
+    "beach",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Small beachfront resort south of Hua Hin in quiet Pranburi.",
+   "website": "https://www.aleenta.com/en/aleenta-hua-hin-pranburi/",
+   "sources": [
+    "https://www.aleenta.com/en/aleenta-hua-hin-pranburi/",
+    "https://www.wikidata.org/wiki/Q140910847"
+   ]
+  },
+  {
+   "id": "pavilion-rim-kwai",
+   "name": "Pavilion Rim Kwai Resort",
+   "name_th": "",
+   "city": "Kanchanaburi",
+   "area": "River Kwai",
+   "province": "kanchanaburi",
+   "lat": 14.12997,
+   "lng": 99.34637,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "family"
+   ],
+   "views": [
+    "river",
+    "garden",
+    "mountain"
+   ],
+   "features": [
+    "garden",
+    "pool",
+    "quiet"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Riverside resort on the River Kwai in Kanchanaburi.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112004807"
+   ]
+  },
+  {
+   "id": "chuchaiburi-amphawa",
+   "name": "Chuchaiburi Sri Amphawa",
+   "name_th": "",
+   "city": "Amphawa",
+   "area": "Amphawa",
+   "province": "samut-songkhram",
+   "lat": 13.42708,
+   "lng": 99.96094,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "culture",
+    "couple"
+   ],
+   "views": [
+    "river"
+   ],
+   "features": [],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Stay by the Amphawa canal, close to the floating market.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112004823"
+   ]
+  },
+  {
+   "id": "nan-boutique",
+   "name": "Nan Boutique Hotel",
+   "name_th": "น่านบูติคโฮเทล",
+   "city": "Nan",
+   "area": "Nan Town",
+   "province": "nan",
+   "lat": 18.7816,
+   "lng": 100.77993,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "culture"
+   ],
+   "views": [
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "pool",
+    "quiet"
+   ],
+   "floors": 0,
+   "rooms": 32,
+   "description": "32-room boutique hotel in Nan town.",
+   "website": "https://www.nanboutique.com/home-1",
+   "sources": [
+    "https://www.nanboutique.com/home-1",
+    "https://www.wikidata.org/wiki/Q113768864"
+   ]
+  },
+  {
+   "id": "sarojin",
+   "name": "The Sarojin Khao Lak",
+   "name_th": "",
+   "city": "Khao Lak",
+   "area": "Khuk Khak",
+   "province": "phang-nga",
+   "lat": 8.73588,
+   "lng": 98.24174,
+   "stars": 0,
+   "price": 4,
+   "moods": [
+    "couple",
+    "luxury"
+   ],
+   "views": [
+    "sea",
+    "garden"
+   ],
+   "features": [
+    "beach",
+    "garden",
+    "pool",
+    "quiet",
+    "spa"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Adults-focused beach resort on a long empty stretch of Khao Lak.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q111403567"
+   ]
+  },
+  {
+   "id": "khaoyai-nature",
+   "name": "Khaoyai Nature Retreat",
+   "name_th": "",
+   "city": "Khao Yai",
+   "area": "Khao Yai",
+   "province": "nakhon-ratchasima",
+   "lat": 14.47679,
+   "lng": 101.64522,
+   "stars": 0,
+   "price": 2,
+   "moods": [
+    "family"
+   ],
+   "views": [
+    "mountain",
+    "garden"
+   ],
+   "features": [
+    "garden",
+    "quiet"
+   ],
+   "floors": 0,
+   "rooms": 0,
+   "description": "Nature stay near Khao Yai National Park.",
+   "website": "",
+   "sources": [
+    "https://www.wikidata.org/wiki/Q112004831"
+   ]
+  }
+ ]
+}

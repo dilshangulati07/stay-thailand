@@ -1,0 +1,427 @@
+// Stay Thailand: the finder, the key-tag results, the detail sheet,
+// saved hotels and the room-wishes note. Plain ES modules, no build step.
+import { UI, LABELS, CITY_TH } from './i18n.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+};
+
+let lang = store.get('stay-lang', navigator.language?.startsWith('th') ? 'th' : 'en');
+const t = (k, ...a) => { const v = UI[lang][k] ?? UI.en[k] ?? k; return typeof v === 'function' ? v(...a) : v; };
+const lab = (group, key) => LABELS[group][key]?.[lang] ?? key;
+const cityName = (c) => (lang === 'th' ? CITY_TH[c] || c : c);
+
+let hotels = [];
+let meta = {};
+let moreCount = 3141;
+let saved = new Set(store.get('stay-saved', []));
+let shown = 12;
+let lastList = [];
+let pinned = null; // { lat, lng, name } when the page was opened with #near= or #st=
+let stations = [];
+
+const WALK = 800; // metres that count as "walk to BTS/MRT" (about 10 minutes)
+const BANDS = { 1: [0, 1500], 2: [1500, 3500], 3: [3500, 8000], 4: [8000, null] };
+
+/* ---------- start ---------- */
+init();
+async function init() {
+  const data = await fetch('data/hotels.json').then((r) => r.json());
+  hotels = data.hotels;
+  meta = data.meta;
+  buildChips();
+  buildCities();
+  applyLang();
+  bind();
+  renderSaved();
+  buildWishes();
+  if (location.hash.length > 1) readHash();
+}
+
+/* ---------- language ---------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
+  $('#lang').textContent = lang === 'th' ? 'EN' : 'ไทย';
+  const cities = new Set(hotels.map((h) => h.city));
+  $('#counts').textContent = t('counts', hotels.length, moreCount, cities.size);
+  // chip labels
+  $$('.chip[data-group]').forEach((c) => { const { group, key } = c.dataset; $('span', c).textContent = lab(group, key); });
+  $$('#w-list .chip').forEach((c) => { $('span', c).textContent = LABELS.wishes[c.dataset.key][lang === 'th' ? 1 : 0]; });
+  const cityVal = $('#city').value;
+  buildCities(cityVal);
+  if (!$('#results').hidden) runSearch(false);
+  renderSaved();
+  renderNote();
+}
+
+/* ---------- form ---------- */
+function chip(group, key, name) {
+  return `<label class="chip" data-group="${group}" data-key="${key}"><input type="checkbox" name="${name}" value="${key}"><span>${esc(lab(group, key))}</span></label>`;
+}
+function buildChips() {
+  $('#moods').innerHTML = Object.keys(LABELS.moods).map((k) => chip('moods', k, 'm')).join('');
+  $('#views').innerHTML = Object.keys(LABELS.views).map((k) => chip('views', k, 'v')).join('');
+  const feats = ['pool', 'infinity', 'rooftop', 'garden', 'beach', 'spa', 'gym', 'kids', 'kitchen', 'pets', 'boat', 'heritage', 'quiet', 'airport'];
+  $('#features').innerHTML = feats.map((k) => chip('features', k, 'f')).join('');
+}
+function buildCities(keep = 'any') {
+  const counts = {};
+  hotels.forEach((h) => { counts[h.city] = (counts[h.city] || 0) + 1; });
+  const order = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  $('#city').innerHTML = `<option value="any">${esc(t('anywhere'))}</option>` +
+    order.map((c) => `<option value="${slug(c)}">${esc(cityName(c))} (${counts[c]})</option>`).join('');
+  $('#city').value = [...$('#city').options].some((o) => o.value === keep) ? keep : 'any';
+  buildAreas($('#area').value || 'any');
+}
+function buildAreas(keep = 'any') {
+  const c = $('#city').value;
+  const areas = [...new Set(hotels.filter((h) => c === 'any' || slug(h.city) === c).map((h) => h.area))].sort();
+  $('#area').innerHTML = `<option value="any">${esc(t('anyArea'))}</option>` + areas.map((a) => `<option value="${slug(a)}">${esc(a)}</option>`).join('');
+  $('#area').value = [...$('#area').options].some((o) => o.value === keep) ? keep : 'any';
+  $('#area').disabled = areas.length < 2;
+}
+
+function readForm() {
+  const checked = (name) => $$(`#finder input[name="${name}"]:checked`).map((i) => i.value);
+  return {
+    city: $('#city').value, area: $('#area').value, moods: checked('m'), views: checked('v'), features: checked('f'),
+    budget: +$('#budget').value, stars: +$('#stars').value, sort: $('#sort').value,
+    near: $('#near').checked, high: $('#high').checked, q: $('#q').value.trim(),
+  };
+}
+function writeForm(p) {
+  $('#city').value = p.city || 'any'; buildAreas(p.area || 'any');
+  const set = (name, vals) => $$(`#finder input[name="${name}"]`).forEach((i) => { i.checked = vals.includes(i.value); });
+  set('m', p.moods || []); set('v', p.views || []); set('f', p.features || []);
+  $('#budget').value = String(p.budget || 4); $('#stars').value = String(p.stars || 0); $('#sort').value = p.sort || 'best';
+  $('#near').checked = !!p.near; $('#high').checked = !!p.high; $('#q').value = p.q || '';
+}
+
+/* ---------- matching ---------- */
+const dist = (a, b, c, d) => {
+  const R = 6371000; const r = Math.PI / 180;
+  const x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+};
+const nearStation = (h) => h.station && h.station.m <= WALK;
+const isHigh = (h) => h.features.includes('highfloor') || h.floors >= 20;
+
+function score(h, p) {
+  let got = 0; let max = 0; const why = [];
+  for (const m of p.moods) { max += 10; if (h.moods.includes(m)) { got += 10; why.push(LABELS.moods[m].why[lang]); } }
+  for (const v of p.views) { max += 8; if (h.views.includes(v)) { got += 8; why.push(lab('views', v).toLowerCase()); } }
+  for (const f of p.features) { max += 6; if (h.features.includes(f)) { got += 6; why.push(lab('features', f).toLowerCase()); } }
+  if (p.high) { max += 6; if (isHigh(h)) { got += 6; why.push(t('highfloor').toLowerCase()); } }
+  max += 3;
+  if (nearStation(h)) { got += 3; why.push(`${h.station.system} ${lang === 'th' ? h.station.name_th : h.station.name}`); }
+  const pct = max === 3 ? null : Math.round((got / max) * 100); // nothing asked: no score
+  return { pct, why };
+}
+
+function filterHotels(p) {
+  const q = p.q.toLowerCase();
+  return hotels.filter((h) => {
+    if (p.city !== 'any' && slug(h.city) !== p.city) return false;
+    if (p.area !== 'any' && slug(h.area) !== p.area) return false;
+    if (h.price > p.budget) return false;
+    if (p.stars && h.stars < p.stars) return false;
+    if (p.near && !nearStation(h)) return false;
+    if (p.high && !isHigh(h)) return false;
+    if (p.features.length && !p.features.every((f) => h.features.includes(f))) return false;
+    if (q && !`${h.name} ${h.name_th} ${h.area} ${h.city} ${h.description} ${h.features.join(' ')}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+
+function runSearch(scroll = true) {
+  const p = readForm();
+  let list = filterHotels(p).map((h) => ({ h, ...score(h, p) }));
+  // Views are wishes, not hard filters, but a hotel with none of the asked views drops below those with one.
+  if (pinned) {
+    list = list.map((r) => ({ ...r, d: dist(pinned.lat, pinned.lng, r.h.lat, r.h.lng) })).filter((r) => r.d < 2500).sort((a, b) => a.d - b.d);
+  } else if (p.sort === 'cheap') list.sort((a, b) => a.h.price - b.h.price || b.pct - a.pct);
+  else if (p.sort === 'dear') list.sort((a, b) => b.h.price - a.h.price || b.pct - a.pct);
+  else if (p.sort === 'station') list.sort((a, b) => (a.h.station?.m ?? 9e9) - (b.h.station?.m ?? 9e9));
+  else list.sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0) || b.h.stars - a.h.stars || a.h.price - b.h.price);
+  lastList = list;
+  shown = 12;
+  $('#results').hidden = false;
+  $('#res-h').textContent = list.length ? t('resH', list.length) : t('resNone');
+  const asked = p.moods.length + p.views.length + p.features.length + (p.high ? 1 : 0);
+  $('#res-note').textContent = pinned ? t('resNear', pinned.name) : list.length && asked ? t('resTip') : '';
+  drawList();
+  writeHash(p);
+  if (scroll) $('#results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+function drawList() {
+  $('#list').innerHTML = lastList.slice(0, shown).map((r) => card(r.h, r)).join('');
+  $('#more').hidden = lastList.length <= shown;
+}
+
+/* ---------- cards ---------- */
+const keyIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h9a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H4z" fill="currentColor"/><circle cx="8" cy="12" r="1.8" fill="var(--card)"/><path d="M17 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function priceText(n) { return `<span class="price" aria-label="price band ${n} of 4">${'฿'.repeat(n)}<i>${'฿'.repeat(4 - n)}</i></span>`; }
+function bandText(n) {
+  const [lo, hi] = BANDS[n]; const f = (x) => x.toLocaleString(lang === 'th' ? 'th' : 'en');
+  if (!lo) return lang === 'th' ? `ต่ำกว่า ${f(hi)} บาท` : `under ${f(hi)} ฿`;
+  if (!hi) return lang === 'th' ? `มากกว่า ${f(lo)} บาท` : `over ${f(lo)} ฿`;
+  return lang === 'th' ? `${f(lo)}–${f(hi)} บาท` : `${f(lo)}–${f(hi)} ฿`;
+}
+function stationText(s) {
+  if (!s) return '';
+  const name = `${s.system} ${lang === 'th' ? s.name_th : s.name}`;
+  const how = s.m <= 1500 ? t('walk', Math.max(1, Math.round(s.m / 80))) : t('taxi', (s.m / 1000).toFixed(1));
+  return `<span class="station"><i style="background:${esc(s.color)}"></i>${esc(name)} · ${esc(how)}</span>`;
+}
+function card(h, r = null) {
+  const views = h.views.map((v) => `<li class="pill pill--view">${esc(lab('views', v))}</li>`).join('');
+  const feats = h.features.filter((f) => f !== 'highfloor').slice(0, 5).map((f) => `<li class="pill">${esc(lab('features', f))}</li>`).join('');
+  const high = h.floors ? `<li class="pill">${esc(t('floors', h.floors))}</li>` : h.features.includes('highfloor') ? `<li class="pill">${esc(t('highfloor'))}</li>` : '';
+  const pct = r && r.pct !== null ? r.pct : null;
+  const isSaved = saved.has(h.id);
+  return `<li class="tag${pct !== null && pct < 50 ? ' tag--low' : ''}">
+    <div class="tag__fob">${pct !== null ? `<b>${pct}%</b><small>${esc(t('match'))}</small>` : `<b>${h.stars || '–'}</b><small>${h.stars ? '★' : ''}</small>`}</div>
+    <div class="tag__body">
+      <div class="tag__top">
+        <div>
+          <h3><button type="button" data-open="${h.id}">${esc(lang === 'th' && h.name_th ? h.name_th : h.name)}</button></h3>
+          <p class="meta">${esc(h.area)} · ${esc(cityName(h.city))} · ${h.stars ? `<span class="stars">${'★'.repeat(h.stars)}</span>` : esc(t('unrated'))} · ${priceText(h.price)}</p>
+        </div>
+        <button class="save" type="button" data-save="${h.id}" aria-pressed="${isSaved}" aria-label="${esc(isSaved ? t('saved') : t('save'))}: ${esc(h.name)}">${keyIcon}</button>
+      </div>
+      <ul class="pills">${views}${high}${feats}</ul>
+      ${stationText(h.station)}
+      ${r && r.why.length ? `<p class="why">${esc(r.why.slice(0, 4).join(' · '))}</p>` : `<p class="why">${esc(h.description)}</p>`}
+      <div class="tag__acts">
+        <button class="btn btn--ghost btn--sm" type="button" data-open="${h.id}">${esc(t('details'))}</button>
+        <a class="btn btn--ghost btn--sm" href="${esc(bookingUrl(h))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
+      </div>
+    </div>
+  </li>`;
+}
+
+/* ---------- links to other sites ---------- */
+function isoDate(d) { return d.toISOString().slice(0, 10); }
+function bookingUrl(h, inD = '', outD = '') {
+  const u = new URL('https://www.booking.com/searchresults.html');
+  u.searchParams.set('ss', `${h.name}, ${h.city}`);
+  if (inD && outD) { u.searchParams.set('checkin', inD); u.searchParams.set('checkout', outD); }
+  u.searchParams.set('group_adults', '2'); u.searchParams.set('no_rooms', '1');
+  return u.href;
+}
+function agodaUrl(h, inD = '', outD = '') {
+  const u = new URL('https://www.agoda.com/search');
+  u.searchParams.set('textToSearch', h.name);
+  if (inD && outD) {
+    const nights = Math.max(1, Math.round((new Date(outD) - new Date(inD)) / 864e5));
+    u.searchParams.set('checkIn', inD); u.searchParams.set('los', String(nights));
+  }
+  u.searchParams.set('adults', '2'); u.searchParams.set('rooms', '1');
+  return u.href;
+}
+function googleUrl(h) { return `https://www.google.com/travel/search?q=${encodeURIComponent(`${h.name} ${h.city}`)}`; }
+function mapsUrl(h) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name} ${h.city}`)}`; }
+function kafeUrl(h) { return `https://kafe-thailand.pages.dev/#near=${h.lat.toFixed(5)},${h.lng.toFixed(5)}&nn=${encodeURIComponent(h.name)}`; }
+function metroUrl(h) { return `https://metro-buddy.pages.dev/#to=${encodeURIComponent(`pt:${h.lat.toFixed(5)},${h.lng.toFixed(5)},${encodeURIComponent(h.name.slice(0, 80))}`)}`; }
+function tripsUrl(h) {
+  if (h.province === 'bangkok') return 'https://thai-trips.pages.dev/#from=bangkok';
+  return `https://thai-trips.pages.dev/#from=bangkok&to=${h.province}&tn=${encodeURIComponent(h.name)}&tp=${h.lat.toFixed(4)},${h.lng.toFixed(4)}`;
+}
+
+/* ---------- detail sheet ---------- */
+function openSheet(id) {
+  const h = hotels.find((x) => x.id === id);
+  if (!h) return;
+  const r = score(h, readForm());
+  const now = new Date(); const inD = new Date(now.getTime() + 14 * 864e5); const outD = new Date(inD.getTime() + 2 * 864e5);
+  const name = lang === 'th' && h.name_th ? h.name_th : h.name;
+  $('#sheet-body').innerHTML = `
+    <h2 id="sheet-h">${esc(name)}</h2>
+    ${lang === 'th' && h.name_th ? `<p class="meta">${esc(h.name)}</p>` : h.name_th ? `<p class="meta" lang="th">${esc(h.name_th)}</p>` : ''}
+    <p>${esc(h.description)}</p>
+    <dl class="facts">
+      <dt>${esc(t('d.where'))}</dt><dd>${esc(h.area)}, ${esc(cityName(h.city))}</dd>
+      <dt>${esc(t('d.price'))}</dt><dd>${priceText(h.price)} ${esc(bandText(h.price))} <span class="src">${esc(t('d.priceNote'))}</span></dd>
+      ${h.station ? `<dt>${esc(t('d.station'))}</dt><dd>${stationText(h.station)}</dd>` : ''}
+      ${h.floors || h.rooms ? `<dt>${esc(t('d.size'))}</dt><dd>${[h.floors ? t('floors', h.floors) : '', h.rooms ? t('d.rooms', h.rooms) : ''].filter(Boolean).join(' · ')}</dd>` : ''}
+      ${h.views.length ? `<dt>${esc(t('d.views'))}</dt><dd>${h.views.map((v) => esc(lab('views', v))).join(', ')}</dd>` : ''}
+      ${h.features.length ? `<dt>${esc(t('d.has'))}</dt><dd>${h.features.map((f) => esc(lab('features', f))).join(', ')}</dd>` : ''}
+      ${r.why.length && r.pct !== null ? `<dt>${esc(t('d.why'))}</dt><dd>${esc(r.why.join(', '))} (${r.pct}%)</dd>` : ''}
+    </dl>
+    <div class="box">
+      <h3>${esc(t('d.live'))}</h3>
+      <div class="dates">
+        <label class="field"><span>${esc(t('d.in'))}</span><input type="date" id="d-in" value="${isoDate(inD)}"></label>
+        <label class="field"><span>${esc(t('d.out'))}</span><input type="date" id="d-out" value="${isoDate(outD)}"></label>
+      </div>
+      <div class="links" id="live-links"></div>
+    </div>
+    <div class="box">
+      <h3>${esc(t('d.around'))}</h3>
+      <div class="links">
+        <a class="btn btn--ghost btn--sm" href="${esc(kafeUrl(h))}">${esc(t('d.cafes'))}</a>
+        ${h.city === 'Bangkok' ? `<a class="btn btn--ghost btn--sm" href="${esc(metroUrl(h))}">${esc(t('d.metro'))}</a>` : ''}
+        <a class="btn btn--ghost btn--sm" href="${esc(tripsUrl(h))}">${esc(h.province === 'bangkok' ? t('d.tripOut') : t('d.trip'))}</a>
+        <a class="btn btn--ghost btn--sm" href="${esc(mapsUrl(h))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
+      </div>
+    </div>
+    <p><button class="btn btn--primary" type="button" data-wish="${h.id}">${esc(t('d.wish'))}</button>
+       <button class="btn btn--ghost" type="button" data-save="${h.id}" aria-pressed="${saved.has(h.id)}">${esc(saved.has(h.id) ? t('saved') : t('save'))}</button></p>
+    <p class="src">${esc(t('d.src'))}: ${h.sources.map((s) => `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a>`).join(', ')}</p>`;
+  const live = () => {
+    const a = $('#d-in').value; const b = $('#d-out').value; const ok = a && b && b > a;
+    $('#live-links').innerHTML = `
+      <a class="btn btn--brass btn--sm" href="${esc(agodaUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Agoda</a>
+      <a class="btn btn--brass btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Booking.com</a>
+      <a class="btn btn--ghost btn--sm" href="${esc(googleUrl(h))}" target="_blank" rel="noopener">Google Hotels</a>
+      ${h.website ? `<a class="btn btn--ghost btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}`;
+  };
+  live();
+  $('#d-in').addEventListener('change', live); $('#d-out').addEventListener('change', live);
+  const dlg = $('#sheet');
+  if (!dlg.open) dlg.showModal();
+  $('#sheet-body').scrollTop = 0;
+}
+
+/* ---------- saved ---------- */
+function toggleSave(id) {
+  if (saved.has(id)) saved.delete(id); else saved.add(id);
+  store.set('stay-saved', [...saved]);
+  $$(`[data-save="${id}"]`).forEach((b) => {
+    b.setAttribute('aria-pressed', saved.has(id));
+    if (!b.classList.contains('save')) b.textContent = saved.has(id) ? t('saved') : t('save');
+  });
+  renderSaved();
+}
+function renderSaved() {
+  const list = hotels.filter((h) => saved.has(h.id));
+  $('#saved-list').innerHTML = list.length ? list.map((h) => card(h)).join('') : `<li class="empty">${esc(t('sv.none'))}</li>`;
+}
+
+/* ---------- room wishes ---------- */
+let noteLang = 'en';
+function buildWishes() {
+  $('#w-hotel').innerHTML = hotels.slice().sort((a, b) => a.name.localeCompare(b.name)).map((h) => `<option value="${h.id}">${esc(h.name)} (${esc(h.city)})</option>`).join('');
+  $('#w-list').innerHTML = Object.keys(LABELS.wishes).map((k) => `<label class="chip" data-key="${k}"><input type="checkbox" value="${k}"><span>${esc(LABELS.wishes[k][lang === 'th' ? 1 : 0])}</span></label>`).join('');
+  const w = store.get('stay-wish', {});
+  if (w.hotel) $('#w-hotel').value = w.hotel;
+  $('#w-name').value = w.name || '';
+  (w.list || []).forEach((k) => { const i = $(`#w-list input[value="${k}"]`); if (i) i.checked = true; });
+  $('#wish-form').addEventListener('input', renderNote);
+  $('#wish-form').addEventListener('change', renderNote);
+  $$('.note-tabs button').forEach((b) => b.addEventListener('click', () => {
+    noteLang = b.dataset.note;
+    $$('.note-tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
+    renderNote();
+  }));
+  $('#w-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('#w-note').textContent); toast(t('w.copied')); } catch { selectNote(); }
+  });
+  renderNote();
+}
+function selectNote() { const r = document.createRange(); r.selectNodeContents($('#w-note')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function fmtDate(v, l) {
+  if (!v) return '';
+  const d = new Date(`${v}T12:00:00`);
+  return d.toLocaleDateString(l === 'th' ? 'th-TH' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function renderNote() {
+  if (!$('#w-hotel').options.length) return;
+  const h = hotels.find((x) => x.id === $('#w-hotel').value);
+  const list = $$('#w-list input:checked').map((i) => i.value);
+  const name = $('#w-name').value.trim(); const ref = $('#w-ref').value.trim();
+  const a = $('#w-in').value; const b = $('#w-out').value;
+  store.set('stay-wish', { hotel: h.id, name, list });
+  if (!list.length) { $('#w-note').textContent = t('note.empty'); $('#w-mail').href = '#'; return; }
+  const items = list.map((k) => `- ${LABELS.wishes[k][noteLang === 'th' ? 1 : 0]}`).join('\n');
+  let text;
+  if (noteLang === 'th') {
+    const hn = h.name_th || h.name;
+    const when = a && b ? ` วันที่ ${fmtDate(a, 'th')} ถึง ${fmtDate(b, 'th')}` : '';
+    text = `เรียน ทีมงาน ${hn}\n\nดิฉัน/ผมมีการจองห้องพักที่โรงแรม${ref ? ` (หมายเลขการจอง ${ref})` : ''}${when} หากเป็นไปได้ ขอรบกวนช่วยจัดให้ดังนี้\n${items}\n\nเข้าใจดีว่าขึ้นอยู่กับห้องว่างในวันเช็กอิน ขอบคุณมากค่ะ/ครับ\n\nขอแสดงความนับถือ\n${name || '…'}`;
+  } else {
+    const when = a && b ? ` from ${fmtDate(a, 'en')} to ${fmtDate(b, 'en')}` : '';
+    text = `Dear ${h.name} team,\n\nI have a reservation at your hotel${ref ? ` (booking number ${ref})` : ''}${when}. If possible, I would be grateful for:\n${items}\n\nI understand this depends on availability at check-in. Thank you very much.\n\nBest regards,\n${name || '…'}`;
+  }
+  $('#w-note').textContent = text;
+  const subject = noteLang === 'th' ? `คำขอห้องพัก${ref ? ` ${ref}` : ''}` : `Room request${ref ? ` - booking ${ref}` : ''}`;
+  $('#w-mail').href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+}
+
+/* ---------- share links ---------- */
+function writeHash(p) {
+  const parts = [];
+  if (pinned) parts.push(pinned.hash);
+  if (p.city !== 'any') parts.push(`c=${p.city}`);
+  if (p.area !== 'any') parts.push(`a=${p.area}`);
+  if (p.moods.length) parts.push(`m=${p.moods.join(',')}`);
+  if (p.views.length) parts.push(`v=${p.views.join(',')}`);
+  if (p.features.length) parts.push(`f=${p.features.join(',')}`);
+  if (p.budget !== 4) parts.push(`b=${p.budget}`);
+  if (p.stars) parts.push(`s=${p.stars}`);
+  if (p.sort !== 'best') parts.push(`sort=${p.sort}`);
+  if (p.near) parts.push('n=1');
+  if (p.high) parts.push('h=1');
+  if (p.q) parts.push(`q=${encodeURIComponent(p.q)}`);
+  history.replaceState(null, '', parts.length ? `#${parts.join('&')}` : location.pathname);
+}
+function readHash() {
+  const raw = location.hash.slice(1);
+  if (!raw.includes('=')) return;
+  const q = new URLSearchParams(raw);
+  const list = (k) => (q.get(k) || '').split(',').filter(Boolean);
+  pinned = null;
+  // From Metro Buddy: #st=<station id>. From Kafé or anywhere: #near=lat,lng&nn=Name. From Thai Trips: #p=<province id>
+  if (q.get('near')) {
+    const [la, ln] = q.get('near').split(',').map(Number);
+    if (Number.isFinite(la) && Number.isFinite(ln)) pinned = { lat: la, lng: ln, name: q.get('nn') || `${la.toFixed(3)}, ${ln.toFixed(3)}`, hash: `near=${la},${ln}${q.get('nn') ? `&nn=${encodeURIComponent(q.get('nn'))}` : ''}` };
+  }
+  let city = q.get('c') || 'any';
+  if (q.get('p')) { const h = hotels.find((x) => x.province === q.get('p')); city = h ? slug(h.city) : 'any'; }
+  writeForm({ city, area: q.get('a') || 'any', moods: list('m'), views: list('v'), features: list('f'), budget: +q.get('b') || 4, stars: +q.get('s') || 0, sort: q.get('sort') || 'best', near: q.get('n') === '1', high: q.get('h') === '1', q: q.get('q') || '' });
+  if (q.get('st')) { loadStations().then((st) => { const s = st.find((x) => x.id.toUpperCase() === q.get('st').toUpperCase()); if (s) { pinned = { lat: s.lat, lng: s.lng, name: `${s.system} ${lang === 'th' ? s.name_th : s.name_en}`, hash: `st=${s.id}` }; } runSearch(); }); return; }
+  runSearch();
+}
+async function loadStations() {
+  if (stations.length) return stations;
+  try {
+    const d = await fetch('data/stations.json').then((r) => r.json());
+    stations = d.map(([id, name_en, name_th, lat, lng, system]) => ({ id, name_en, name_th, lat, lng, system }));
+  } catch { stations = []; }
+  return stations;
+}
+
+/* ---------- events ---------- */
+function bind() {
+  $('#lang').addEventListener('click', () => { lang = lang === 'th' ? 'en' : 'th'; store.set('stay-lang', lang); applyLang(); });
+  $('#city').addEventListener('change', () => buildAreas('any'));
+  $('#finder').addEventListener('submit', (e) => { e.preventDefault(); pinned = null; runSearch(); });
+  $('#reset').addEventListener('click', () => { pinned = null; writeForm({}); $('#results').hidden = true; history.replaceState(null, '', location.pathname); });
+  $('#surprise').addEventListener('click', () => { const h = hotels[Math.floor(Math.random() * hotels.length)]; openSheet(h.id); });
+  $('#more').addEventListener('click', () => { shown += 12; drawList(); });
+  $('#share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); toast(t('copied')); } catch { prompt('Link', location.href); } });
+  document.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-open]'); if (open) { openSheet(open.dataset.open); return; }
+    const sv = e.target.closest('[data-save]'); if (sv) { toggleSave(sv.dataset.save); return; }
+    const w = e.target.closest('[data-wish]');
+    if (w) { $('#sheet').close(); $('#w-hotel').value = w.dataset.wish; renderNote(); $('#wishes').scrollIntoView(); }
+  });
+  $('#sheet').addEventListener('click', (e) => { if (e.target === $('#sheet')) $('#sheet').close(); });
+  window.addEventListener('hashchange', readHash);
+  $('#load-map').addEventListener('click', async () => {
+    $('#load-map').disabled = true;
+    const m = await import('./map.js');
+    await m.showMap({ hotels, el: $('#leaflet'), t, lang, onOpen: openSheet, more: $('#map-more') });
+    $('#load-map').hidden = true;
+  });
+}
+
+let toastTimer;
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200); }
