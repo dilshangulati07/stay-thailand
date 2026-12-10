@@ -16,7 +16,7 @@ Built with plain HTML, CSS and JavaScript: no framework, no build step, no API k
 
 ## Features
 
-- **Lacquer and gold design.** Inspired by lai rod nam (gold leaf on black lacquer): Bodoni Moda and Anuphan type (Chonburi for Thai headings), a Wat Arun hero, free photos from Wikimedia Commons for the 82 hotels that have one of their own; hotels without one show no picture. Motion respects reduced-motion settings.
+- **Lacquer and gold design.** Inspired by lai rod nam (gold leaf on black lacquer): Bodoni Moda and Anuphan type (Chonburi for Thai headings), a Wat Arun hero, free photos from Wikimedia Commons for the 25 hotels that have one of their own; hotels without one show no picture. Motion respects reduced-motion settings.
 - **Check-in card finder.** 8 trip types, 6 views, 14 must-haves, budget bands, star rating, "walk to BTS/MRT" and "high floors". Results show as photo cards with the match on a red lacquer seal.
 - **Honest prices.** Each hotel has a price band (the usual lowest nightly rate for a standard room). The Live prices buttons open Agoda, Booking.com and Google Hotels with your dates filled in, because real rates change every day.
 - **Room wishes.** No site can guarantee a high floor or a garden view: the hotel assigns rooms at check-in. So the site writes a polite request note (high floor, quiet room, river view, twin beds, early check-in…) in English and Thai, ready to copy into an email or the booking's special requests box.
