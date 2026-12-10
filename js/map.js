@@ -18,7 +18,7 @@ function load(lib) {
   });
 }
 
-export async function showMap({ hotels, el, t, lang, onOpen, more }) {
+export async function showMap({ hotels, el, t, lang, onOpen }) {
   await load(LIBS[0]); await load(LIBS[1]); await load(LIBS[2]); await load(LIBS[3]);
   const L = window.L;
   el.hidden = false;
@@ -36,26 +36,5 @@ export async function showMap({ hotels, el, t, lang, onOpen, more }) {
   });
   map.addLayer(picks);
 
-  let others = null;
-  async function toggleMore() {
-    if (more.checked && !others) {
-      const d = await fetch('data/more.json?v=2026-12-10e').then((r) => r.json());
-      others = L.markerClusterGroup({ maxClusterRadius: 50, disableClusteringAtZoom: 16 });
-      d.rows.forEach(([name, th, lat, lng, floors, rooms, web, qid]) => {
-        const m = L.circleMarker([lat, lng], { radius: 5, color: '#16110D', weight: 1, fillColor: '#BCAE98', fillOpacity: 0.8 });
-        const facts = [floors ? t('floors', floors) : '', rooms ? t('d.rooms', rooms) : ''].filter(Boolean).join(' · ');
-        const q = encodeURIComponent(name);
-        m.bindPopup(`<b>${esc(lang === 'th' && th ? th : name)}</b>${facts ? `<br>${esc(facts)}` : ''}<br><small>${esc(t('more.note'))}</small><br>
-          <a href="https://www.booking.com/searchresults.html?ss=${q}" target="_blank" rel="noopener">Booking.com</a> ·
-          <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>${web ? ` · <a href="${esc(web)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''} ·
-          <a href="https://www.wikidata.org/wiki/${esc(qid)}" target="_blank" rel="noopener">Wikidata</a>`);
-        others.addLayer(m);
-      });
-    }
-    if (!others) return;
-    if (more.checked) { map.addLayer(others); map.setZoom(Math.min(map.getZoom(), 6)); map.panTo([13.3, 100.8]); } else map.removeLayer(others);
-  }
-  more.addEventListener('change', toggleMore);
-  if (more.checked) toggleMore();
   setTimeout(() => map.invalidateSize(), 50);
 }

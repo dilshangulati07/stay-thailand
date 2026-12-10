@@ -4,7 +4,7 @@
 
 **Live: [stay-thailand.pages.dev](https://stay-thailand.pages.dev)**
 
-Stay Thailand is a hotel finder for Bangkok and the rest of Thailand, in English and Thai. You fill in a "check-in card" (trip type, view, must-haves, budget, stars, near a station, high floors) and it ranks 86 hand-picked hotels with a match score and the reasons behind it. A map adds 3,141 more hotels from Wikidata.
+Stay Thailand is a hotel finder for Bangkok and the rest of Thailand, in English and Thai. You fill in a "check-in card" (trip type, view, must-haves, budget, stars, near a station, high floors) and it ranks 86 hand-picked hotels with a match score and the reasons behind it. Only hotels with real details are listed: a name and a pin are not enough.
 
 It is part of a small network of sites:
 
@@ -21,7 +21,7 @@ Built with plain HTML, CSS and JavaScript: no framework, no build step, no API k
 - **Honest prices.** Each hotel has a price band (the usual lowest nightly rate for a standard room). The Live prices buttons open Agoda, Booking.com and Google Hotels with your dates filled in, because real rates change every day.
 - **Room wishes.** No site can guarantee a high floor or a garden view: the hotel assigns rooms at check-in. So the site writes a polite request note (high floor, quiet room, river view, twin beds, early check-in…) in English and Thai, ready to copy into an email or the booking's special requests box.
 - **Nearest station** for every Bangkok hotel, with line colour and walking time, worked out from Metro Buddy's station data.
-- **Map** (Leaflet, loaded only when asked) with the hand-picked hotels and, optionally, 3,141 more from Wikidata.
+- **Map** (Leaflet, loaded only when asked) with the hand-picked hotels.
 - **Shareable searches**: every search is in the address, so a link reopens it.
 - **Links in from the other sites**: `#st=<station id>` (hotels near a station), `#near=lat,lng&nn=Name` (hotels near a place) and `#p=<province id>`.
 - **Saved hotels** kept in the browser, Thai/English switch, keyboard friendly, respects reduced motion, mobile first.
@@ -34,7 +34,7 @@ Each trip type a hotel suits is worth 10 points, each view 8, each must-have 6 a
 
 - `data/hotels.json`: 86 hand-picked hotels, made by `tools/build_data.py` from `tools/picks.py`. Facts (views, pool, rooftop, spa, gardens, boats, heritage) come from the hotels' own sites and public guides, and each hotel lists its sources. Descriptions are my own writing.
 - Locations: Wikidata (CC0) and OpenStreetMap via Nominatim (© OpenStreetMap contributors, ODbL).
-- `data/more.json`: 3,141 more hotels with a location on Wikidata (query of 10 December 2026), some with floors and room counts.
+- `data/more.json`: province names in English and Thai (its Wikidata hotel rows are no longer shown).
 - `data/stations.json`: BTS, MRT, ARL and SRT stations from Metro Buddy.
 
 ## Run it locally

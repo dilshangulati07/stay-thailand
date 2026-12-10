@@ -17,11 +17,11 @@ const lab = (group, key) => LABELS[group][key]?.[lang] ?? key;
 const cityName = (c) => (lang === 'th' ? CITY_TH[c] || c : c);
 
 let hotels = [];
-let extra = [];        // 3,141 more hotels from Wikidata (less detail)
+let extra = [];        // hotels known only by name and place: no longer shown
 let provinces = {};    // province id -> [English, Thai]
 let districtsOf = {};  // province id -> [[name, name_th, lat, lng], ...]
 let meta = {};
-let moreCount = 3141;
+let moreCount = 0;
 let saved = new Set(store.get('stay-saved', []));
 let shown = 12;
 let lastList = [];
@@ -30,7 +30,7 @@ let stations = [];
 let stationById = {};
 let photos = {}; // hotel id or Wikidata id -> free Wikimedia Commons photo of the hotel itself
 
-const DATA_V = '2026-12-11a'; // bump when data files change (they are cached for an hour)
+const DATA_V = '2026-12-11b'; // bump when data files change (they are cached for an hour)
 const WALK = 800; // metres that count as "walk to BTS/MRT" (about 10 minutes)
 const BANDS = { 1: [0, 1500], 2: [1500, 3500], 3: [3500, 8000], 4: [8000, null] };
 
@@ -40,11 +40,11 @@ async function init() {
   const data = await fetch(`data/hotels.json?v=${DATA_V}`).then((r) => r.json());
   hotels = data.hotels;
   meta = data.meta;
+  // Only hotels we know properly: names alone are not shown. more.json still supplies province names.
   const more = await fetch(`data/more.json?v=${DATA_V}`).then((r) => r.json());
   provinces = more.provinces;
-  extra = more.rows.map(([name, name_th, lat, lng, floors, rooms, website, qid, province, district, district_th, st]) =>
-    ({ name, name_th, lat, lng, floors, rooms, website, qid, province, district, district_th, st }));
-  moreCount = extra.length;
+  extra = [];
+  moreCount = 0;
   photos = await fetch(`data/photos.json?v=${DATA_V}`).then((r) => r.json()).catch(() => ({}));
   // District centres for the Area filter, worked out from the hotels themselves
   const groups = {};
@@ -595,8 +595,8 @@ function bind() {
   window.addEventListener('hashchange', readHash);
   $('#load-map').addEventListener('click', async () => {
     $('#load-map').disabled = true;
-    const m = await import('./map.js?v=11');
-    await m.showMap({ hotels, el: $('#leaflet'), t, lang, onOpen: openSheet, more: $('#map-more') });
+    const m = await import('./map.js?v=12');
+    await m.showMap({ hotels, el: $('#leaflet'), t, lang, onOpen: openSheet });
     $('#load-map').hidden = true;
   });
 }
