@@ -1,6 +1,6 @@
 // Stay Thailand: the finder, the key-tag results, the detail sheet,
 // saved hotels and the room-wishes note. Plain ES modules, no build step.
-import { UI, LABELS, CITY_TH } from './i18n.js?v=9';
+import { UI, LABELS, CITY_TH } from './i18n.js?v=11';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -20,8 +20,6 @@ let hotels = [];
 let extra = [];        // 3,141 more hotels from Wikidata (less detail)
 let provinces = {};    // province id -> [English, Thai]
 let districtsOf = {};  // province id -> [[name, name_th, lat, lng], ...]
-let extraShown = 24;
-let extraList = [];
 let meta = {};
 let moreCount = 3141;
 let saved = new Set(store.get('stay-saved', []));
@@ -186,15 +184,21 @@ function runSearch(scroll = true) {
   else if (p.sort === 'dear') list.sort((a, b) => b.h.price - a.h.price || b.pct - a.pct);
   else if (p.sort === 'station') list.sort((a, b) => (a.h.station?.m ?? 9e9) - (b.h.station?.m ?? 9e9));
   else list.sort((a, b) => (b.pct ?? 0) - (a.pct ?? 0) || b.h.stars - a.h.stars || a.h.price - b.h.price);
-  lastList = list;
+  // One list: hotels we know in full first, then the ones we only know by name and place.
+  // When something is asked that we cannot check for them, they say so instead of pretending.
+  const unsure = unsureOf(p);
+  let basics = filterExtra(p).map((h) => ({ h, basic: true, unsure }));
+  if (pinned) {
+    basics = basics.map((r) => ({ ...r, d: dist(pinned.lat, pinned.lng, r.h.lat, r.h.lng) }));
+    lastList = unsure.length ? [...list, ...basics] : [...list, ...basics].sort((a, b) => a.d - b.d);
+  } else lastList = [...list, ...basics];
   shown = 12;
-  extraList = filterExtra(p);
-  extraShown = 24;
-  drawExtra();
   $('#results').hidden = false;
-  $('#res-h').textContent = list.length ? t('resH', list.length) : extraList.length ? t('resNonePicked') : t('resNone');
-  const asked = p.moods.length + p.views.length + p.features.length + (p.high ? 1 : 0);
-  $('#res-note').textContent = pinned ? t('resNear', pinned.name) : list.length && asked ? t('resTip') : '';
+  const place = pinned ? pinned.name : p.city === 'any' ? t('inThailand') : provName(p.city);
+  $('#res-h').textContent = lastList.length ? t(pinned ? 'resAllNear' : 'resAll', lastList.length, place) : t('resNone');
+  $('#res-note').textContent = !lastList.length ? '' : unsure.length && basics.length
+    ? t('resSplit', list.length, basics.length)
+    : list.length && unsure.length ? t('resTip') : pinned ? t('resNear', pinned.name) : '';
   drawList();
   writeHash(p);
   if (scroll) $('#results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -228,47 +232,34 @@ function photoCredit(h) {
   const p = pic(h);
   return p ? `<a class="credit" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(t('photo'))}: ${esc(p.by)}, ${esc(p.lic)}</a>` : '';
 }
-function extraCard(h, i = 0) {
+// What was asked that we cannot check for a hotel known only by name and place
+function unsureOf(p) {
+  return [
+    ...p.moods.map((m) => lab('moods', m)), ...p.views.map((v) => lab('views', v)), ...p.features.map((f) => lab('features', f)),
+    ...(p.budget !== 4 ? [t('f.budget')] : []), ...(p.stars ? [t('f.stars')] : []),
+  ];
+}
+function basicCard(h, r, i = 0) {
   const s = h.st && stationById[h.st[0]];
   const facts = [h.floors ? t('floors', h.floors) : '', h.rooms ? t('d.rooms', h.rooms) : ''].filter(Boolean);
   const place = `${lang === 'th' && h.district_th ? h.district_th : h.district} · ${provName(h.province)}`;
-  const kafe = `https://kafe-thailand.pages.dev/#near=${h.lat.toFixed(5)},${h.lng.toFixed(5)}&nn=${encodeURIComponent(h.name)}`;
   const hp = { name: h.name, city: provName(h.province) };
-  const d = savedDates();
   const ph = pic(h);
-  return `<li style="--i:${i % 24}"${ph ? '' : ' class="ledger--bare"'}>
-    ${ph ? `<div class="ledger__fig">${figure(h, 's')}</div>` : ''}
-    <div>
-      <h3>${esc(lang === 'th' && h.name_th ? h.name_th : h.name)}</h3>
-      <p class="meta">${esc(place)}${facts.length ? ` · ${esc(facts.join(' · '))}` : ''}</p>
-      ${s ? stationText({ ...s, m: h.st[1] }) : ''}
-      ${ph ? `<p class="near-line"><a href="${esc(ph.page)}" target="_blank" rel="noopener">${esc(t('photo'))}: ${esc(ph.by)}, ${esc(ph.lic)}</a></p>` : ''}
-      <div class="room__acts">
-        <a href="${esc(bookingUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">Booking.com</a>
-        <a href="${esc(googleUrl(hp, d.in, d.out))}" target="_blank" rel="noopener">Google Hotels</a>
-        <a href="${esc(mapsUrl(hp))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
-        ${h.website ? `<a href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
-        <a href="${esc(kafe)}">${esc(t('cafesShort'))}</a>
-      </div>
+  return `<li class="room room--basic${ph ? '' : ' room--bare'}" style="--i:${i % 12}">
+    ${ph ? `<figure class="room__fig">${figure(h)}${photoCredit(h)}</figure>` : ''}
+    <p class="room__place">${esc(place)}</p>
+    <h3>${esc(lang === 'th' && h.name_th ? h.name_th : h.name)}</h3>
+    ${facts.length || s ? `<p class="room__line">${facts.length ? `<span>${esc(facts.join(' · '))}</span>` : ''}${s ? stationText({ ...s, m: h.st[1] }) : ''}</p>` : ''}
+    <p class="why why--unsure">${r.unsure.length ? esc(t('unsure', r.unsure.join(', '))) : esc(t('basicNote'))}</p>
+    <div class="room__acts">
+      <a class="btn btn--line btn--sm" href="${esc(mapsUrl(hp))}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>
+      ${h.website ? `<a class="btn btn--line btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
+      <a class="btn btn--text btn--sm" href="${esc(kafeUrl(h))}">${esc(t('cafesShort'))}</a>
     </div>
   </li>`;
 }
-function drawExtra() {
-  const p = readForm();
-  const box = $('#extra');
-  box.hidden = !extraList.length;
-  if (!extraList.length) return;
-  const place = pinned ? pinned.name : p.city === 'any' ? t('inThailand') : provName(p.city);
-  $('#extra-h').textContent = t(pinned ? 'extraNear' : 'extraH', extraList.length, place);
-  const asked = p.moods.length + p.views.length + p.features.length;
-  $('#extra-note').textContent = t('extraNote') + (asked || p.budget !== 4 || p.stars ? ` ${t('extraNoFilter')}` : '');
-  const g = p.city === 'any' ? 'hotels in Thailand' : `hotels in ${provinces[p.city] ? provinces[p.city][0] : ''}`;
-  $('#extra-google').href = `https://www.google.com/travel/search?q=${encodeURIComponent(g)}`;
-  $('#extra-list').innerHTML = extraList.slice(0, extraShown).map((h, i) => extraCard(h, i)).join('');
-  $('#extra-more').hidden = extraList.length <= extraShown;
-}
 function drawList() {
-  $('#list').innerHTML = lastList.slice(0, shown).map((r, i) => card(r.h, r, i)).join('');
+  $('#list').innerHTML = lastList.slice(0, shown).map((r, i) => (r.basic ? basicCard(r.h, r, i) : card(r.h, r, i))).join('');
   $('#more').hidden = lastList.length <= shown;
 }
 
@@ -321,10 +312,10 @@ function card(h, r = null, i = 0) {
 
 /* ---------- links to other sites ---------- */
 function isoDate(d) { return d.toISOString().slice(0, 10); }
-// Booking.com: the hotel's own page when we know it, otherwise a search for it; dates and guests either way
+// Booking.com: only for hotels whose own Booking.com page was found and checked
 function bookingUrl(h, inD = '', outD = '', g = guests) {
-  const u = new URL(h.booking ? `https://www.booking.com/hotel/th/${h.booking}.html` : 'https://www.booking.com/searchresults.html');
-  if (!h.booking) u.searchParams.set('ss', `${h.name}, ${h.city}`);
+  if (!h.booking) return '';
+  const u = new URL(`https://www.booking.com/hotel/th/${h.booking}.html`);
   if (inD && outD) { u.searchParams.set('checkin', inD); u.searchParams.set('checkout', outD); }
   u.searchParams.set('group_adults', String(g.adults));
   u.searchParams.set('group_children', String(g.ages.length));
@@ -354,7 +345,7 @@ function savedDates() {
 // The card's "Live prices": the dates and guests chosen last time, on Agoda when we have its page
 function quickPriceUrl(h) {
   const d = savedDates();
-  return agodaUrl(h, d.in, d.out) || bookingUrl(h, d.in, d.out);
+  return agodaUrl(h, d.in, d.out) || bookingUrl(h, d.in, d.out) || googleUrl(h, d.in, d.out);
 }
 // Google Hotels keeps dates and travellers in a small protobuf, base64url-encoded, in the ts parameter
 function pbVarint(n) { const o = []; while (n > 127) { o.push((n & 127) | 128); n >>>= 7; } o.push(n); return o; }
@@ -435,7 +426,7 @@ function openSheet(id) {
     const ag = agodaUrl(h, ok ? a : '', ok ? b : '');
     $('#live-links').innerHTML = `
       ${ag ? `<a class="btn btn--gold btn--sm" href="${esc(ag)}" target="_blank" rel="noopener">Agoda</a>` : ''}
-      <a class="btn btn--gold btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Booking.com</a>
+      ${h.booking ? `<a class="btn btn--gold btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Booking.com</a>` : ''}
       <a class="btn btn--line btn--sm" href="${esc(googleUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Google Hotels</a>
       ${h.website ? `<a class="btn btn--line btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
       ${ag ? '' : `<p class="src">${esc(t('d.noAgoda'))}</p>`}`;
@@ -593,7 +584,6 @@ function bind() {
   $('#reset').addEventListener('click', () => { pinned = null; writeForm({}); $('#results').hidden = true; history.replaceState(null, '', location.pathname); });
   $('#surprise').addEventListener('click', () => { const h = hotels[Math.floor(Math.random() * hotels.length)]; openSheet(h.id); });
   $('#more').addEventListener('click', () => { shown += 12; drawList(); });
-  $('#extra-more').addEventListener('click', () => { extraShown += 24; drawExtra(); });
   $('#share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); toast(t('copied')); } catch { prompt('Link', location.href); } });
   document.addEventListener('click', (e) => {
     const open = e.target.closest('[data-open]'); if (open) { openSheet(open.dataset.open); return; }
@@ -605,7 +595,7 @@ function bind() {
   window.addEventListener('hashchange', readHash);
   $('#load-map').addEventListener('click', async () => {
     $('#load-map').disabled = true;
-    const m = await import('./map.js?v=6');
+    const m = await import('./map.js?v=11');
     await m.showMap({ hotels, el: $('#leaflet'), t, lang, onOpen: openSheet, more: $('#map-more') });
     $('#load-map').hidden = true;
   });

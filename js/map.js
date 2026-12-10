@@ -47,7 +47,7 @@ export async function showMap({ hotels, el, t, lang, onOpen, more }) {
         const q = encodeURIComponent(name);
         m.bindPopup(`<b>${esc(lang === 'th' && th ? th : name)}</b>${facts ? `<br>${esc(facts)}` : ''}<br><small>${esc(t('more.note'))}</small><br>
           <a href="https://www.booking.com/searchresults.html?ss=${q}" target="_blank" rel="noopener">Booking.com</a> ·
-          <a href="https://www.google.com/travel/search?q=${q}" target="_blank" rel="noopener">Google Hotels</a>${web ? ` · <a href="${esc(web)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''} ·
+          <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${esc(t('d.maps'))}</a>${web ? ` · <a href="${esc(web)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''} ·
           <a href="https://www.wikidata.org/wiki/${esc(qid)}" target="_blank" rel="noopener">Wikidata</a>`);
         others.addLayer(m);
       });

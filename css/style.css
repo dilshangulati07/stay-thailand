@@ -365,3 +365,5 @@ html[lang="th"] .note, .note:lang(th) { font-family: var(--sans); font-style: no
 .room__top .save { position: static; margin-left: auto; }
 .ledger li.ledger--bare { grid-template-columns: 1fr; }
 .sheet__in--bare { margin-top: 0; padding-top: 1.4rem; }
+.room--basic h3 { font-size: clamp(1.3rem, 1.9vw, 1.55rem); }
+.why--unsure { color: var(--silk-faint); font-size: .86rem; border-left: 2px solid var(--rim-strong); padding-left: .7rem; }
