@@ -39,7 +39,7 @@ export async function showMap({ hotels, el, t, lang, onOpen, more }) {
   let others = null;
   async function toggleMore() {
     if (more.checked && !others) {
-      const d = await fetch('data/more.json').then((r) => r.json());
+      const d = await fetch('data/more.json?v=2026-12-10b').then((r) => r.json());
       others = L.markerClusterGroup({ maxClusterRadius: 50, disableClusteringAtZoom: 16 });
       d.rows.forEach(([name, th, lat, lng, floors, rooms, web, qid]) => {
         const m = L.circleMarker([lat, lng], { radius: 5, color: '#6B7180', weight: 1, fillColor: '#9AA0AE', fillOpacity: 0.8 });

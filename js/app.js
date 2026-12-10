@@ -31,16 +31,17 @@ let pinned = null; // { lat, lng, name } when the page was opened with #near= or
 let stations = [];
 let stationById = {};
 
+const DATA_V = '2026-12-10b'; // bump when data files change (they are cached for an hour)
 const WALK = 800; // metres that count as "walk to BTS/MRT" (about 10 minutes)
 const BANDS = { 1: [0, 1500], 2: [1500, 3500], 3: [3500, 8000], 4: [8000, null] };
 
 /* ---------- start ---------- */
 init();
 async function init() {
-  const data = await fetch('data/hotels.json').then((r) => r.json());
+  const data = await fetch(`data/hotels.json?v=${DATA_V}`).then((r) => r.json());
   hotels = data.hotels;
   meta = data.meta;
-  const more = await fetch('data/more.json').then((r) => r.json());
+  const more = await fetch(`data/more.json?v=${DATA_V}`).then((r) => r.json());
   provinces = more.provinces;
   extra = more.rows.map(([name, name_th, lat, lng, floors, rooms, website, qid, province, district, district_th, st]) =>
     ({ name, name_th, lat, lng, floors, rooms, website, qid, province, district, district_th, st }));
@@ -94,7 +95,7 @@ function buildChips() {
   const feats = ['pool', 'infinity', 'rooftop', 'garden', 'beach', 'spa', 'gym', 'kids', 'kitchen', 'pets', 'boat', 'heritage', 'quiet', 'airport'];
   $('#features').innerHTML = feats.map((k) => chip('features', k, 'f')).join('');
 }
-const provName = (id) => { const p = provinces[id]; return p ? (lang === 'th' ? p[1] : p[0]) : id; };
+const provName = (id) => { const p = provinces && provinces[id]; return p ? (lang === 'th' ? p[1] : p[0]) : id; };
 function buildCities(keep = 'any') {
   const counts = {};
   [...hotels, ...extra].forEach((h) => { counts[h.province] = (counts[h.province] || 0) + 1; });
@@ -476,7 +477,7 @@ function readHash() {
 async function loadStations() {
   if (stations.length) return stations;
   try {
-    const d = await fetch('data/stations.json').then((r) => r.json());
+    const d = await fetch(`data/stations.json?v=${DATA_V}`).then((r) => r.json());
     stations = d.map(([id, name_en, name_th, lat, lng, system]) => ({ id, name_en, name_th, lat, lng, system }));
   } catch { stations = []; }
   return stations;
