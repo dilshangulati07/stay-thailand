@@ -1,6 +1,6 @@
 // Stay Thailand: the finder, the key-tag results, the detail sheet,
 // saved hotels and the room-wishes note. Plain ES modules, no build step.
-import { UI, LABELS, CITY_TH } from './i18n.js?v=3';
+import { UI, LABELS, CITY_TH } from './i18n.js?v=4';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -31,7 +31,7 @@ let pinned = null; // { lat, lng, name } when the page was opened with #near= or
 let stations = [];
 let stationById = {};
 
-const DATA_V = '2026-12-10b'; // bump when data files change (they are cached for an hour)
+const DATA_V = '2026-12-10c'; // bump when data files change (they are cached for an hour)
 const WALK = 800; // metres that count as "walk to BTS/MRT" (about 10 minutes)
 const BANDS = { 1: [0, 1500], 2: [1500, 3500], 3: [3500, 8000], 4: [8000, null] };
 
@@ -286,7 +286,7 @@ function card(h, r = null) {
       ${r && r.why.length ? `<p class="why">${esc(r.why.slice(0, 4).join(' · '))}</p>` : `<p class="why">${esc(h.description)}</p>`}
       <div class="tag__acts">
         <button class="btn btn--ghost btn--sm" type="button" data-open="${h.id}">${esc(t('details'))}</button>
-        <a class="btn btn--ghost btn--sm" href="${esc(bookingUrl(h))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
+        <a class="btn btn--ghost btn--sm" href="${esc(quickPriceUrl(h))}" target="_blank" rel="noopener">${esc(t('prices'))}</a>
       </div>
     </div>
   </li>`;
@@ -294,22 +294,35 @@ function card(h, r = null) {
 
 /* ---------- links to other sites ---------- */
 function isoDate(d) { return d.toISOString().slice(0, 10); }
-function bookingUrl(h, inD = '', outD = '') {
+function bookingUrl(h, inD = '', outD = '', g = guests) {
   const u = new URL('https://www.booking.com/searchresults.html');
   u.searchParams.set('ss', `${h.name}, ${h.city}`);
   if (inD && outD) { u.searchParams.set('checkin', inD); u.searchParams.set('checkout', outD); }
-  u.searchParams.set('group_adults', '2'); u.searchParams.set('no_rooms', '1');
+  u.searchParams.set('group_adults', String(g.adults));
+  u.searchParams.set('group_children', String(g.ages.length));
+  g.ages.forEach((a) => u.searchParams.append('age', String(a)));
+  u.searchParams.set('no_rooms', String(g.rooms));
   return u.href;
 }
-function agodaUrl(h, inD = '', outD = '') {
-  const u = new URL('https://www.agoda.com/search');
-  u.searchParams.set('textToSearch', h.name);
+// Agoda: straight to the hotel's own page with dates and guests filled in (74 of the hand-picked hotels)
+function agodaUrl(h, inD = '', outD = '', g = guests) {
+  if (!h.agoda) return '';
+  const u = new URL(h.agoda);
   if (inD && outD) {
     const nights = Math.max(1, Math.round((new Date(outD) - new Date(inD)) / 864e5));
     u.searchParams.set('checkIn', inD); u.searchParams.set('los', String(nights));
   }
-  u.searchParams.set('adults', '2'); u.searchParams.set('rooms', '1');
+  u.searchParams.set('adults', String(g.adults));
+  u.searchParams.set('rooms', String(g.rooms));
+  u.searchParams.set('children', String(g.ages.length));
+  if (g.ages.length) u.searchParams.set('childAges', g.ages.join(','));
   return u.href;
+}
+// The card's "Live prices": the dates and guests chosen last time, on Agoda when we have its page
+function quickPriceUrl(h) {
+  const d = store.get('stay-dates', null);
+  const ok = d && d.in > isoDate(new Date());
+  return agodaUrl(h, ok ? d.in : '', ok ? d.out : '') || bookingUrl(h, ok ? d.in : '', ok ? d.out : '');
 }
 function googleUrl(h) { return `https://www.google.com/travel/search?q=${encodeURIComponent(`${h.name} ${h.city}`)}`; }
 function mapsUrl(h) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name} ${h.city}`)}`; }
@@ -346,6 +359,7 @@ function openSheet(id) {
         <label class="field"><span>${esc(t('d.in'))}</span><input type="date" id="d-in" value="${isoDate(inD)}"></label>
         <label class="field"><span>${esc(t('d.out'))}</span><input type="date" id="d-out" value="${isoDate(outD)}"></label>
       </div>
+      <div id="guest-box">${guestFields()}</div>
       <div class="links" id="live-links"></div>
     </div>
     <div class="box">
@@ -360,16 +374,39 @@ function openSheet(id) {
     <p><button class="btn btn--primary" type="button" data-wish="${h.id}">${esc(t('d.wish'))}</button>
        <button class="btn btn--ghost" type="button" data-save="${h.id}" aria-pressed="${saved.has(h.id)}">${esc(saved.has(h.id) ? t('saved') : t('save'))}</button></p>
     <p class="src">${esc(t('d.src'))}: ${h.sources.map((s) => `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(new URL(s).hostname.replace(/^www\./, ''))}</a>`).join(', ')}</p>`;
+  const stay = store.get('stay-dates', null);
+  if (stay && stay.in > isoDate(now)) { $('#d-in').value = stay.in; $('#d-out').value = stay.out; }
   const live = () => {
     const a = $('#d-in').value; const b = $('#d-out').value; const ok = a && b && b > a;
+    if (ok) store.set('stay-dates', { in: a, out: b });
+    const ag = agodaUrl(h, ok ? a : '', ok ? b : '');
     $('#live-links').innerHTML = `
-      <a class="btn btn--brass btn--sm" href="${esc(agodaUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Agoda</a>
+      ${ag ? `<a class="btn btn--brass btn--sm" href="${esc(ag)}" target="_blank" rel="noopener">Agoda</a>` : ''}
       <a class="btn btn--brass btn--sm" href="${esc(bookingUrl(h, ok ? a : '', ok ? b : ''))}" target="_blank" rel="noopener">Booking.com</a>
       <a class="btn btn--ghost btn--sm" href="${esc(googleUrl(h))}" target="_blank" rel="noopener">Google Hotels</a>
-      ${h.website ? `<a class="btn btn--ghost btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}`;
+      ${h.website ? `<a class="btn btn--ghost btn--sm" href="${esc(h.website)}" target="_blank" rel="noopener">${esc(t('d.site'))}</a>` : ''}
+      ${ag ? '' : `<p class="src">${esc(t('d.noAgoda'))}</p>`}`;
   };
   live();
-  $('#d-in').addEventListener('change', live); $('#d-out').addEventListener('change', live);
+  $('#d-in').addEventListener('change', () => {
+    if ($('#d-out').value <= $('#d-in').value) $('#d-out').value = isoDate(new Date(new Date($('#d-in').value).getTime() + 864e5));
+    live();
+  });
+  $('#d-out').addEventListener('change', live);
+  $('#guest-box').addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.id === 'g-adults') guests.adults = +el.value;
+    if (el.id === 'g-rooms') guests.rooms = +el.value;
+    if (el.id === 'g-kids') {
+      const n = +el.value;
+      guests.ages = guests.ages.slice(0, n);
+      while (guests.ages.length < n) guests.ages.push(8);
+      $('#guest-box').innerHTML = guestFields();
+    }
+    if (el.dataset.age !== undefined) guests.ages[+el.dataset.age] = +el.value;
+    store.set('stay-guests', guests);
+    live();
+  });
   const dlg = $('#sheet');
   if (!dlg.open) dlg.showModal();
   $('#sheet-body').scrollTop = 0;
@@ -392,6 +429,18 @@ function renderSaved() {
 
 /* ---------- room wishes ---------- */
 let noteLang = 'en';
+// Who is staying, remembered in this browser: { adults, rooms, ages: [child ages] }
+let guests = store.get('stay-guests', { adults: 2, rooms: 1, ages: [] });
+function guestFields() {
+  const opt = (from, to, v, label = (n) => n) => Array.from({ length: to - from + 1 }, (_, i) => from + i).map((n) => `<option value="${n}"${n === v ? ' selected' : ''}>${label(n)}</option>`).join('');
+  const ages = guests.ages.map((a, i) => `<label class="field"><span>${esc(t('g.age', i + 1))}</span><select data-age="${i}">${opt(0, 17, a, (n) => (n === 0 ? t('g.under1') : n))}</select></label>`).join('');
+  return `<div class="guests">
+    <label class="field"><span>${esc(t('g.adults'))}</span><select id="g-adults">${opt(1, 12, guests.adults)}</select></label>
+    <label class="field"><span>${esc(t('g.kids'))}</span><select id="g-kids">${opt(0, 6, guests.ages.length)}</select></label>
+    <label class="field"><span>${esc(t('g.rooms'))}</span><select id="g-rooms">${opt(1, 6, guests.rooms)}</select></label>
+    ${ages}
+  </div>`;
+}
 function buildWishes() {
   $('#w-hotel').innerHTML = hotels.slice().sort((a, b) => a.name.localeCompare(b.name)).map((h) => `<option value="${h.id}">${esc(h.name)} (${esc(h.city)})</option>`).join('');
   $('#w-list').innerHTML = Object.keys(LABELS.wishes).map((k) => `<label class="chip" data-key="${k}"><input type="checkbox" value="${k}"><span>${esc(LABELS.wishes[k][lang === 'th' ? 1 : 0])}</span></label>`).join('');
@@ -503,7 +552,7 @@ function bind() {
   window.addEventListener('hashchange', readHash);
   $('#load-map').addEventListener('click', async () => {
     $('#load-map').disabled = true;
-    const m = await import('./map.js?v=3');
+    const m = await import('./map.js?v=4');
     await m.showMap({ hotels, el: $('#leaflet'), t, lang, onOpen: openSheet, more: $('#map-more') });
     $('#load-map').hidden = true;
   });

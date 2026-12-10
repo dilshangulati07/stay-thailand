@@ -95,7 +95,9 @@ for name, th, lat, lng, floors, rooms, web, qid in more:
     d = near_place(lat, lng, [p for p in dists if p[2] == prov] or dists)
     st = nearest(lat, lng) if prov in ('bangkok', 'nonthaburi', 'samut-prakan', 'pathum-thani') else None
     rows.append([name, th, lat, lng, floors, rooms, web, qid, prov, d[0], d[1], [st['id'], st['m']] if st else 0])
+AG = json.load(open(os.path.join(ROOT, 'tools', 'agoda.json')))
 for h in out:
+    if h['id'] in AG: h['agoda'] = 'https://www.agoda.com' + AG[h['id']]
     d = near_place(h['lat'], h['lng'], [p for p in dists if p[2] == h['province']] or dists)
     h['district'], h['district_th'] = d[0], d[1]
 json.dump({'meta': meta, 'hotels': out}, open(os.path.join(ROOT, 'data', 'hotels.json'), 'w'), ensure_ascii=False, indent=1)
