@@ -355,11 +355,13 @@ html[lang="th"] .note, .note:lang(th) { font-family: var(--sans); font-style: no
   }
   .hero__credit { bottom: 10.8rem; right: .8rem; }
 }
-/* a photo of a nearby place, not the hotel: say so on the picture */
-.near { position: absolute; left: .7rem; bottom: .6rem; z-index: 2; max-width: calc(100% - 1.4rem); padding: .22rem .65rem; border-radius: 999px; background: rgb(22 17 13 / .78); backdrop-filter: blur(6px); border: 1px solid var(--rim); color: var(--silk); font-size: .74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
-.room__fig:has(.near) .near { max-width: 58%; }
-.room__fig:has(.near) .credit { max-width: 38%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; bottom: .7rem; }
 .ledger__fig { position: relative; }
-.ledger__fig .near { display: none; }
 .ledger .near-line { font-size: .78rem; color: var(--silk-faint); margin: 0 0 .3rem; }
-.sheet__fig .near { left: 1rem; bottom: 3.8rem; font-size: .82rem; }
+/* hotels without a free photo of their own: no picture, just a quiet panel */
+.room--bare { border: 1px solid var(--rim); border-radius: 18px; padding: 1.1rem 1.2rem 1.3rem; background: linear-gradient(180deg, var(--lacquer-2), transparent 70%); }
+.room__top { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: 1rem; min-height: 44px; }
+.room__top .seal { position: static; width: 52px; height: 52px; }
+.room__top .seal b { font-size: 1.1rem; }
+.room__top .save { position: static; margin-left: auto; }
+.ledger li.ledger--bare { grid-template-columns: 1fr; }
+.sheet__in--bare { margin-top: 0; padding-top: 1.4rem; }
