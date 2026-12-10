@@ -80,10 +80,12 @@ p { margin: 0 0 1em; }
 .hero { position: relative; min-height: min(100svh, 980px); display: grid; align-items: end; overflow: hidden; isolation: isolate; padding: 7.5rem 0 13rem; }
 .hero__photo { position: absolute; inset: 0; z-index: -1; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; animation: settle 3.2s var(--ease) both; }
+@media (min-width: 900px) { .hero__photo img { object-position: 30% 40%; } }
 .hero__photo::after { /* lacquer veil: dark at the foot so the words and the finder sit on it */
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(180deg, rgb(22 17 13 / .55) 0%, rgb(22 17 13 / .05) 26%, rgb(22 17 13 / .25) 55%, var(--lacquer) 96%),
+    linear-gradient(180deg, rgb(22 17 13 / .55) 0%, rgb(22 17 13 / .05) 26%, rgb(22 17 13 / .35) 55%, var(--lacquer) 96%),
+    linear-gradient(90deg, rgb(22 17 13 / .82) 0%, rgb(22 17 13 / .55) 38%, transparent 70%),
     radial-gradient(120% 80% at 80% 30%, transparent 40%, rgb(22 17 13 / .55) 100%);
 }
 .hero__kicker { color: var(--gold); font-size: 1rem; letter-spacing: .02em; margin-bottom: 1.1rem; animation: rise 1s .5s var(--ease) both; }
@@ -299,7 +301,7 @@ html[lang="th"] .note, .note:lang(th) { font-family: var(--sans); font-style: no
 .sheet[open] { animation: sheetIn .55s var(--ease); }
 @keyframes sheetIn { from { opacity: 0; transform: translateY(40px) scale(.985); } to { opacity: 1; transform: none; } }
 .sheet::backdrop { background: rgb(10 7 5 / .72); backdrop-filter: blur(4px); }
-.sheet__close { position: sticky; top: .8rem; float: right; margin: .8rem .8rem 0 0; z-index: 3; }
+.sheet__close { position: sticky; top: 0; height: 0; margin: 0; padding: .8rem .8rem 0 0; display: flex; justify-content: flex-end; z-index: 3; }
 .sheet__fig { position: relative; margin: 0; aspect-ratio: 16 / 8; overflow: hidden; }
 .sheet__fig img, .sheet__fig svg.scene { width: 100%; height: 100%; object-fit: cover; animation: settle 1.6s var(--ease) both; }
 .sheet__fig::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, var(--lacquer-2)); pointer-events: none; }
