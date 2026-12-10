@@ -342,3 +342,16 @@ html[lang="th"] .note, .note:lang(th) { font-family: var(--sans); font-style: no
   .reveal::after { transform: none; }
 }
 .sheet__fig .credit { bottom: auto; right: auto; top: .9rem; left: .9rem; }
+.brand, .family summary { white-space: nowrap; }
+@media (max-width: 899px) {
+  .top__in { gap: .6rem; min-height: 64px; }
+  .brand { font-size: 1.25rem; }
+  .brand__mark { width: 22px; height: 22px; }
+  .family summary { padding: .4rem .75rem; font-size: .82rem; }
+  .hero__photo img { object-position: 62% 40%; }
+  .hero__photo::after {
+    background:
+      linear-gradient(180deg, rgb(22 17 13 / .6) 0%, rgb(22 17 13 / .2) 18%, rgb(22 17 13 / .72) 42%, rgb(22 17 13 / .85) 70%, var(--lacquer) 96%);
+  }
+  .hero__credit { bottom: 10.8rem; right: .8rem; }
+}
